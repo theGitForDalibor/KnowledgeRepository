@@ -1,0 +1,138 @@
+# AI Engineering Skills 知识库总索引 (Skills Index)
+
+> **版本**：2.0.0  
+> **更新时间**：2026-11-19  
+> **定位**：面向 Claude Code、Cursor、Codex、Antigravity 等 Coding Agent 的多技术域生产级工程经验技能库（采用「**物理一层扁平 + 按技术域逻辑两级路由**」组织，既兼容全工具自动扫描，又防止跨领域技能误加载串台）。
+
+---
+
+## 一、 两级技术域路由全景导航
+
+Coding Agent 检索技能时，请先匹配**一级技术域**，再根据具体任务特征锁定对应 Skill；对于同时包含智能交互与高并发交易底座的混合系统，可跨技术域联合装载：
+
+```mermaid
+flowchart TD
+    UserQuery["用户需求 / 编码任务"] --> DomainRouter{"一级技术域路由 (Domain Router)"}
+
+    %% Domain 1: AI Agent 应用域
+    DomainRouter -->|"AI Agent / LLM 交互与工具链 (domain: ai-agent)"| AgentRouter{"Agent 场景匹配"}
+    AgentRouter -->|"流式卡片 / 图表 / 交互UI"| S1["stream-rich-media-engine<br/>(流式富媒体与FSM解析)"]
+    AgentRouter -->|"输出缺陷 / 格式纠错 / 低延迟救回"| S2["agent-self-correction<br/>(单轮无工具极速纠错)"]
+    AgentRouter -->|"思考进度 / SSE心跳 / 防气泡倒挂"| S3["pseudo-thinking-stream<br/>(业务级思考状态机)"]
+    AgentRouter -->|"既有微服务暴露 MCP / 跨语言鉴权"| S4["enterprise-mcp-integration<br/>(MCP桥接与零信任安全)"]
+    AgentRouter -->|"多轮对话记忆 / 实体脱锚 / 填槽 / 转人工"| S5["conversation-state-guard<br/>(多轮会话状态机守卫)"]
+    AgentRouter -->|"链路追踪 / 白盒调试 / 幻觉入参对齐"| S6["agent-lifecycle-observability<br/>(全生命周期可观测套件)"]
+    AgentRouter -->|"ReAct延迟优化 / 推测预取 / 快路径直答"| S7["speculative-preloading-workflow<br/>(推测预加载与双轨工作流)"]
+    AgentRouter -->|"批量回归评测 / TTFT基准 / 防污染隔离"| S8["agent-eval-benchmark<br/>(自动化评测与压测套件)"]
+
+    %% Domain 2: 分布式后端与交易工程域
+    DomainRouter -->|"分布式后端 / 高并发核心交易 (domain: distributed-backend)"| BackendRouter{"后端架构匹配"}
+    BackendRouter -->|"下单/支付/审批长事务步进 / 管道编排 / 快照恢复"| S9["persistent-fsm-pipeline-engine<br/>(持久化状态机与管道编排引擎)"]
+    BackendRouter -->|"B端多维检索 / ES投影防乱序 / 重试死信队列"| S10["cqrs-async-sync-architecture<br/>(高并发CQRS读写分离与异步投影)"]
+
+    %% 互斥防串台提示
+    S5 -.->|"互斥边界: 后台持久化长事务请选右侧"| S9
+```
+
+---
+
+## 二、 分域 Skill 目录与加载时机矩阵
+
+### Domain 1：`ai-agent`（AI Agent 运行时、流式协议与工程治理 · 源码实证级）
+
+| 目录与 Skill 标识 | 核心解决问题 | 关键词 | 推荐加载时机 (Trigger Condition) | 协同关联 Skill |
+| :--- | :--- | :--- | :--- | :--- |
+| **[`stream-rich-media-engine`](./stream-rich-media-engine/SKILL.md)** | 大模型直接生成复杂 JSON 易坏、流式 Token 跨 Chunk 截断漏判、静态业务数据与动态 AI 导语融合。 | `streaming`, `generative-ui`, `fsm`, `rich-media`, `card-engine`, `token-chunking` | 当任务涉及**“聊天界面下发卡片/表单/图表”**、**“流式解析占位符”**或**“Generative UI 开发”**时加载。 | `pseudo-thinking-stream`, `enterprise-mcp-integration` |
+| **[`agent-self-correction`](./agent-self-correction/SKILL.md)** | 模型输出乱码、缺少占位符或包含违规敏感词时，传统全量重新 ReAct 延迟过高（3~5s）且存在接口副作用。 | `agent-runtime`, `self-correction`, `quality-guard`, `react-optimization`, `low-latency` | 当任务涉及**“Agent 响应质量质检”**、**“格式输出稳定性兜底”**或**“Agent 低延迟重试优化”**时加载。 | `stream-rich-media-engine` |
+| **[`pseudo-thinking-stream`](./pseudo-thinking-stream/SKILL.md)** | 原生思维链安全性差与泄密风险、长耗时推理连接超时中断、分布式消息乱序导致端上 UI 气泡倒挂。 | `streaming`, `sse`, `thinking-state-machine`, `anti-inversion`, `atomic-protocol` | 当任务涉及**“展示 AI 思考过程”**、**“设计 SSE/WebSocket 状态流”**或**“解决端侧消息乱序倒挂”**时加载。 | `stream-rich-media-engine` |
+| **[`enterprise-mcp-integration`](./enterprise-mcp-integration/SKILL.md)** | Java/Spring Boot 微服务低成本接入 MCP 生态、动态 Schema 鉴权凭证剥离防幻觉、双向互调并发死锁防护。 | `mcp`, `model-context-protocol`, `spring-boot`, `zero-trust`, `microservices`, `deadlock-prevention` | 当任务涉及**“既有微服务 MCP 化改造”**、**“大模型调用企业内部接口”**或**“跨语言异构通信架构”**时加载。 | `conversation-state-guard` |
+| **[`conversation-state-guard`](./conversation-state-guard/SKILL.md)** | 多轮长对话中实体上下文丢失（脱锚）、高频固定问答无谓消耗 LLM 成本、流程填槽确定性维护及人工接管熔断。 | `conversation-state`, `state-machine`, `slot-filling`, `sticky-context`, `intent-guard`, `human-in-the-loop` | 当任务涉及**“多轮表单填槽”**、**“会话实体记忆维持”**、**“前置规则守卫直出”**或**“转人工接管机制”**时加载。（**互斥**：后台订单/支付持久化状态机请选 `persistent-fsm-pipeline-engine`） | `enterprise-mcp-integration` |
+| **[`agent-lifecycle-observability`](./agent-lifecycle-observability/SKILL.md)** | 传统 APM 只见 RPC 不见模型思考、模型幻觉参数误导排查、高频打库压垮 DB 及缺乏内嵌调试评测工作台。 | `observability`, `agent-debugging`, `trace-workbench`, `parallel-grouping`, `ttft-metrics` | 当任务涉及**“构建 Agent 链路追踪”**、**“设计白盒调试/评测工作台”**或**“排查工具调用与流式耗时瓶颈”**时加载。 | `conversation-state-guard`, `enterprise-mcp-integration`, `pseudo-thinking-stream` |
+| **[`speculative-preloading-workflow`](./speculative-preloading-workflow/SKILL.md)** | 多轮 ReAct 3~4 轮工具往返导致 15~18s 极高延迟、硬编码直出丧失泛化能力、盲目换小模型导致快模型悖论。 | `speculative-preloading`, `fast-path`, `react-latency-optimization`, `dual-path-workflow`, `fast-model-paradox` | 当任务涉及**“优化 Agent 响应耗时”**、**“设计推测预加载与双轨直答”**或**“排查多轮 ReAct 轮次膨胀”**时加载。 | `conversation-state-guard`, `stream-rich-media-engine`, `enterprise-mcp-integration` |
+| **[`agent-eval-benchmark`](./agent-eval-benchmark/SKILL.md)** | 传统手工肉眼点测导致发布退化、流式粗粒度耗时失真、压测污染生产会话数据。 | `agent-evaluation`, `perf-benchmark`, `golden-dataset`, `streaming-metrics`, `ttft-ttfa-ttlt`, `regression-testing` | 当任务涉及**“构建 Agent 自动化评测套件”**、**“压测与基准性能评估”**或**“测试数据防污染隔离”**时加载。 | `agent-lifecycle-observability`, `speculative-preloading-workflow` |
+
+---
+
+### Domain 2：`distributed-backend`（分布式后端与高并发交易引擎 · 架构范式级）
+
+| 目录与 Skill 标识 | 核心解决问题 | 关键词 | 推荐加载时机 (Trigger Condition) | 协同关联 Skill |
+| :--- | :--- | :--- | :--- | :--- |
+| **[`persistent-fsm-pipeline-engine`](./persistent-fsm-pipeline-engine/SKILL.md)** | 单体大事务串联外部 RPC 引发雪崩、内存编排宕机丢任务、步进并发重入脏写、魔数位标难以维护。 | `distributed-backend`, `state-machine`, `pipeline-pattern`, `outbox-pattern`, `idempotency`, `snapshot-checkpoint`, `dag-orchestration` | 当任务涉及**“订单提单/支付清算/履约拆单/审批工作流引擎”**、**“DB 任务表+状态机+管道解耦”**或**“断点可恢复长事务”**时加载。（**互斥**：会话填槽状态机请选 `conversation-state-guard`） | `cqrs-async-sync-architecture`, `enterprise-mcp-integration` |
+| **[`cqrs-async-sync-architecture`](./cqrs-async-sync-architecture/SKILL.md)** | B 端多维复杂查询拖垮 OLTP 交易库、同步双写耦合、多路 MQ/Binlog 并发更新 ES 乱序覆盖、消费失败毒丸阻塞队列。 | `distributed-backend`, `cqrs`, `elasticsearch-sync`, `cdc-binlog`, `message-ordering`, `retry-queue`, `eventual-consistency` | 当任务涉及**“B端/运营工作台复杂筛选查询隔离”**、**“DB ➔ ES 异步宽表投影与防乱序”**、**“独立延迟重试队列与 DLQ”**或**“外部履约出库回调闭环”**时加载。 | `persistent-fsm-pipeline-engine` |
+
+---
+
+## 三、 Skill 协同拓扑关系
+
+### 1. `ai-agent` 域闭环协作网络
+
+```text
+    ┌────────────────────────────────────────────────────────────────────────┐
+    │                     agent-lifecycle-observability                      │
+    │                         agent-eval-benchmark                           │
+    │   (持续质量与基准评估环：黄金数据集回归、流式三维延迟度量、会话防污染自动注销)   │
+    └───────────────────────────────────┬────────────────────────────────────┘
+                                        │ 持续回归评估与基线断言
+                                        ▼
+                        ┌─────────────────────────────────────┐
+                        │      conversation-state-guard       │
+                        │ (前置过滤高频请求，锁定上下文核心实体) │
+                        └──────────────────┬──────────────────┘
+                                           │ 放行复杂请求
+                                           ▼
+                        ┌─────────────────────────────────────┐
+                        │   speculative-preloading-workflow   │
+                        │ (前置推测预取数据，充足则单轮2s直答)  │
+                        └──────────────────┬──────────────────┘
+                                           │ 数据不足回退完整ReAct
+                                           ▼
+┌──────────────────────────────────┐               ┌──────────────────────────────────┐
+│   enterprise-mcp-integration     │               │      pseudo-thinking-stream      │
+│ (提供底层安全隔离的业务工具RPC)    │ <───────────> │  (实时推进业务思考进度与心跳保活)  │
+└────────────────┬─────────────────┘               └────────────────┬─────────────────┘
+                 │ 产生结构化数据/卡片                               │ 最终回答阶段
+                 ▼                                                  ▼
+┌──────────────────────────────────┐               ┌──────────────────────────────────┐
+│    stream-rich-media-engine      │ <───────────> │      agent-self-correction       │
+│  (FSM 拦截占位符并流式融合输出卡片)│ (质检卡片输出) │  (若遗漏占位符，500ms无工具自愈救回)│
+└──────────────────────────────────┘               └──────────────────────────────────┘
+```
+
+### 2. `distributed-backend` 域核心交易与读写分离协同网络
+
+```text
+  [入口请求: 预分配业务主键 bizId]
+                 │
+                 ▼
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │                 persistent-fsm-pipeline-engine                       │
+  │  (同库事务写主表 + Outbox任务 ➔ 定时兜底 + 锁Token ➔ DAG管道原子步进)  │
+  └──────────────┬───────────────────────────────────────┬───────────────┘
+                 │ 产出领域事件 (MQ) / 状态快照            │ 写入核心 OLTP 库
+                 ▼                                       ▼
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │                  cqrs-async-sync-architecture                        │
+  │  (多路MQ + CDC Binlog ➔ 聚合组装 + 单调Version防乱序 ➔ ES宽表检索)    │
+  │  (消费/回调失败 ➔ 指数退避独立重试队列 ➔ 封顶转DLQ告警)               │
+  └──────────────────────────────────────────────────────────────────────┘
+                 ▲
+                 │ (混合项目场景下，通过 enterprise-mcp-integration 将查询/动作暴露给上层 Agent)
+```
+
+---
+
+## 四、 配套工程管理与质检资产
+
+- **[`KNOWLEDGE_INVENTORY.md`](./KNOWLEDGE_INVENTORY.md)**：跨项目原始知识全景盘点报告（包含 Batch 1 智能体项目与 Batch 2 跨境交易架构图）。
+- **[`SKILL_CANDIDATES.md`](./SKILL_CANDIDATES.md)**：分批次候选 P0/P1/P2 评级、筛选标准、互斥隔离说明与排除理由。
+- **[`QUALITY_REVIEW.md`](./QUALITY_REVIEW.md)**：依据 8 大严苛维度对所有 Skill 的质量审查审计报告（客观标注 `Source-Verified` 源码实证与 `Architecture Pattern` 架构范式两类证据等级）。
+
+---
+
+## 五、 Coding Agent 加载与使用指导
+
+1. **自动感知与防串台装载**：
+   - 收到编码/架构任务时，先核对本 `INDEX.md` 第一节的**一级技术域路由**，切勿跨技术域错配（如用会话状态机写订单持久层，或用订单状态机管聊天填槽）；
+   - 匹配目标 Skill 后，读取对应 `<skill-name>/SKILL.md`，严格执行其 **【推荐实现方式】**、**【常见反模式】** 与 **【Coding Agent 执行指导】**。
+2. **代码交付前自检**：
+   - 在交付代码前，读取对应 Skill 的 **【验证清单 (Verification Checklist)】** 逐项验证，杜绝并发重入资损、乱序覆盖、线程阻塞、Token 泄露等已知生产事故隐患。
