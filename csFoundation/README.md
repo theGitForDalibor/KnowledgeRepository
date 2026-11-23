@@ -18,7 +18,7 @@
 | 编号 | 知识域 | 课程大纲与索引 | 规划章节 / 知识点 | 核心工程迁移方向 |
 | :---: | :--- | :--- | :---: | :--- |
 | 01 | 数据结构与算法 | [01-data-structures-and-algorithms](./01-data-structures-and-algorithms/README.md) | 7 章 / 22 点（第 1 章 1.1/1.2 已理解，待复习强化） | 内存布局、哈希/索引、DAG 编排、HNSW 向量检索 |
-| 02 | 计算机组成原理 | [02-computer-organization](./02-computer-organization/README.md) | 6 章 / 16 点 | CPU/Cache 局部性、MMU/DMA、GPU 推理带宽直觉 |
+| 02 | 计算机组成原理 | [02-computer-organization](./02-computer-organization/README.md) | 6 章 / 16 点（1.1 已理解，待复习） | CPU/Cache 局部性、MMU/DMA、GPU 推理带宽直觉 |
 | 03 | 操作系统 | [03-operating-systems](./03-operating-systems/README.md) | 7 章 / 21 点 | 线程/协程/Loom、`epoll` 多路复用、OOM、沙箱隔离 |
 | 04 | 计算机网络 | [04-computer-networks](./04-computer-networks/README.md) | 6 章 / 18 点 | TCP 状态机、HTTP/2/SSE/WebSocket、TLS、背压容错 |
 | 05 | 数据库系统原理 | [05-database-systems](./05-database-systems/README.md) | 7 章 / 21 点 | B+Tree/LSM、MVCC/锁、WAL、分布式一致性与 RAG 存储 |
