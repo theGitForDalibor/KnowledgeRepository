@@ -74,7 +74,7 @@
 | :-- | :-------------------------------------------------------------- | :--: | :-------------------------------------------------------------- | :-------: |
 | 5.1 | [存储器金字塔与局部性原理（时间/空间局部性）](./03-memory-hierarchy-and-locality.md) | `P0` | 本课程主归属（四组自检通过）                                                  | 已理解 / 待复习 |
 | 5.2 | [CPU Cache 映射、缓存行（Cache Line）与伪共享](./04-cpu-cache-and-false-sharing.md) | `P0` | 本课程主归属（综合自检通过，未做基准测试） | 已理解 / 待复习 |
-| 5.3 | 多核 Cache 一致性（MESI 直觉）与内存屏障硬件基础                                  | `P1` | 硬件基础归属本课程；JMM/锁机制见 [03-操作系统](../03-operating-systems/README.md) |    未学习    |
+| 5.3 | [多核 Cache 一致性（MESI 直觉）与内存屏障硬件基础](./05-mesi-and-memory-barriers.md) | `P1` | 硬件基础归属本课程；JMM/锁机制见 [03-操作系统](../03-operating-systems/README.md) | 已理解 / 待复习 |
 | 5.4 | 主存（DRAM）机制与 MMU/TLB 硬件寻址支持                                      | `P1` | 硬件支持归属本课程；虚拟内存与分页见 [03-操作系统](../03-operating-systems/README.md) |    未学习    |
 
 > **5.1 重点复习清单**：
@@ -88,6 +88,13 @@
 > - [ ] Write-Through / Write-Back 的性能比较。
 > - [ ] Cache Coherence 与 MESI 的关系。
 > - [ ] `AtomicLong` 的 CAS 竞争、`LongAdder` 分段和 False Sharing 的区别。
+>
+> **5.3 重点复习清单**：
+> - [ ] MESI 四种状态及转换。
+> - [ ] Store Buffer 与 Invalidate Queue 的区别。
+> - [ ] Cache Coherence 与 Memory Consistency 的区别。
+> - [ ] 内存屏障与硬件缓冲机制的关系。
+> - [ ] `volatile` 写读与 `happens-before` 的推导。
 
 ### 第 6 章：输入输出系统与异构计算基础
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
