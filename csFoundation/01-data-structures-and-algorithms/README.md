@@ -64,9 +64,17 @@
 ### 第 3 章：哈希表与概率数据结构
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 3.1 | 哈希函数与冲突解决（拉链法 vs 开放寻址） | `P0` | 本课程主归属 | 未学习 |
-| 3.2 | 扩容机制与工程实现（Java `HashMap` vs Python `dict`） | `P0` | 本课程主归属 | 未学习 |
-| 3.3 | 布隆过滤器（Bloom Filter）与基数估计直觉 | `P1` | 本课程主归属 | 未学习 |
+| 3.1 | [哈希函数与冲突解决（拉链法 vs 开放寻址）](./05-hash-function-and-collision.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 3.2 | [扩容机制与工程实现（Java `HashMap` vs Python `dict`）](./06-hash-table-resizing-and-implementations.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 3.3 | 布隆过滤器（Bloom Filter）与基数估计直觉 | `P1` | 本课程主归属（本轮暂未学习，留待后续） | 未学习 |
+
+> **3.1 & 3.2 重点复习清单**：
+> - [ ] `HashMap` 扩容时二进制掩码（`(hash & oldCapacity) == 0`）的理解与巩固。
+> - [ ] `ConcurrentHashMap` 中 `CAS`、`synchronized`、`volatile` 的职责边界。
+> - [ ] 开放寻址法的墓碑、探测链和聚集问题。
+> - [ ] Python `dict` Compact Dict（`dk_indices` + `dk_entries`）的双数组结构。
+> - [ ] 渐进式 Rehash 的工作量与延迟分布。
+> - [ ] 一致性哈希的环区间和虚拟节点。
 
 ### 第 4 章：树与高级索引结构
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
