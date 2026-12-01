@@ -244,12 +244,15 @@
   - [ ] Java ArrayDeque 与 Python collections.deque 的实现差异和选型。
   - [ ] RingBuffer 判空、判满与边界状态推演（head/tail 环绕与 capacity - 1）。
 - **01-数据结构与算法 3.1 & 3.2（已理解 / 待复习，P0，完成互动推演与逐题自检）**：
-  - [ ] HashMap 扩容时二进制掩码（`(hash & oldCapacity) == 0`）的理解与巩固。
+  - [ ] HashCode 到数组下标的具体计算（如 `capacity = 8` 时 `hash & 7`）。
+  - [ ] 高位扰动与 XOR 计算（如 `h ^ (h >>> 16)`）。
+  - [ ] `equals`/`hashCode` 契约及可变 Key 风险（修改 Key 后 Entry 不会自动迁移）。
+  - [ ] 开放寻址法的墓碑、探测链、聚集问题与线性探测推演（如 `capacity = 8` 下 `A～F`）。
+  - [ ] 负载因子与扩容阈值的数字计算、扩容前后桶下标重新分布与 Lo/Hi Split 位运算。
   - [ ] ConcurrentHashMap 中 CAS、synchronized、volatile 的职责边界。
-  - [ ] 开放寻址法的墓碑、探测链和聚集问题。
   - [ ] Python dict Compact Dict（`dk_indices` + `dk_entries`）的双数组结构。
   - [ ] 渐进式 Rehash 的工作量与延迟分布。
-  - [ ] 一致性哈希的环区间和虚拟节点。
+  - [ ] 一致性哈希环的节点区间、虚拟节点分布及 `1/(N+1)` 迁移比例。
 - **01-数据结构与算法 4.1～4.3（已理解 / 待复习）**：
   - [ ] 4.1 迭代中序遍历与迭代后序遍历的完整实现。
   - [ ] 4.2 AVL 严格高度差与红黑树近似平衡的读写权衡。
