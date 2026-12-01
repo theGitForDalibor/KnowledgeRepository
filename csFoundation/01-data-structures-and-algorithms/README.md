@@ -33,7 +33,7 @@
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
 | 1.1 | [时间复杂度与渐进分析（大 O、均摊复杂度）](./01-time-complexity-and-asymptotic-analysis.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
-| 1.2 | [空间复杂度与常数因子（内存布局与缓存友好性）](./02-space-complexity-and-constant-factors.md) | `P0` | 关联 [02-组成原理：Cache 局部性](../02-computer-organization/README.md) | 已理解 |
+| 1.2 | [空间复杂度与常数因子（内存布局与缓存友好性）](./02-space-complexity-and-constant-factors.md) | `P0` | 关联 [02-组成原理：Cache 局部性](../02-computer-organization/README.md) | 已理解 / 待复习 |
 
 > **第 1 章重点复习清单**：
 > 1. 均摊复杂度：独立推导动态数组容量翻倍时的总复制成本。

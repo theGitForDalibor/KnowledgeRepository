@@ -26,7 +26,7 @@
 | 章节 | 编号 | 知识点 | 优先级 | 状态 | 文档链接 | 最近更新 |
 | :--- | :---: | :--- | :---: | :---: | :--- | :---: |
 | 第1章 复杂度与性能 | 1.1 | 时间复杂度与渐进分析（大 O、均摊复杂度） | `P0` | 已理解 / 待复习 | [1.1 笔记](./01-data-structures-and-algorithms/01-time-complexity-and-asymptotic-analysis.md) | 2026-11-23 |
-| 第1章 复杂度与性能 | 1.2 | 空间复杂度与常数因子（内存布局与缓存友好性） | `P0` | 已理解 | [1.2 笔记](./01-data-structures-and-algorithms/02-space-complexity-and-constant-factors.md) | 2026-11-23 |
+| 第1章 复杂度与性能 | 1.2 | 空间复杂度与常数因子（内存布局与缓存友好性） | `P0` | 已理解 / 待复习 | [1.2 笔记](./01-data-structures-and-algorithms/02-space-complexity-and-constant-factors.md) | 2026-12-01 |
 | 第2章 线性数据结构 | 2.1 | 动态数组与链表（连续内存 vs 指针跳转） | `P0` | 已理解 / 待复习 | [2.1 笔记](./01-data-structures-and-algorithms/03-dynamic-array-and-linked-list.md) | 2026-11-25 |
 | 第2章 线性数据结构 | 2.2 | 栈、队列与双端队列（单调栈/队列直觉） | `P0` | 已理解 / 待复习 | [2.2 笔记](./01-data-structures-and-algorithms/04-stack-queue-and-deque.md) | 2026-11-26 |
 | 第2章 线性数据结构 | 2.3 | 跳表（Skip List）与概率平衡结构 | `P1` | 未学习 | 待创建 | - |
