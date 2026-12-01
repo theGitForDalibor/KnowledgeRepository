@@ -53,22 +53,46 @@ quiz_result: 完成互动学习，迭代中序和后序的完整实现仍需复�
   - **中序迭代**：沿左子树一路不断压栈，到达空节点后弹出栈顶访问，再转向其右子树。
   - **后序迭代**：根节点必须等待左右子树全部完成才能访问；可通过逆序遍历思路（`根 → 右 → 左` 收集后再反转得到 `左 → 右 → 根`）或记录上一次访问节点来实现。
 
-### 3.1 代码示例（Java）
+### 3.1 递归三种 DFS 遍历代码（Java）
+三种递归遍历使用相同的递归结构，区别只在于**访问当前节点 `res.add(root.val)` 放置的位置**。下面三个方法分别对应“进入节点时访问”“左子树返回后访问”“左右子树都返回后访问”。
+
 ```java
 class TreeNode {
     int val;
     TreeNode left, right;
 }
 
-// 1. 递归遍历（以中序为例，前/后序仅调整 visit 位置）
-void inorderRecursive(TreeNode root, List<Integer> res) {
-    if (root == null) return;          // Base Case
-    inorderRecursive(root.left, res);  // 左子树
-    res.add(root.val);                 // 访问当前节点
-    inorderRecursive(root.right, res); // 右子树
+void preorderRecursive(TreeNode root, List<Integer> res) {
+    if (root == null) return;           // Base Case
+    res.add(root.val);                  // 根：先访问
+    preorderRecursive(root.left, res);
+    preorderRecursive(root.right, res);
 }
 
-// 2. 迭代中序遍历（显式栈模拟递归压栈过程）
+void inorderRecursive(TreeNode root, List<Integer> res) {
+    if (root == null) return;
+    inorderRecursive(root.left, res);   // 左
+    res.add(root.val);                  // 根：左子树返回后访问
+    inorderRecursive(root.right, res);  // 右
+}
+
+void postorderRecursive(TreeNode root, List<Integer> res) {
+    if (root == null) return;
+    postorderRecursive(root.left, res);
+    postorderRecursive(root.right, res);
+    res.add(root.val);                  // 根：左右子树都返回后访问
+}
+```
+
+对上文示例树调用三个方法，结果分别是：
+- 前序：`[1, 2, 4, 5, 3]`
+- 中序：`[4, 2, 5, 1, 3]`
+- 后序：`[4, 5, 2, 3, 1]`
+
+**递归栈帧如何对应遍历顺序**：调用 `preorderRecursive(2)` 时，会先执行节点 2 的访问语句，再调用左子树；调用 `inorderRecursive(2)` 时，先进入左子树，左子树返回后才访问 2；调用 `postorderRecursive(2)` 时，要等左右子树调用都返回后才访问 2。每次调用尚未完成时，其当前节点和后续执行位置都保留在该调用的栈帧中，因此返回时能从正确位置继续。
+
+### 3.2 迭代遍历代码（Java）
+```java
 List<Integer> inorderIterative(TreeNode root) {
     List<Integer> res = new ArrayList<>();
     Deque<TreeNode> stack = new ArrayDeque<>();
@@ -85,7 +109,7 @@ List<Integer> inorderIterative(TreeNode root) {
     return res;
 }
 
-// 3. 层序遍历（BFS 队列）
+// 2. 层序遍历（BFS 队列）
 List<Integer> levelOrder(TreeNode root) {
     List<Integer> res = new ArrayList<>();
     if (root == null) return res;
