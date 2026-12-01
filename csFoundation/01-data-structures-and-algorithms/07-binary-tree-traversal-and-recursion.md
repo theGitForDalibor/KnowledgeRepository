@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [binary-tree, traversal, recursion, dfs, bfs, iterative-traversal]
 updated: 2026-12-01
 verified: false
-quiz_result: 完成互动学习，迭代中序和后序的完整实现仍需复习，标为已理解/待复习
+
 ---
 
 # 4.1 二叉树遍历与递归思维

@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [instruction-cycle, registers, stack-frame, abi, calling-convention, jvm, context-switch]
 updated: 2026-12-01
 verified: false
-quiz_result: 综合测验已完成，核心机制已理解，待通过代码推演巩固薄弱点
+
 ---
 
 # 3.1 指令周期、寄存器与函数调用栈帧（ABI 直觉）
@@ -86,9 +86,7 @@ sequenceDiagram
   - 多线程必须各自拥有独立调用栈，避免栈帧、参数、返回地址与执行状态互相覆盖。
   - 操作系统进行线程上下文切换时，需要保存并恢复 `PC`、`SP`、通用寄存器及其他必要的处理器状态；具体保存哪些状态与保存位置取决于操作系统和处理器架构。
 
-## 6. 综合测验表现与薄弱点复习清单
-
-**本次综合测验表现**：已完成 5 项核心检验，能理解 `CALL`/`RET`、Caller-saved 责任归属、递归与循环的栈帧差异、Java 对象/局部变量基本关系以及多线程独立栈的目的，但部分机制仍需通过**代码推演与执行过程分析**（而非背诵概念）进一步巩固：
+## 6. 重点复习清单
 
 - [ ] 寄存器分配、活跃区间、Spill 与 Reload 的推演过程。
 - [ ] Caller-saved / Callee-saved，能够独立推演一次函数调用中的寄存器保护过程。

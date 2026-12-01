@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [mesi, cache-coherence, memory-consistency, store-buffer, invalidate-queue, memory-barrier, volatile, jmm]
 updated: 2026-11-25
 verified: false
-quiz_result: 完成互动教学与综合自检，未做实验验证，标为已理解/待复习
+
 ---
 
 # 5.3 多核 Cache 一致性（MESI 直觉）与内存屏障硬件基础

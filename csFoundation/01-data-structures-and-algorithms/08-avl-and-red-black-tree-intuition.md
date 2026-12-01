@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [bst, avl, red-black-tree, treemap, hashmap-treeify]
 updated: 2026-12-01
 verified: false
-quiz_result: 已掌握平衡设计直觉（不要求手写旋转代码），标为已理解/待复习
+
 ---
 
 # 4.2 平衡二叉搜索树（AVL / 红黑树直觉与取舍）

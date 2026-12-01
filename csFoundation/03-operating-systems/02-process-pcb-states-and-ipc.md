@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [process, pcb, process-states, ipc, pipe, shared-memory, socket, signal]
 updated: 2026-12-01
 verified: false
-quiz_result: 完成互动学习，标为已理解/待复习
+
 ---
 
 # 2.1 进程模型、PCB、进程状态与进程间通信（IPC）

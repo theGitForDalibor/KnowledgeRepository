@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [cpu-cache, cache-line, set-associative, write-back, false-sharing, longadder, contended]
 updated: 2026-11-24
 verified: false
-quiz_result: 综合自检通过（仅完成互动推演与概念自检，尚未完成独立性能基准测试）
+
 ---
 
 # 5.2 CPU Cache 映射、缓存行（Cache Line）与伪共享

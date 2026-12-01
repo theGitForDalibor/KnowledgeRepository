@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [hash-table, hash-function, equals-hashcode, separate-chaining, open-addressing, tombstone]
 updated: 2026-11-30
 verified: false
-quiz_result: 完成互动推演与逐题自检（哈希函数/扰动、equals/hashCode契约、开放寻址与墓碑均通过），未做实验或源码级验证，标为已理解/待复习
+
 ---
 
 # 3.1 哈希函数与冲突解决
@@ -38,7 +38,6 @@ h ^ (h >>> 16)
   - 设 `h = 0x12340000`
   - `h >>> 16 = 0x00001234`
   - `h ^ (h >>> 16) = 0x12341234`
-  *(学习记录：当时已正确理解通过无符号右移和 XOR 将高位信息混入低位的作用。)*
 - **目的与边界**：改善低位分布不佳导致的桶聚集冲突；但**扰动函数不能消除所有 Hash 冲突，也不能保证绝对均匀**。
 
 ## 3. `equals` / `hashCode` 契约与可变 Key 风险
@@ -52,7 +51,7 @@ h ^ (h >>> 16)
 
 ### 3.2 可变对象作为 Key 的风险
 - 若参与 `equals` / `hashCode` 计算的字段在放入 `HashMap` 后发生修改，Key 的 Hash 可能随之改变。
-- **互动学习问答记录（可变 Key 是否自动迁移）**：用户曾在「可变 Key 修改后是否会自动迁移」问题中正确回答**「不会」**——Key 插入 `HashMap` 后，Entry 保留在原来的桶中；`HashMap` **不会**因为 Key 的 `hashCode` 发生变化而自动迁移到新桶；后续 `get` 操作根据新的 Hash 值计算桶位置，可能进入另一个桶而找不到原 Entry（造成逻辑“丢失”与内存泄漏）。*(注：这属于可变 Key 风险，不同于 `HashMap` 扩容时的重新分布。)*
+- **修改后的查找风险**：Key 插入 `HashMap` 后，Entry 保留在原来的桶中；`HashMap` **不会**因为 Key 的 `hashCode` 发生变化而自动迁移到新桶；后续 `get` 操作根据新的 Hash 值计算桶位置，可能进入另一个桶而找不到原 Entry（造成逻辑“丢失”）。*(注：这属于可变 Key 风险，不同于 `HashMap` 扩容时的重新分布。)*
 - **工程建议**：
   - 尽量使用**不可变对象**（如 `String`、不可变值对象）作为 `HashMap` Key；
   - 若某对象存在稳定标识字段，可只使用稳定字段作为 `equals` / `hashCode` 依据；

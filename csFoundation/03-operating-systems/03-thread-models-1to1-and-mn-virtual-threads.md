@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [thread-model, context-switch, virtual-threads, project-loom, carrier-thread, data-race]
 updated: 2026-12-01
 verified: false
-quiz_result: 完成互动学习，标为已理解/待复习
+
 ---
 
 # 2.2 线程模型（内核线程 1:1 vs 用户态线程/虚拟线程 M:N）

@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [array, dynamic-array, linked-list, amortized-analysis, cache-locality, lru, arraylist, linkedlist]
 updated: 2026-11-25
 verified: false
-quiz_result: 完成互动学习与推导检验，标为已理解/待复习
+
 ---
 
 # 2.1 动态数组与链表

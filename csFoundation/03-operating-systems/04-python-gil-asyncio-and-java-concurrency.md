@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [python-gil, asyncio, event-loop, coroutine, multiprocessing, epoll, virtual-threads]
 updated: 2026-12-01
 verified: false
-quiz_result: 完成互动学习，标为已理解/待复习
+
 ---
 
 # 2.3 Python GIL、`asyncio` 事件循环与 Java 线程池/虚拟线程对比

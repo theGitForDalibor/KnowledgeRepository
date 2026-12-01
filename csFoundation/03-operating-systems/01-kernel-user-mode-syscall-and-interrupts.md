@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [kernel-mode, user-mode, syscall, interrupt, exception, page-fault, buffered-io]
 updated: 2026-12-01
 verified: false
-quiz_result: 完成互动学习，标为已理解/待复习
+
 ---
 
 # 1.1 内核态与用户态、系统调用、中断与异常

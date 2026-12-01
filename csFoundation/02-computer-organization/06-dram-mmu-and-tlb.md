@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [dram, sram, virtual-memory, mmu, tlb, page-table, page-fault, asid-pcid, huge-pages]
 updated: 2026-11-25
 verified: false
-quiz_result: 综合自检已完成，Page Fault 的硬件与操作系统职责边界仍需后续复习，标为已理解/待复习
+
 ---
 
 # 5.4 主存（DRAM）机制与 MMU/TLB 硬件寻址支持

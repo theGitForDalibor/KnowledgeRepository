@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [von-neumann, harvard-cache, fetch-decode-execute, memory-wall, virtual-memory, jvm]
 updated: 2026-11-23
 verified: false
-quiz_result: 综合测验 5/5 通过（暂未标为已掌握，待复习强化）
+
 ---
 
 # 1.1 冯·诺依曼体系结构与程序执行全景

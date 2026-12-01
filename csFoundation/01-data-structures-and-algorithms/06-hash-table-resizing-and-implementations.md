@@ -6,7 +6,7 @@ status: 已理解 / 待复习
 tags: [hashmap, python-dict, compact-dict, rehash, concurrenthashmap, consistent-hashing]
 updated: 2026-11-30
 verified: false
-quiz_result: 完成互动推演与逐题自检（扩容/Lo-Hi Split基本通过、ConcurrentHashMap基本通过、一致性哈希通过），未做实验或源码级验证，标为已理解/待复习
+
 ---
 
 # 3.2 哈希表扩容与工程实现（Java `HashMap` vs Python `dict`）
