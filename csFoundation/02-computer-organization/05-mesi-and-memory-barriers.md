@@ -59,6 +59,29 @@ quiz_result: 完成互动教学与综合自检，未做实验验证，标为已�
   - 对同一个 `volatile` 变量，一次写操作与后续读到该写入值的读操作之间建立 **`synchronizes-with`** 关系，从而形成 **`happens-before`** 关系；
   - **可见性传递结果**：发布线程在 `volatile` 写之前执行的所有普通写，对随后读取到该 `volatile` 写入值的线程**全部可见**。
 - **两层重排序与平台适配**：需要严格区分**编译器 / JIT 层面的重排序**与 **CPU 硬件层面的执行/观察顺序**；JVM / JIT 会根据目标 CPU 架构（如 x86 vs ARM）生成满足 JMM 语义的具体实现（如特定内存屏障指令或 `lock` 前缀指令）。
+- **核心边界总结**：**MESI 缓存一致性协议只协调单个缓存行在多核间的最终一致视图，本身不能替代 Java Memory Model（JMM）对跨多个变量执行顺序与可见性的语义保证**。
+
+### 5.1 双线程可见性与重排序代码示例
+```java
+class SharedState {
+    int data = 0;
+    volatile boolean ready = false; // 若去掉 volatile，消费线程可能看到 ready==true 但 data==0
+
+    // 线程 A（发布者）
+    void writer() {
+        data = 42;      // (1) 普通写
+        ready = true;   // (2) volatile 写：阻止 (1) 重排到 (2) 之后，并确保此前修改对读线程可见
+    }
+
+    // 线程 B（消费者）
+    int reader() {
+        while (!ready) { /* 等待 */ } // (3) volatile 读：阻止 (4) 重排到 (3) 之前
+        return data;                  // (4) 普通读：由 happens-before 保证一定读到 42
+    }
+}
+```
+- **无 `volatile` 时的风险**：① 编译器或 CPU 可能重排 `(1)` 和 `(2)`（或 `(3)` 和 `(4)`）；② 写核心的 Store Buffer 滞后或读核心缓存未及时失效，导致线程 B 死循环看不到 `ready == true`，或看到 `ready == true` 却读到旧值 `data == 0`。
+- **加上 `volatile` 后的保证**：通过内存屏障约束与 JMM 规则形成完整传递链：`(1) happens-before (2)`（程序次序）→ `(2) synchronizes-with (3)`（`volatile` 写读同步）→ `(3) happens-before (4)`（程序次序）$\Rightarrow$ **`(1) happens-before (4)`**，确保线程 B 必然读到 `data = 42`。
 
 ## 6. 重点复习清单（待巩固）
 - [ ] MESI 四种状态（M/E/S/I）及典型转换路径（`E→M`、`S→M`、`M→S`、`I→S/E`）。
