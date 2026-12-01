@@ -40,8 +40,8 @@
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
 | 2.1 | [进程模型、PCB 与进程间通信（IPC）](./02-process-pcb-states-and-ipc.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
-| 2.2 | 线程模型（内核线程 1:1 vs 用户态线程/虚拟线程 M:N） | `P0` | 本课程主归属 | 未学习 |
-| 2.3 | Python GIL、`asyncio` 事件循环与 Java 线程池/Loom 对比 | `P0` | 本课程主归属 | 未学习 |
+| 2.2 | [线程模型（内核线程 1:1 vs 用户态线程/虚拟线程 M:N）](./03-thread-models-1to1-and-mn-virtual-threads.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 2.3 | [Python GIL、`asyncio` 事件循环与 Java 线程池/Loom 对比](./04-python-gil-asyncio-and-java-concurrency.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 
 ### 第 3 章：CPU 调度
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
