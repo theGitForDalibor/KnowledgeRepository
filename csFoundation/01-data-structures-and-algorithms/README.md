@@ -57,9 +57,10 @@
 > - [ ] `ArrayList` 与 `LinkedList` 的真实内存布局及缓存性能差异。
 >
 > **2.2 重点复习清单**：
-> - [ ] 单调栈中连续弹出多个元素的独立推导。
-> - [ ] Python `collections.deque` 与 Java `ArrayDeque` 的实现差异。
-> - [ ] RingBuffer 判空判满的独立推演。
+> - [ ] 单调栈连续弹出多个元素时的推演（如 `[5, 4, 3, 2, 1, 6]`）。
+> - [ ] 单调栈整体 $O(n)$ 的均摊复杂度理解。
+> - [ ] Java `ArrayDeque` 与 Python `collections.deque` 的实现差异和选型。
+> - [ ] RingBuffer 判空、判满与边界状态推演（`head`/`tail` 环绕与 `capacity - 1`）。
 
 ### 第 3 章：哈希表与概率数据结构
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |

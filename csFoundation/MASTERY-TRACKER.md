@@ -239,9 +239,10 @@
   - [ ] 双向链表插入、删除时的指针维护和边界处理。
   - [ ] ArrayList 与 LinkedList 的真实内存布局及缓存性能差异。
 - **01-数据结构与算法 2.2（已理解 / 待复习，P0，完成互动推演，未做工程验证）**：
-  - [ ] 单调栈中连续弹出多个元素的独立推导。
-  - [ ] Python collections.deque 与 Java ArrayDeque 的实现差异。
-  - [ ] RingBuffer 判空判满的独立推演。
+  - [ ] 单调栈连续弹出多个元素时的推演（如 `[5, 4, 3, 2, 1, 6]`）。
+  - [ ] 单调栈整体 O(n) 的均摊复杂度理解。
+  - [ ] Java ArrayDeque 与 Python collections.deque 的实现差异和选型。
+  - [ ] RingBuffer 判空、判满与边界状态推演（head/tail 环绕与 capacity - 1）。
 - **01-数据结构与算法 3.1 & 3.2（已理解 / 待复习，P0，完成互动推演与逐题自检）**：
   - [ ] HashMap 扩容时二进制掩码（`(hash & oldCapacity) == 0`）的理解与巩固。
   - [ ] ConcurrentHashMap 中 CAS、synchronized、volatile 的职责边界。
