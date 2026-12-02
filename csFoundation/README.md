@@ -19,7 +19,7 @@
 | :---: | :--- | :--- | :---: | :--- |
 | 01 | 数据结构与算法 | [01-data-structures-and-algorithms](./01-data-structures-and-algorithms/README.md) | 7 章 / 22 点（1.1~1.2、2.1~2.2、3.1~3.2、4.1~4.3 已理解，待复习） | 内存布局、哈希/索引、DAG 编排、HNSW 向量检索 |
 | 02 | 计算机组成原理 | [02-computer-organization](./02-computer-organization/README.md) | 6 章 / 16 点（1.1、3.1、5.1～5.4 已理解，待复习） | CPU/Cache 局部性、MMU/DMA、GPU 推理带宽直觉 |
-| 03 | 操作系统 | [03-operating-systems](./03-operating-systems/README.md) | 7 章 / 21 点（1.1、2.1～2.3 已理解，待复习） | 线程/协程/Loom、`epoll` 多路复用、OOM、沙箱隔离 |
+| 03 | 操作系统 | [03-operating-systems](./03-operating-systems/README.md) | 7 章 / 21 点（1.1、2.1～2.3、3.1～3.2 已理解，待复习） | 线程/协程/Loom、`epoll` 多路复用、OOM、沙箱隔离 |
 | 04 | 计算机网络 | [04-computer-networks](./04-computer-networks/README.md) | 6 章 / 18 点 | TCP 状态机、HTTP/2/SSE/WebSocket、TLS、背压容错 |
 | 05 | 数据库系统原理 | [05-database-systems](./05-database-systems/README.md) | 7 章 / 21 点 | B+Tree/LSM、MVCC/锁、WAL、分布式一致性与 RAG 存储 |
 | 06 | 软件工程 | [06-software-engineering](./06-software-engineering/README.md) | 7 章 / 19 点 | 模块边界、状态机/Workflow、容错、可观测性与 Eval |
