@@ -52,9 +52,9 @@
 ### 第 4 章：并发、同步与死锁
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 4.1 | 竞态条件、临界区与原子操作（CAS） | `P0` | 本课程主归属 | 未学习 |
-| 4.2 | 互斥锁、自旋锁、读写锁与信号量 | `P0` | 本课程主归属 | 未学习 |
-| 4.3 | 死锁四条件、预防/检测与活锁/饥饿 | `P0` | 本课程主归属（数据库锁死锁见 [05-数据库](../05-database-systems/README.md)） | 未学习 |
+| 4.1 | [并发与竞态条件（临界区、JMM 与原子性）](./07-concurrency-race-condition-and-jmm.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 4.2 | [同步原语（Mutex、自旋锁、CAS、Semaphore 与条件变量）](./08-synchronization-primitives-mutex-cas-semaphore.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 4.3 | [死锁四条件、预防/检测、线程状态与 `jstack` 排查](./09-deadlock-prevention-detection-and-jstack.md) | `P0` | 本课程主归属（数据库锁死锁见 [05-数据库](../05-database-systems/README.md)） | 已理解 / 待复习 |
 | 4.4 | 内存可见性与指令重排（结合 JVM JMM 与硬件屏障） | `P1` | 机制串联归属本课程（硬件基础见 [02-组成原理](../02-computer-organization/README.md)） | 未学习 |
 
 ### 第 5 章：内存管理与虚拟内存
