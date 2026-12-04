@@ -62,7 +62,7 @@
 | :--- | :--- | :---: | :--- | :---: |
 | 5.1 | [虚拟内存、分页机制与多级页表](./10-virtual-memory-paging-and-cow.md) | `P0` | OS 机制归属本课程（硬件 MMU/TLB 见 [02-组成原理](../02-computer-organization/README.md)） | 已理解 / 待复习 |
 | 5.2 | [页面置换算法（LRU/Clock）与缺页异常（Page Fault）](./11-page-fault-and-page-replacement.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
-| 5.3 | [Linux 内存管理（RSS/VSZ、Page Cache、Swap 与 OOM Killer）](./12-linux-memory-rss-page-cache-and-oom.md) | `P0` | 本课程主归属（尚有一道 Thread Stack 排查题待答） | 已理解 / 待复习 |
+| 5.3 | [Linux 内存管理（RSS/VSZ、Page Cache、Swap 与 OOM Killer）](./12-linux-memory-rss-page-cache-and-oom.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 
 ### 第 6 章：文件系统与存储 I/O
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
