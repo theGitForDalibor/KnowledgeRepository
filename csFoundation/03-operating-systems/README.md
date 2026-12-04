@@ -73,10 +73,10 @@
 ### 第 7 章：I/O 模型、网络 I/O 与容器隔离
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 7.1 | 五种 I/O 模型（阻塞、非阻塞、多路复用、信号驱动、异步 IO） | `P0` | 本课程主归属 | 未学习 |
-| 7.2 | `select` / `poll` / `epoll` 底层机制与 Reactor 模式 | `P0` | 内核机制归属本课程；Socket/协议栈见 [04-网络](../04-computer-networks/README.md) | 未学习 |
-| 7.3 | 零拷贝技术（`sendfile` / `mmap`） | `P1` | 本课程主归属（硬件基础见 [02-组成原理：DMA](../02-computer-organization/README.md)） | 未学习 |
-| 7.4 | 容器与沙箱隔离基石（Namespace、Cgroups、Seccomp） | `P1` | 本课程主归属 | 未学习 |
+| 7.1 | [五种 I/O 模型（阻塞、非阻塞、多路复用、信号驱动、异步 IO）](./13-io-models-blocking-nio-multiplexing-aio.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 7.2 | [`select` / `poll` / `epoll` 底层机制与 Reactor 模式](./14-select-poll-epoll-and-reactor.md) | `P0` | 内核机制归属本课程；Socket/协议栈见 [04-网络](../04-computer-networks/README.md) | 已理解 / 待复习 |
+| 7.3 | [零拷贝技术（`sendfile` / `mmap`）](./15-zero-copy-mmap-and-sendfile.md) | `P1` | 本课程主归属（硬件基础见 [02-组成原理：DMA](../02-computer-organization/README.md)） | 已理解 / 待复习 |
+| 7.4 | [容器与沙箱隔离基石（Namespace、Cgroups、Seccomp）](./16-containers-namespace-cgroups-seccomp.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
 | 7.5 | Linux 常用排查与观测原语（`/proc`、Load、CPU/IO 指标直觉） | `P2` | 本课程主归属 | 未学习 |
 
 ## 5. 知识点前置依赖

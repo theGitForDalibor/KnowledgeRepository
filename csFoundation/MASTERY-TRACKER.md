@@ -12,11 +12,11 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 01. 数据结构与算法 | 7 | 22 | 11 | 9 | 2 | 9 |
 | 02. 计算机组成原理 | 6 | 16 | 4 | 8 | 4 | 6 |
-| 03. 操作系统 | 7 | 21 | 12 | 7 | 2 | 12 |
+| 03. 操作系统 | 7 | 21 | 12 | 7 | 2 | 16 |
 | 04. 计算机网络 | 6 | 18 | 9 | 8 | 1 | 0 |
 | 05. 数据库系统原理 | 7 | 21 | 11 | 9 | 1 | 0 |
 | 06. 软件工程 | 7 | 19 | 10 | 7 | 2 | 0 |
-| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **27** |
+| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **31** |
 | 07. 跨领域综合知识 | — | 5 | 4 | 1 | 0 | 0 |
 
 ---
@@ -93,10 +93,10 @@
 | 第5章 内存与虚拟内存 | 5.3 | Linux 内存管理（RSS/VSZ、Page Cache、Swap 与 OOM Killer） | `P0` | 已理解 / 待复习 | [5.3 笔记](./03-operating-systems/12-linux-memory-rss-page-cache-and-oom.md) | 2026-12-04 |
 | 第6章 文件系统与存储 | 6.1 | 虚拟文件系统（VFS）、inode 与目录结构 | `P1` | 未学习 | 待创建 | - |
 | 第6章 文件系统与存储 | 6.2 | 文件读写缓冲、`fsync` 落盘与崩溃一致性直觉 | `P1` | 未学习 | 待创建 | - |
-| 第7章 I/O 与容器隔离 | 7.1 | 五种 I/O 模型（阻塞、非阻塞、多路复用、信号驱动、异步 IO） | `P0` | 未学习 | 待创建 | - |
-| 第7章 I/O 与容器隔离 | 7.2 | `select` / `poll` / `epoll` 底层机制与 Reactor 模式 | `P0` | 未学习 | 待创建 | - |
-| 第7章 I/O 与容器隔离 | 7.3 | 零拷贝技术（`sendfile` / `mmap`） | `P1` | 未学习 | 待创建 | - |
-| 第7章 I/O 与容器隔离 | 7.4 | 容器与沙箱隔离基石（Namespace、Cgroups、Seccomp） | `P1` | 未学习 | 待创建 | - |
+| 第7章 I/O 与容器隔离 | 7.1 | 五种 I/O 模型（阻塞、非阻塞、多路复用、信号驱动、异步 IO） | `P0` | 已理解 / 待复习 | [13-io-models-blocking-nio-multiplexing-aio.md](./03-operating-systems/13-io-models-blocking-nio-multiplexing-aio.md) | 2026-12-04 |
+| 第7章 I/O 与容器隔离 | 7.2 | `select` / `poll` / `epoll` 底层机制与 Reactor 模式 | `P0` | 已理解 / 待复习 | [14-select-poll-epoll-and-reactor.md](./03-operating-systems/14-select-poll-epoll-and-reactor.md) | 2026-12-04 |
+| 第7章 I/O 与容器隔离 | 7.3 | 零拷贝技术（`sendfile` / `mmap`） | `P1` | 已理解 / 待复习 | [15-zero-copy-mmap-and-sendfile.md](./03-operating-systems/15-zero-copy-mmap-and-sendfile.md) | 2026-12-04 |
+| 第7章 I/O 与容器隔离 | 7.4 | 容器与沙箱隔离基石（Namespace、Cgroups、Seccomp） | `P1` | 已理解 / 待复习 | [16-containers-namespace-cgroups-seccomp.md](./03-operating-systems/16-containers-namespace-cgroups-seccomp.md) | 2026-12-04 |
 | 第7章 I/O 与容器隔离 | 7.5 | Linux 常用排查与观测原语（`/proc`、Load、CPU/IO 指标直觉） | `P2` | 未学习 | 待创建 | - |
 
 ---
