@@ -61,8 +61,8 @@
 ### 第 5 章：网络安全与加密传输
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 5.1 | 对称/非对称加密、数字证书与 PKI 信任链 | `P1` | 本课程主归属（[审计薄弱补充：SAN 域名校验与三类密钥](./14-certificates-san-and-pki-verification.md)） | 未学习（含审计补充材料） |
-| 5.2 | [TLS 1.2 / 1.3 握手流程与性能优化（会话复用）](./15-https-request-chain-overview.md) | `P0` | 本课程主归属（仅学 HTTPS 四步链路先后关系；TLS 1.2/1.3 内部握手与复用待正式学习） | 学习中（部分学习） |
+| 5.1 | [对称/非对称加密、数字证书与 PKI 信任链](./14-certificates-san-and-pki-verification.md) | `P1` | 本课程主归属（含混合加密、数字签名、CA/TrustStore、`SAN` 域名校验与三类密钥） | 已理解 / 待复习 |
+| 5.2 | [TLS 1.2 / 1.3 握手流程与性能优化（会话复用）](./15-https-request-chain-overview.md) | `P0` | 本课程主归属（含 TLS 1.2/1.3 RTT 边界、ECDHE/PFS、AEAD、Session Resumption 与 0-RTT 重放风险） | 已理解 / 待复习 |
 
 ### 第 6 章：分布式网络工程与性能
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
