@@ -2,8 +2,8 @@
 title: 3.1 UDP 特性、数据报边界与适用场景
 domain: 04-计算机网络
 priority: 理解机制
-status: 待复习
-tags: [udp, datagram, quic, dns, buffer-truncation]
+status: 已理解 / 待复习
+tags: [udp, datagram, quic, dns, buffer-truncation, datagram-packet]
 updated: 2026-12-05
 verified: false
 ---
@@ -12,7 +12,7 @@ verified: false
 
 > **一句话定位**：UDP 是无连接、不可靠但保留**完整应用层消息边界**的轻量级传输层协议，适合低延迟实时传输与作为 QUIC 等现代协议的传输底座。
 
-> **定位说明**：本文档中“UDP 数据报边界与缓冲区截断”属于 **57 题综合审计发现的薄弱知识点补充材料**，并非本阶段正式学习完成的完整章节；本阶段正式学习仅覆盖 UDP 特点、适用场景与端口作用（对应 `3.1` 部分学习）。
+> **学习范围与完成记录（2026-12-05）**：本次正式教学已完成，两道互动验证均通过（① 1200 字节数据报进入 800 字节缓冲区时剩余部分丢弃；② 500、700 字节两个数据报在 800 字节缓冲区中分别接收，不会合并）。
 
 ## 1. 核心概念
 - **面向数据报（Message-Oriented）**：UDP 对应用层每次 `sendto`/`send` 写入的数据单独封装为一个 UDP 数据报（首部 8 字节 + 载荷），**保留消息边界**。
@@ -27,7 +27,8 @@ verified: false
 
 ## 3. 工程实践与常见选型
 - **典型场景**：DNS 查询（单次请求/响应，重传成本低）、音视频/实时游戏（容忍少量丢包但对队头阻塞敏感）、QUIC / HTTP/3（在 UDP 之上构建多路复用与 0-RTT/1-RTT 安全传输）。
-- **端口空间独立性**：UDP 与 TCP 拥有各自独立的 16 位端口空间（0~65535），详见 [3.5 Socket、监听地址与端口空间](./09-socket-listen-address-ports-and-keepalive.md)。
+- **Java `DatagramPacket` 工程实践**：接收端 `DatagramPacket(buf, buf.length)` 必须预先分配足够大的接收缓冲区（避免被截断丢弃），并始终以 **`packet.getLength()`** 获取本次实际收到的字节数，而非直接使用 `buf.length`。
+- **端口空间独立性**：UDP 与 TCP 拥有各自独立的 16 位端口空间（0~65535），详见 [3.5 Socket、监听地址与端口空间](./09-socket-listen-address-ports-and-keepalive.md)（该部分留待后续正式学习）。
 
 ## 4. 常见误区
 - **误区 1**：“UDP 接收缓冲区小了没关系，下次 `recvfrom` 再把剩下的读出来。” → **错误**，单次 `recvfrom` 对应一个数据报，超长部分直接被截断丢弃。

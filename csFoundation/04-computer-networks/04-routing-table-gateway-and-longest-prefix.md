@@ -2,8 +2,8 @@
 title: 2.2 路由表、默认网关与最长前缀匹配
 domain: 04-计算机网络
 priority: 理解机制
-status: 学习中
-tags: [routing-table, longest-prefix-match, default-route, gateway]
+status: 学习中（待综合巩固）
+tags: [routing-table, longest-prefix-match, default-route, gateway, icmp, ping, traceroute]
 updated: 2026-12-05
 verified: false
 ---
@@ -12,7 +12,8 @@ verified: false
 
 > **一句话定位**：路由器与主机通过路由表决定“数据包下一跳交给谁”，当多条路由同时命中目标 IP 时遵循**最长前缀匹配**原则。
 
-> **学习范围说明**：本笔记记录当前阶段正式学习的路由表、默认路由 `0.0.0.0/0` 与最长前缀匹配机制；ICMP（`ping` / `traceroute`）排障细节留待后续正式学习补充。
+> **学习范围说明**：本笔记已覆盖正式学习的路由表、默认网关、最长前缀匹配、`0.0.0.0/0` 及 **ICMP 与网络排障**（关键排障场景验证通过，待综合巩固）。  
+> **待综合巩固**：Traceroute 不同探测模式和中间路由设备过滤 ICMP 时的排障判断。
 
 ## 1. 路由表的作用与核心字段
 主机和路由器内部都维护一张**路由表（Routing Table）**，决定收到 IP 包后从哪个接口发出、下一跳地址是谁。典型条目包含：
@@ -32,6 +33,23 @@ verified: false
 - **`0.0.0.0/0`（默认路由）**：前缀长度为 0，可以匹配任意 IPv4 地址；因为在最长前缀匹配中优先级最低，只有当**没有任何更具体的路由命中时**，才会兜底命中默认路由。
 - **与默认网关的关系**：在普通主机上，默认路由的下一跳就是**默认网关**，所有发往未知外部网络（公网或其他跨网段）的流量都通过默认路由交给默认网关处理。
 
-## 4. 自我检验问题
+## 4. ICMP 与网络排障（2026-12-05 正式学习）
+- **ICMP 协议定位**：IP 网络控制报文协议，用于**错误报告、连通性检测与路径诊断**，不负责应用程序间数据传输；**直接封装在 IP 数据报中，不使用 TCP/UDP 端口**。
+- **常见报文类型**：`Echo Request`（回显请求）、`Echo Reply`（回显应答）、`Destination Unreachable`（目的不可达）、`Time Exceeded`（超时/TTL 耗尽）。
+- **Ping 与常见误判边界**：
+  - `ping` 通过 `Echo Request / Reply` 测量往返 RTT；
+  - **Ping 成功不能证明 TCP 端口可用**（目标端口可能未监听或被防火墙拦截）；
+  - **Ping 超时也不能证明 TCP 服务不可用**（安全组或防火墙可能只过滤 ICMP，却放行 TCP 443）。例如出现 *Ping 超时、但 `nc -vz` TCP 443 建连成功且 HTTPS 返回 200* 时，说明仅 ICMP 被拦截，业务 HTTPS 服务完全正常。
+- **Traceroute 路径探测原理**：
+  - 利用 IPv4 **TTL**（或 IPv6 **Hop Limit**）从 1 开始逐跳递增；每当 TTL/Hop Limit 减至 0，该跳路由器可能返回 `ICMP Time Exceeded`，从而暴露沿途每一跳路由。
+  - 某一跳出现 `* * *` **不一定代表网络断开**，常见原因是该设备过滤或限速了 ICMP 报文。
+  - 平台差异：Linux `traceroute` 可使用不同探测方式（如 UDP/TCP/ICMP），Windows `tracert` 通常使用 `ICMP Echo`。
+- **分层排障工具分工**：
+  - `ping`：ICMP 连通性与 RTT；
+  - `traceroute`：逐跳路径诊断；
+  - `nc -vz host 443`：验证目标 **TCP 端口连通性**；
+  - `curl -v`：进一步检查 **DNS → TCP → TLS → HTTP** 全链路表现。
+
+## 5. 自我检验问题
 1. 若路由表中同时存在 `10.1.0.0/16`、`10.1.2.0/24` 和 `0.0.0.0/0`，目的 IP `10.1.2.88` 会走哪一条？为什么？
 2. 默认路由 `0.0.0.0/0` 为什么放在最后兜底，它的下一跳通常是什么？
