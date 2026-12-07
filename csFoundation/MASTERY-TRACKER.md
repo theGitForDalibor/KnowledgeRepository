@@ -115,7 +115,7 @@
 | 第3章 传输层(TCP/UDP) | 3.4 | TCP 流量控制与拥塞控制（慢启动、拥塞避免、BBR 直觉） | `P0` | 已理解 / 待复习 | [3.4 笔记](./04-computer-networks/08-tcp-flow-and-congestion-control.md) | 2026-12-05 |
 | 第3章 传输层(TCP/UDP) | 3.5 | Socket 编程模型、连接池原理与长连接保活（Keepalive） | `P0` | 未学习（含审计补充） | [3.5 审计补充](./04-computer-networks/09-socket-listen-address-ports-and-keepalive.md) | 2026-12-05 |
 | 第4章 应用层核心协议 | 4.1 | DNS 解析过程、缓存与常见故障 | `P1` | 学习中（待综合巩固） | [4.1 笔记](./04-computer-networks/10-dns-resolution-and-records.md) | 2026-12-05 |
-| 第4章 应用层核心协议 | 4.2 | HTTP/1.1 语义、管线化与队头阻塞 | `P0` | 已理解 / 待复习 | [4.2 笔记](./04-computer-networks/11-http11-stateless-keepalive-and-hol.md) | 2026-12-05 |
+| 第4章 应用层核心协议 | 4.2 | HTTP/1.1 语义、管线化与队头阻塞（4.2.1 状态码与幂等性：已完成；4.2.2 HTTP 缓存：已完成；4.2.3 Web 安全：已完成） | `P0` | 已理解 / 待复习 | [4.2 笔记](./04-computer-networks/11-http11-stateless-keepalive-and-hol.md) | 2026-12-07 |
 | 第4章 应用层核心协议 | 4.3 | HTTP/2 多路复用、头部压缩与 HTTP/3（QUIC）直觉 | `P1` | 已理解 / 待复习 | [4.3 笔记](./04-computer-networks/12-http2-http3-and-quic.md) | 2026-12-07 |
 | 第4章 应用层核心协议 | 4.4 | 流式传输协议：SSE（Server-Sent Events）vs WebSocket vs Chunked | `P0` | 已理解 / 待复习 | [4.4 笔记](./04-computer-networks/13-sse-websocket-and-chunked.md) | 2026-12-07 |
 | 第5章 安全与加密传输 | 5.1 | 对称/非对称加密、数字证书与 PKI 信任链 | `P1` | 已理解 / 待复习 | [5.1 笔记](./04-computer-networks/14-certificates-san-and-pki-verification.md) | 2026-12-05 |

@@ -54,7 +54,7 @@
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
 | 4.1 | [DNS 解析过程、缓存与常见故障](./10-dns-resolution-and-records.md) | `P1` | 本课程主归属（含 A/AAAA/CNAME/TXT、TTL/JVM 缓存、UDP/TCP 53 与 `dig` 排障） | 学习中（待综合巩固） |
-| 4.2 | [HTTP/1.1 语义、管线化与队头阻塞](./11-http11-stateless-keepalive-and-hol.md) | `P0` | 本课程主归属（已学无状态/Session/Cookie/JWT/Keep-Alive/Pipelining HOL） | 已理解 / 待复习 |
+| 4.2 | [HTTP/1.1 语义、管线化与队头阻塞（含 4.2.1 状态码与幂等性、4.2.2 HTTP 缓存、4.2.3 Web 安全）](./11-http11-stateless-keepalive-and-hol.md) | `P0` | 本课程主归属（`4.2.1`、`4.2.2`、`4.2.3` 均已完成；网关 `502`/`503`/`504` 归入第 6 章） | 已理解 / 待复习 |
 | 4.3 | [HTTP/2 多路复用、头部压缩与 HTTP/3（QUIC）直觉](./12-http2-http3-and-quic.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
 | 4.4 | [流式传输协议：SSE（Server-Sent Events）vs WebSocket vs Chunked](./13-sse-websocket-and-chunked.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 
