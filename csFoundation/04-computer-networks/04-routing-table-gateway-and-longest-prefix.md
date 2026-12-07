@@ -2,18 +2,18 @@
 title: 2.2 路由表、默认网关与最长前缀匹配
 domain: 04-计算机网络
 priority: 理解机制
-status: 学习中（待综合巩固）
+status: 已理解 / 待复习
 tags: [routing-table, longest-prefix-match, default-route, gateway, icmp, ping, traceroute]
-updated: 2026-12-05
+updated: 2026-12-07
 verified: false
+quiz_result: 完成 2.2 综合巩固与互动验收，标为已理解 / 待复习
 ---
 
 # 2.2 路由表、默认网关与最长前缀匹配
 
 > **一句话定位**：路由器与主机通过路由表决定“数据包下一跳交给谁”，当多条路由同时命中目标 IP 时遵循**最长前缀匹配**原则。
 
-> **学习范围说明**：本笔记已覆盖正式学习的路由表、默认网关、最长前缀匹配、`0.0.0.0/0` 及 **ICMP 与网络排障**（关键排障场景验证通过，待综合巩固）。  
-> **待综合巩固**：Traceroute 不同探测模式和中间路由设备过滤 ICMP 时的排障判断。
+> **学习范围说明**：本笔记已覆盖正式学习的路由表、默认网关、最长前缀匹配、`0.0.0.0/0` 及 **ICMP 与多模式 Traceroute 分层排障**（已完成综合巩固与互动验收）。
 
 ## 1. 路由表的作用与核心字段
 主机和路由器内部都维护一张**路由表（Routing Table）**，决定收到 IP 包后从哪个接口发出、下一跳地址是谁。典型条目包含：
@@ -40,16 +40,24 @@ verified: false
   - `ping` 通过 `Echo Request / Reply` 测量往返 RTT；
   - **Ping 成功不能证明 TCP 端口可用**（目标端口可能未监听或被防火墙拦截）；
   - **Ping 超时也不能证明 TCP 服务不可用**（安全组或防火墙可能只过滤 ICMP，却放行 TCP 443）。例如出现 *Ping 超时、但 `nc -vz` TCP 443 建连成功且 HTTPS 返回 200* 时，说明仅 ICMP 被拦截，业务 HTTPS 服务完全正常。
-- **Traceroute 路径探测原理**：
+- **Traceroute 路径探测原理与模式差异**：
   - 利用 IPv4 **TTL**（或 IPv6 **Hop Limit**）从 1 开始逐跳递增；每当 TTL/Hop Limit 减至 0，该跳路由器可能返回 `ICMP Time Exceeded`，从而暴露沿途每一跳路由。
-  - 某一跳出现 `* * *` **不一定代表网络断开**，常见原因是该设备过滤或限速了 ICMP 报文。
-  - 平台差异：Linux `traceroute` 可使用不同探测方式（如 UDP/TCP/ICMP），Windows `tracert` 通常使用 `ICMP Echo`。
+  - **`* * *` 不代表目标网络必然不通**：中间网络设备可能过滤、限速或不返回探测所需的 ICMP 报文。**必须区分“路径探测响应”与“实际业务连接结果”**。
+  - **三种常见探测模式对比**：
+    | 探测模式 | 基本特点 | 工程用途 |
+    | :--- | :--- | :--- |
+    | **UDP Traceroute** | 传统 Linux `traceroute` 默认方式，发送高端口 UDP 包 | 易被防火墙拦截，适合基础路径观察 |
+    | **ICMP Traceroute** | 发送 `ICMP Echo`（Windows `tracert` 默认、`traceroute -I`） | 与 `ping` 同协议族，若中途禁 ICMP 则整段无回显 |
+    | **TCP Traceroute** | 发送目标端口的 `TCP SYN` 包（如 `traceroute -T -p 443`） | **直接验证实际业务端口（如 80/443）沿途路径与防火墙策略** |
 - **分层排障工具分工**：
-  - `ping`：ICMP 连通性与 RTT；
-  - `traceroute`：逐跳路径诊断；
-  - `nc -vz host 443`：验证目标 **TCP 端口连通性**；
-  - `curl -v`：进一步检查 **DNS → TCP → TLS → HTTP** 全链路表现。
+  - `ping`：ICMP 连通性与 RTT（不可仅凭 `ping` 判断 TCP 服务状态）；
+  - `traceroute` / TCP `traceroute`：逐跳路径诊断与业务端口路径验证；
+  - `nc -vz host 443` / `curl -v`：**验证实际 TCP 业务连通性**及 **DNS → TCP → TLS → HTTP** 全链路表现。
 
-## 5. 自我检验问题
+## 5. 建议复习项
+- [ ] UDP、ICMP、TCP traceroute 的具体探测报文与响应机制差异。
+- [ ] 中间设备过滤 ICMP 时的分层排障方法。
+
+## 6. 自我检验问题
 1. 若路由表中同时存在 `10.1.0.0/16`、`10.1.2.0/24` 和 `0.0.0.0/0`，目的 IP `10.1.2.88` 会走哪一条？为什么？
 2. 默认路由 `0.0.0.0/0` 为什么放在最后兜底，它的下一跳通常是什么？

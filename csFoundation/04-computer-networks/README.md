@@ -38,8 +38,8 @@
 ### 第 2 章：网络层（IP 与路由）
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 2.1 | [IPv4/IPv6 地址、CIDR 子网划分与 NAT 机制](./03-ipv4-cidr-subnetting-and-nat.md) | `P1` | 本课程主归属（含 IPv4/CIDR/NAT/PAT 与 IPv6 基础双栈） | 学习中（待综合巩固） |
-| 2.2 | [路由表、网关转发与 ICMP（Ping/Traceroute 排障）](./04-routing-table-gateway-and-longest-prefix.md) | `P1` | 本课程主归属（含路由表/最长前缀/ICMP 与分层排障） | 学习中（待综合巩固） |
+| 2.1 | [IPv4/IPv6 地址、CIDR 子网划分与 NAT 机制](./03-ipv4-cidr-subnetting-and-nat.md) | `P1` | 本课程主归属（含 IPv4/CIDR/NAT/PAT、IPv6 双栈与 Happy Eyeballs 竞速） | 已理解 / 待复习 |
+| 2.2 | [路由表、网关转发与 ICMP（Ping/Traceroute 排障）](./04-routing-table-gateway-and-longest-prefix.md) | `P1` | 本课程主归属（含路由表/最长前缀/ICMP 与 UDP/ICMP/TCP Traceroute 分层排障） | 已理解 / 待复习 |
 
 ### 第 3 章：传输层（TCP 与 UDP）
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
@@ -48,12 +48,12 @@
 | 3.2 | [TCP 可靠传输机制（序列号、ACK、超时重传、滑动窗口）](./06-tcp-byte-stream-and-framing.md) | `P0` | 本课程主归属（含按字节编号、累计 ACK、RTO/指数退避、粘包拆包与 Netty 解码） | 已理解（待综合巩固） |
 | 3.3 | [TCP 连接状态机（三次握手、四次挥手、TIME_WAIT/CLOSE_WAIT/RST）](./07-tcp-handshake-teardown-and-timewait.md) | `P0` | 本课程主归属（含四元组、握手/挥手、TIME_WAIT、`CLOSE_WAIT`/`RST` 与连接池空闲超时） | 已理解 / 待复习 |
 | 3.4 | [TCP 流量控制与拥塞控制（慢启动、拥塞避免、BBR 直觉）](./08-tcp-flow-and-congestion-control.md) | `P0` | 本课程主归属（含流控/拥塞控制、`min(rwnd,cwnd)`、慢启动/拥塞避免/快速重传、Cubic vs BBR） | 已理解 / 待复习 |
-| 3.5 | Socket 编程模型、连接池原理与长连接保活（Keepalive） | `P0` | `epoll` 见 [03-操作系统](../03-operating-systems/README.md)；[审计薄弱补充：监听地址与端口空间](./09-socket-listen-address-ports-and-keepalive.md) | 未学习（含审计补充材料） |
+| 3.5 | [Socket 编程模型、连接池原理与长连接保活（Keepalive）](./09-socket-listen-address-ports-and-keepalive.md) | `P0` | `epoll` 见 [03-操作系统](../03-operating-systems/README.md)（含 Socket 生命周期/队列、连接池超时与背压） | 已理解 / 待复习 |
 
 ### 第 4 章：应用层核心协议
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 4.1 | [DNS 解析过程、缓存与常见故障](./10-dns-resolution-and-records.md) | `P1` | 本课程主归属（含 A/AAAA/CNAME/TXT、TTL/JVM 缓存、UDP/TCP 53 与 `dig` 排障） | 学习中（待综合巩固） |
+| 4.1 | [DNS 解析过程、缓存与常见故障](./10-dns-resolution-and-records.md) | `P1` | 本课程主归属（含 A/AAAA/CNAME/TXT、权威/递归 DNS、JVM 缓存与连接池切流排查） | 已理解 / 待复习 |
 | 4.2 | [HTTP/1.1 语义、管线化与队头阻塞（含 4.2.1 状态码与幂等性、4.2.2 HTTP 缓存、4.2.3 Web 安全）](./11-http11-stateless-keepalive-and-hol.md) | `P0` | 本课程主归属（`4.2.1`、`4.2.2`、`4.2.3` 均已完成；网关 `502`/`503`/`504` 归入第 6 章） | 已理解 / 待复习 |
 | 4.3 | [HTTP/2 多路复用、头部压缩与 HTTP/3（QUIC）直觉](./12-http2-http3-and-quic.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
 | 4.4 | [流式传输协议：SSE（Server-Sent Events）vs WebSocket vs Chunked](./13-sse-websocket-and-chunked.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
@@ -67,7 +67,7 @@
 ### 第 6 章：分布式网络工程与性能
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 6.1 | 负载均衡（L4 vs L7）与反向代理（Nginx/网关缓冲陷阱） | `P1` | 本课程主归属（[审计薄弱补充：Nginx 两段 TCP 连接与 L4 区别](./16-nginx-reverse-proxy-and-load-balancing.md)） | 未学习（含审计补充材料） |
+| 6.1 | [负载均衡（L4 vs L7）与反向代理（Nginx/网关缓冲陷阱）](./16-nginx-reverse-proxy-and-load-balancing.md) | `P1` | 本课程主归属（含算法/长连接倾斜、健康检查与优雅下线、XFF/Proxy Protocol、upstream 连接池与排障） | 已理解 / 待复习 |
 | 6.2 | RPC 通信与序列化取舍（REST/JSON vs gRPC/Protobuf） | `P1` | 本课程主归属 | 未学习 |
 | 6.3 | 网络背压、超时控制与断连恢复 | `P0` | 传输层/连接背压归属本课程；跨层全链路见 [07-跨领域](../07-cross-domain/README.md) | 未学习 |
 

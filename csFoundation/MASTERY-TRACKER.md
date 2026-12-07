@@ -13,10 +13,10 @@
 | 01. 数据结构与算法 | 7 | 22 | 11 | 9 | 2 | 9 |
 | 02. 计算机组成原理 | 6 | 16 | 4 | 8 | 4 | 6 |
 | 03. 操作系统 | 7 | 21 | 12 | 7 | 2 | 16 |
-| 04. 计算机网络 | 6 | 18 | 9 | 8 | 1 | 11（+3学习中/待巩固） |
+| 04. 计算机网络 | 6 | 18 | 9 | 8 | 1 | 16 |
 | 05. 数据库系统原理 | 7 | 21 | 11 | 9 | 1 | 0 |
 | 06. 软件工程 | 7 | 19 | 10 | 7 | 2 | 0 |
-| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **42（+3网络待巩固）** |
+| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **47** |
 | 07. 跨领域综合知识 | — | 5 | 4 | 1 | 0 | 0 |
 
 ---
@@ -107,20 +107,20 @@
 | :--- | :---: | :--- | :---: | :---: | :--- | :---: |
 | 第1章 体系结构与链路 | 1.1 | OSI 与 TCP/IP 分层模型、封装与解封装 | `P0` | 已理解 / 待复习 | [1.1 笔记](./04-computer-networks/01-osi-tcpip-layers-and-encapsulation.md) | 2026-12-05 |
 | 第1章 体系结构与链路 | 1.2 | 物理层与数据链路层基础（MAC、ARP、MTU/分片） | `P2` | 已理解 / 待复习 | [1.2 笔记](./04-computer-networks/02-mac-arp-mtu-mss-and-ip-fragmentation.md) | 2026-12-05 |
-| 第2章 网络层(IP与路由) | 2.1 | IPv4/IPv6 地址、CIDR 子网划分与 NAT 机制 | `P1` | 学习中（待综合巩固） | [2.1 笔记](./04-computer-networks/03-ipv4-cidr-subnetting-and-nat.md) | 2026-12-05 |
-| 第2章 网络层(IP与路由) | 2.2 | 路由表、网关转发与 ICMP（Ping/Traceroute 排障） | `P1` | 学习中（待综合巩固） | [2.2 笔记](./04-computer-networks/04-routing-table-gateway-and-longest-prefix.md) | 2026-12-05 |
+| 第2章 网络层(IP与路由) | 2.1 | IPv4/IPv6 地址、CIDR 子网划分与 NAT 机制 | `P1` | 已理解 / 待复习 | [2.1 笔记](./04-computer-networks/03-ipv4-cidr-subnetting-and-nat.md) | 2026-12-07 |
+| 第2章 网络层(IP与路由) | 2.2 | 路由表、网关转发与 ICMP（Ping/Traceroute 排障） | `P1` | 已理解 / 待复习 | [2.2 笔记](./04-computer-networks/04-routing-table-gateway-and-longest-prefix.md) | 2026-12-07 |
 | 第3章 传输层(TCP/UDP) | 3.1 | UDP 特性与适用场景（QUIC/实时传输基础） | `P1` | 已理解 / 待复习 | [3.1 笔记](./04-computer-networks/05-udp-datagram-and-boundaries.md) | 2026-12-05 |
 | 第3章 传输层(TCP/UDP) | 3.2 | TCP 可靠传输机制（序列号、ACK、超时重传、滑动窗口） | `P0` | 已理解（待综合巩固） | [3.2 笔记](./04-computer-networks/06-tcp-byte-stream-and-framing.md) | 2026-12-05 |
 | 第3章 传输层(TCP/UDP) | 3.3 | TCP 连接状态机（三次握手、四次挥手、TIME_WAIT/CLOSE_WAIT/RST） | `P0` | 已理解 / 待复习 | [3.3 笔记](./04-computer-networks/07-tcp-handshake-teardown-and-timewait.md) | 2026-12-05 |
 | 第3章 传输层(TCP/UDP) | 3.4 | TCP 流量控制与拥塞控制（慢启动、拥塞避免、BBR 直觉） | `P0` | 已理解 / 待复习 | [3.4 笔记](./04-computer-networks/08-tcp-flow-and-congestion-control.md) | 2026-12-05 |
-| 第3章 传输层(TCP/UDP) | 3.5 | Socket 编程模型、连接池原理与长连接保活（Keepalive） | `P0` | 未学习（含审计补充） | [3.5 审计补充](./04-computer-networks/09-socket-listen-address-ports-and-keepalive.md) | 2026-12-05 |
-| 第4章 应用层核心协议 | 4.1 | DNS 解析过程、缓存与常见故障 | `P1` | 学习中（待综合巩固） | [4.1 笔记](./04-computer-networks/10-dns-resolution-and-records.md) | 2026-12-05 |
+| 第3章 传输层(TCP/UDP) | 3.5 | Socket 编程模型、连接池原理与长连接保活（Keepalive） | `P0` | 已理解 / 待复习 | [3.5 笔记](./04-computer-networks/09-socket-listen-address-ports-and-keepalive.md) | 2026-12-07 |
+| 第4章 应用层核心协议 | 4.1 | DNS 解析过程、缓存与常见故障 | `P1` | 已理解 / 待复习 | [4.1 笔记](./04-computer-networks/10-dns-resolution-and-records.md) | 2026-12-07 |
 | 第4章 应用层核心协议 | 4.2 | HTTP/1.1 语义、管线化与队头阻塞（4.2.1 状态码与幂等性：已完成；4.2.2 HTTP 缓存：已完成；4.2.3 Web 安全：已完成） | `P0` | 已理解 / 待复习 | [4.2 笔记](./04-computer-networks/11-http11-stateless-keepalive-and-hol.md) | 2026-12-07 |
 | 第4章 应用层核心协议 | 4.3 | HTTP/2 多路复用、头部压缩与 HTTP/3（QUIC）直觉 | `P1` | 已理解 / 待复习 | [4.3 笔记](./04-computer-networks/12-http2-http3-and-quic.md) | 2026-12-07 |
 | 第4章 应用层核心协议 | 4.4 | 流式传输协议：SSE（Server-Sent Events）vs WebSocket vs Chunked | `P0` | 已理解 / 待复习 | [4.4 笔记](./04-computer-networks/13-sse-websocket-and-chunked.md) | 2026-12-07 |
 | 第5章 安全与加密传输 | 5.1 | 对称/非对称加密、数字证书与 PKI 信任链 | `P1` | 已理解 / 待复习 | [5.1 笔记](./04-computer-networks/14-certificates-san-and-pki-verification.md) | 2026-12-05 |
 | 第5章 安全与加密传输 | 5.2 | TLS 1.2 / 1.3 握手流程与性能优化（会话复用） | `P0` | 已理解 / 待复习 | [5.2 笔记](./04-computer-networks/15-https-request-chain-overview.md) | 2026-12-05 |
-| 第6章 分布式网络工程 | 6.1 | 负载均衡（L4 vs L7）与反向代理（Nginx/网关缓冲陷阱） | `P1` | 未学习（含审计补充） | [6.1 审计补充](./04-computer-networks/16-nginx-reverse-proxy-and-load-balancing.md) | 2026-12-05 |
+| 第6章 分布式网络工程 | 6.1 | 负载均衡（L4 vs L7）与反向代理（Nginx/网关缓冲陷阱） | `P1` | 已理解 / 待复习 | [6.1 笔记](./04-computer-networks/16-nginx-reverse-proxy-and-load-balancing.md) | 2026-12-07 |
 | 第6章 分布式网络工程 | 6.2 | RPC 通信与序列化取舍（REST/JSON vs gRPC/Protobuf） | `P1` | 未学习 | 待创建 | - |
 | 第6章 分布式网络工程 | 6.3 | 网络背压、超时控制与断连恢复 | `P0` | 未学习 | 待创建 | - |
 

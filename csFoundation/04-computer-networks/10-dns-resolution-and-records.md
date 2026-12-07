@@ -2,18 +2,18 @@
 title: 4.1 DNS 解析过程、记录类型与常见故障
 domain: 04-计算机网络
 priority: 理解机制
-status: 学习中（待综合巩固）
-tags: [dns, a-record, aaaa, cname, txt, ttl, cache, tcp-53, udp-53, troubleshooting]
-updated: 2026-12-05
+status: 已理解 / 待复习
+tags: [dns, a-record, aaaa, cname, txt, ttl, cache, jvm, tcp-53, udp-53, troubleshooting]
+updated: 2026-12-07
 verified: false
+quiz_result: 完成 4.1 综合巩固与互动验收，标为已理解 / 待复习
 ---
 
 # 4.1 DNS 解析过程、记录类型与常见故障
 
 > **一句话定位**：DNS 是互联网的分布式名称解析系统，负责将人类可读的域名逐级解析为目标 IP 地址（A/AAAA）或路由别名（CNAME）。
 
-> **学习范围与完成记录（2026-12-05）**：已正式讲授 DNS 记录类型（`A`/`AAAA`/`CNAME`/`TXT`）、TTL 与多层缓存、UDP 53 与 `TC` 标志回退 TCP 53，以及超时/污染排查，关键场景验证通过。  
-> **待综合巩固**：JVM DNS 缓存、连接池旧连接、权威 DNS 与递归 DNS 的组合排查。
+> **学习范围与完成记录（2026-12-07）**：已完成 DNS 记录类型（`A`/`AAAA`/`CNAME`/`TXT`）、权威 vs 递归 DNS、TTL 与 JVM DNS 缓存、HTTP 连接池旧连接切流排障，以及 UDP/TCP 53 与 `dig`/`ss` 排障验收。
 
 ## 1. 核心记录类型：A、AAAA、CNAME 与 TXT
 | 记录类型 | 映射目标 | 核心特点与解析行为 |
@@ -28,11 +28,16 @@ verified: false
 ## 2. 分层解析流程与多级缓存
 1. **本地缓存查询**：浏览器缓存 → 操作系统 `hosts` 与 OS DNS Cache。
 2. **本地递归解析器（Local DNS）**：向 ISP 或内网配置的 DNS Resolver 发起递归查询。
-3. **迭代查询链路**：若 Local DNS 未命中缓存，依次询问 **根域名服务器（`.`） → 顶级域服务器（`.com`） → 权威域名服务器（`example.com`）**，最终拿到 `A`/`AAAA`（若返回 `CNAME` 则继续跟进解析）。
-4. **TTL 与多层缓存（含 JVM 侧）**：
-   - DNS **TTL** 控制域名记录在递归 DNS 与操作系统本地可缓存的时间；修改 DNS 记录后**不代表所有客户端会立刻切换**。
-   - 现实链路中，**递归 DNS、操作系统、JVM 和应用层连接池**各自可能持有缓存或已建立的旧连接；
-   - Java 中可通过 `networkaddress.cache.ttl` 控制 JVM DNS 缓存策略（具体行为依赖 JDK 版本与安全配置）。需要注意：**DNS 记录自身的 TTL 与 JVM DNS 缓存不是同一个概念**。
+3. **迭代查询链路与权威/递归 DNS 职责**：
+   - **权威 DNS（Authoritative DNS）**：域名记录的真实源头，负责保存并签发域名的最新权威解析结果；
+   - **递归 DNS（Recursive Resolver / Local DNS）**：代表客户端向根域（`.`）→ 顶级域（`.com`）→ 权威 DNS 逐级查询并缓存结果。
+   - **排障关键**：**递归 DNS 可能缓存旧记录**，因此切流异常时必须检查应用实际使用的 DNS 服务器，并通过 `dig @<dns-server> <domain>` 指定不同递归/权威 DNS 对比结果。
+4. **TTL、JVM DNS 缓存与连接池旧连接叠加问题**：
+   - DNS **TTL** 控制递归 DNS 与 OS 本地可缓存的时间；但**DNS TTL 到期不代表 JVM 一定立即重新解析**。
+   - **JVM 独立 DNS 缓存**：JVM 内部维护自己的 `InetAddress` 解析缓存，其中 **`networkaddress.cache.ttl`** 是决定成功解析结果缓存时长的核心配置（不同 JDK/安全策略默认值不同）。
+   - **TCP 连接池粘滞**：**已建立的 TCP 连接不会因为 DNS 记录更新而自动迁移**，HTTP 连接池可能继续复用已经连向旧 IP 的长连接。
+   - **重启归因陷阱**：**重启 JVM 会同时清除进程内 DNS 缓存并销毁原连接池**，因此“重启恢复”不能单独证明故障究竟来自 JVM DNS 缓存还是连接池长连接。
+   - **工程定位与切流协同**：可使用 **`ss -tnp`** 检查 Java 进程当前实际连接的远端 IP；平滑 DNS 切流需要同时协调 **JVM DNS 缓存策略、客户端连接池空闲回收与服务端连接超时**。
 
 ## 3. TCP 53 vs UDP 53 与常见 DNS 故障排查（2026-12-05 正式学习）
 - **UDP 53 与 TCP 53 的切换**：
@@ -53,7 +58,11 @@ verified: false
 - **误区 1**：“配置了 CNAME 就不用再解析 A/AAAA 记录了。” → **错误**，CNAME 只是域名别名，客户端最终建连必须依赖继续解析出的 A（IPv4）或 AAAA（IPv6）地址。
 - **误区 2**：“DNS 默认只用 UDP 53 端口，永远不用 TCP。” → **错误**，常规小报文查询优先用 UDP 53，但当响应超过限制（未启用或超出 EDNS0 载荷）发生截断（`TC` 标志位）或进行主从区域传送（AXFR）时，会切换为 **TCP 53**。
 
-## 6. 自我检验问题
+## 6. 建议复习项
+- [ ] 权威 DNS、递归 DNS、JVM DNS 缓存和 HTTP 连接池的联合排障流程。
+- [ ] Java DNS 缓存策略与连接池生命周期的协调实践。
+
+## 7. 自我检验问题
 1. `A` 记录、`AAAA` 记录和 `CNAME` 记录分别返回什么？解析到 `CNAME` 后为什么还不能直接发起 TCP 握手？
 2. 为什么接入 CDN 或云负载均衡时普遍使用 `CNAME` 而不是直接写死 `A` 记录？
 3. 更改线上域名的 DNS 解析 IP 后，为什么不能指望所有用户立刻切换到新 IP？

@@ -1,18 +1,19 @@
 ---
 title: 3.5 Socket 监听地址、端口空间与连接池保活
 domain: 04-计算机网络
-priority: 必须深入掌握
-status: 待复习
-tags: [socket, listen, loopback, port-space, keepalive, connection-pool]
-updated: 2026-12-05
+priority: P0
+status: 已理解 / 待复习
+tags: [socket, listen, backlog, accept-queue, connection-pool, keepalive, epoll, eventloop, backpressure]
+updated: 2026-12-07
 verified: false
+quiz_result: 完成 3.5 正式学习与互动验收，标为已理解 / 待复习
 ---
 
 # 3.5 Socket 监听地址、端口空间与连接池保活
 
 > **一句话定位**：正确区分 `127.0.0.1` 与 `0.0.0.0` 的绑定边界、TCP/UDP 独立端口空间以及连接池 Keepalive 机制，是服务端网络部署与排障的基础。
 
-> **定位说明**：本文档为 **57 题综合审计发现的薄弱知识点补充材料**（监听地址、`TCP/UDP` 独立端口空间），`3.5` 主题尚未列入本阶段正式学习完成范围（HTTP/1.1 Keep-Alive 见 [4.2 笔记](./11-http11-stateless-keepalive-and-hol.md)）。
+> **定位说明**：本篇已合并原审计补充（监听地址、`TCP/UDP` 独立端口空间）与本轮正式学习的 `3.5.1` 服务端 Socket 生命周期与队列、`3.5.2` 客户端连接池与超时、`3.5.3` `epoll`/EventLoop 与背压，达到正式完成状态（HTTP/1.1 Keep-Alive 基础另见 [4.2 笔记](./11-http11-stateless-keepalive-and-hol.md)）。
 
 ## 1. 监听地址：`127.0.0.1` vs `0.0.0.0`
 | 监听地址 | 含义 | 可达性边界 |
@@ -31,18 +32,67 @@ verified: false
 - **同端口号不必然冲突**：同一个数字端口可以同时被一个 TCP 服务和一个 UDP 服务绑定（例如 DNS 同时监听 `TCP 53` 和 `UDP 53`；HTTP/2 与 HTTP/3 可同时监听 `TCP 443` 和 `UDP 443`）。
 - **结论**：不能简单地说 `TCP 80` 和 `UDP 80` 一定冲突；真正冲突的是“**相同协议 + 相同 IP（或冲突的通配地址）+ 相同端口**”（在未开启 `SO_REUSEPORT` 等机制时）。
 
-## 3. 连接池原理与长连接保活（Keepalive）
-- **为什么需要连接池**：复用已建立的 TCP（及 TLS）连接，消除每次请求的 3 次握手（1 RTT）与 TLS 握手（1~2 RTT）开销，并避免海量短连接导致服务端/客户端 `TIME_WAIT` 堆积。
-- **HTTP Keep-Alive vs TCP Keepalive**：
-  - **HTTP Keep-Alive**：应用层决定一条 TCP 连接在一次请求响应后不立即关闭，可继续复用发送后续 HTTP 请求（连接池依赖于此）。
-  - **TCP Keepalive**：传输层保活探测机制（`SO_KEEPALIVE`），在连接长时间空闲后发送探测包确认对端是否存活（Linux 默认空闲探测时间 `tcp_keepalive_time` 通常为 7200 秒，远长于应用连接池超时）。
-- **常见连接池坑**：如果客户端连接池的空闲连接回收时间（如 60s）**大于**服务端/Nginx 的 `keepalive_timeout`（如 30s），服务端单方面关闭空闲连接后，客户端恰好复用该半死连接发送请求，就会触发 `Connection reset by peer` 或 `NoHttpResponseException`。
+## 3. 3.5.1 服务端 Socket 生命周期与连接队列
+- **标准生命周期**：**`socket() → bind() → listen() → accept()`**
+  - `socket()`：创建套接字描述符；
+  - `bind()`：绑定本地 IP 与端口；
+  - `listen()`：进入被动监听状态；
+  - `accept()`：从已完成连接队列取出一条连接，返回一个**独立的已连接 Socket**用于后续读写（原监听 Socket 继续等待新连接）。
+- **两个核心内核队列**：
+  | 队列 | 存放状态 | 核心边界 |
+  | :--- | :--- | :--- |
+  | **SYN Queue（半连接队列）** | 收到 `SYN`、TCP 三次握手尚未完成 | 受内核参数与 SYN 洪泛防护机制影响 |
+  | **Accept Queue（全连接队列）** | 三次握手已完成、等待应用调用 `accept()` 取走 | 受 `listen(backlog)` 与内核参数 `net.core.somaxconn` 共同限制（不能将 `backlog` 理解为同时控制所有连接队列） |
+- **`ss -lnt` 观测排队与堆积**：
+  - `Recv-Q`：当前等待应用 `accept()` 取走的**已完成连接数**；
+  - `Send-Q`：当前监听 Socket 的**全连接队列上限**；
+  - 若 `Recv-Q` 持续逼近 `Send-Q`，说明应用 `accept()` 处理能力不足，应重点排查接收线程。
+- **Netty Boss / Worker EventLoop 职责与非阻塞原则**：
+  - **Boss EventLoop** 负责监听端口并 `accept()` 接收新连接；**Worker EventLoop** 负责后续已连接 Channel 的读写事件处理；
+  - **严禁阻塞 EventLoop**：若在 Boss EventLoop 中执行阻塞操作，新连接无法及时被 `accept()` 从而导致 Accept Queue 堆积；在任何 EventLoop 中都不应执行阻塞式数据库调用、同步 HTTP 调用或长时间计算。
 
-## 4. 常见误区
+## 4. 3.5.2 客户端连接池与超时
+- **连接池核心职责**：统一管理出站连接的**创建、借出、复用、归还与淘汰**，消除频繁 TCP/TLS 握手与 `TIME_WAIT` 堆积。
+- **最大连接数 ≠ 最大 HTTP 请求数**：
+  - **HTTP/1.1**：普通请求下同一时刻一条 TCP 连接通常只能处理一个请求；
+  - **HTTP/2**：可通过多 **Stream** 在同一条 TCP 连接上并发承载多个请求。
+- **三类核心超时边界**：
+  | 超时类型 | 含义 |
+  | :--- | :--- |
+  | **连接池获取超时（Pool Acquire Timeout）** | 从本地连接池等待借出可用连接的最大时间 |
+  | **TCP Connect Timeout** | 客户端与服务端完成 TCP 三次握手的等待时间 |
+  | **HTTP Read Timeout** | 请求发出后等待上游返回响应数据的等待时间 |
+- **半死连接（Half-Dead Connection）与 Keepalive 对齐**：
+  - **HTTP Keep-Alive vs TCP Keepalive**：前者是应用层连接复用语义；后者是传输层探测机制（Linux `tcp_keepalive_time` 默认长达 7200 秒，远长于应用池超时，不能替代连接池空闲管理）。
+  - **空闲淘汰原则**：客户端连接池空闲淘汰时间应**适当短于**服务端或中间设备的 `keepalive_timeout`（例如服务端 30s，客户端设 20s），降低复用已被对端关闭的半死连接从而触发 `Connection reset by peer` / `NoHttpResponseException` 的概率。
+  - 结合**有限空闲时间、连接健康检查与有限重试**可显著降低报错，但**连接健康检查仍无法 100% 消除“刚检查完、下一毫秒被对端关闭”的失效竞态**。
+- **重试与业务幂等性**：
+  - 查询类（只读）请求通常更适合安全重试；
+  - 写操作（如创建订单）发生 Read Timeout 时可能**服务端已执行成功，只是响应未送达**；盲目重试需依托 **`Idempotency-Key`** 等幂等机制保障。
+
+## 5. 3.5.3 `epoll`、EventLoop 与背压（Backpressure）
+- **职责边界澄清**：
+  - **`epoll`** 是 Linux I/O 多路复用机制，用于监控海量 Socket 的 I/O 就绪事件；**`epoll` 不是线程池，也不是连接池**。
+  - **Netty EventLoop** 可管理多个入站 Channel；**OkHttp 连接池**管理 Gateway 到 Python Runtime 的出站 HTTP 连接——**入站连接管理与出站连接池是完全不同的职责**。
+  - `epoll` 通知 Socket 具备可读/可写条件，**不代表业务处理已经完成，也不代表数据一次性就能读完**。
+- **慢客户端与背压控制**：
+  - 当下游客户端消费过慢时，发送缓冲区可能持续堆积甚至拖垮网关内存；
+  - **背压（Backpressure）**：在下游消费能力不足时，向上游传递压力并限制继续生产或拉取数据，避免内存无限膨胀。
+  - **SSE 网关工程对策**：设置客户端写缓冲区高/低水位上限、触发水位时暂停读取上游数据、对长期不可恢复的慢客户端及时断开，并保持 EventLoop 非阻塞。
+
+## 6. 常见误区
 - **误区 1**：“容器里服务监听了 `127.0.0.1:5005`，只要做了 `-p 5005:5005` 端口映射，宿主机就能访问。” → **错误**，Docker 端口映射通常转发到容器的 `eth0` 内网网卡 IP，监听 `127.0.0.1` 的进程不会接收来自 `eth0` 的流量，容器内服务通常需监听 `0.0.0.0`。
 - **误区 2**：“80 端口被 Nginx 占了，任何 UDP 服务都不能再用 80 端口。” → **错误**，TCP 80 与 UDP 80 属于两个独立的协议端口空间。
 
-## 5. 自我检验问题
+## 7. 建议复习项
+- [ ] Linux SYN Queue、Accept Queue 的内核参数与溢出行为细节。
+- [ ] `epoll` 水平触发（LT）与边缘触发（ET）机制边界（另见 `03-操作系统` 7.2）。
+- [ ] OkHttp 连接健康检查与重试机制的源码/实现细节。
+- [ ] Netty 背压（水位线 `WRITE_BUFFER_WATER_MARK`）与慢客户端隔离的实际代码实现。
+
+## 8. 自我检验问题
 1. 某服务在云主机上监听了 `0.0.0.0:8080`，但外部依然访问超时，可能有哪些原因？
 2. 为什么 HTTP/3（QUIC over UDP）可以与 HTTP/2（over TCP）同时使用 `443` 端口而不冲突？
 3. 客户端连接池空闲超时与服务端 `keepalive_timeout` 应保持什么大小关系？为什么？
+4. 如何用 `ss -lnt` 判断服务端是否发生全连接队列（Accept Queue）堆积？Netty Boss EventLoop 阻塞会造成什么后果？
+5. 在 `Client → Netty Gateway → OkHttp → Python Runtime` 链路中，Netty EventLoop 与 OkHttp 连接池分别管什么？下游 SSE 客户端消费过慢时如何避免网关 OOM？
