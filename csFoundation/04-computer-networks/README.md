@@ -68,8 +68,8 @@
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
 | 6.1 | [负载均衡（L4 vs L7）与反向代理（Nginx/网关缓冲陷阱）](./16-nginx-reverse-proxy-and-load-balancing.md) | `P1` | 本课程主归属（含算法/长连接倾斜、健康检查与优雅下线、XFF/Proxy Protocol、upstream 连接池与排障） | 已理解 / 待复习 |
-| 6.2 | RPC 通信与序列化取舍（REST/JSON vs gRPC/Protobuf） | `P1` | 本课程主归属 | 未学习 |
-| 6.3 | 网络背压、超时控制与断连恢复 | `P0` | 传输层/连接背压归属本课程；跨层全链路见 [07-跨领域](../07-cross-domain/README.md) | 未学习 |
+| 6.2 | [RPC 通信与序列化取舍（REST/JSON vs gRPC/Protobuf）](./17-rpc-serialization-and-grpc.md) | `P1` | 本课程主归属（含链路、gRPC 四流模式、Protobuf Tag/reserved 与异构通信） | 已理解 / 待复习 |
+| 6.3 | [网络背压、超时控制与断连恢复](./18-backpressure-timeouts-and-recovery.md) | `P0` | 传输层/连接背压归属本课程（含 `6.3.1`～`6.3.6` 全部完成）；跨层全链路见 [07-跨领域](../07-cross-domain/README.md) | 已理解 / 待复习 |
 
 ## 5. 知识点前置依赖
 
