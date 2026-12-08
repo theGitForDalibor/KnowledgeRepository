@@ -33,16 +33,16 @@
 ### 第 1 章：关系模型与数据库体系结构
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 1.1 | 关系模型、范式与反范式工程权衡 | `P1` | 本课程主归属 | 未学习 |
-| 1.2 | 关系代数直觉与 SQL 执行生命周期 | `P1` | 本课程主归属 | 未学习 |
-| 1.3 | 单机数据库整体架构（连接器、优化器、执行器、存储引擎） | `P0` | 本课程主归属 | 未学习 |
+| 1.1 | [关系模型、范式与反范式工程权衡](./01-relational-model-and-normalization.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
+| 1.2 | [关系代数直觉与 SQL 执行生命周期](./02-relational-algebra-and-sql-lifecycle.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
+| 1.3 | [单机数据库整体架构（连接器、优化器、执行器、存储引擎）](./03-standalone-database-architecture.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 
 ### 第 2 章：存储引擎与索引结构
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 2.1 | 页（Page）结构与 Buffer Pool 缓冲池管理 | `P0` | 本课程主归属（配合 [03-操作系统：Page Cache](../03-operating-systems/README.md)） | 未学习 |
-| 2.2 | B+ 树索引实现（聚簇索引 vs 二级索引、回表与覆盖索引） | `P0` | 引擎实现归属本课程；抽象结构见 [01-数据结构](../01-data-structures-and-algorithms/README.md) | 未学习 |
-| 2.3 | LSM-Tree 存储引擎（MemTable、SSTable、Compaction）与读写放大权衡 | `P0` | 本课程主归属 | 未学习 |
+| 2.1 | [页（Page）结构与 Buffer Pool 缓冲池管理](./04-page-structure-and-buffer-pool.md) | `P0` | 本课程主归属（配合 [03-操作系统：Page Cache](../03-operating-systems/README.md)） | 已理解 / 待复习 |
+| 2.2 | [B+ 树索引实现（聚簇索引 vs 二级索引、回表与覆盖索引）](./05-bplustree-index-clustering-and-covering.md) | `P0` | 引擎实现归属本课程；抽象结构见 [01-数据结构](../01-data-structures-and-algorithms/README.md) | 已理解 / 待复习 |
+| 2.3 | [LSM-Tree 存储引擎（MemTable、SSTable、Compaction）与读写放大权衡](./06-lsm-tree-and-amplification-tradeoffs.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 
 ### 第 3 章：查询执行与优化
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
