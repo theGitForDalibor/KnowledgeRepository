@@ -2,7 +2,7 @@
 
 > **定位**：个人兴趣学科系统学习知识库 —— 以科学心理学为基础，理解人的认知、情绪、动机、人格与社会行为。  
 > **学习入口**：[`LEARNING-ROADMAP.md`](./LEARNING-ROADMAP.md) | [`MASTERY-TRACKER.md`](./MASTERY-TRACKER.md) | [`_templates/topic-template.md`](./_templates/topic-template.md)  
-> **边界**：这不是心理咨询或临床诊断训练，也不是考研应试或大众心灵鸡汤；与计算机基础体系（[`csFoundation`](../../csFoundation/README.md)）平级独立，互不混杂。
+> **边界**：这不是心理咨询或临床诊断训练，也不是考研应试或大众心灵鸡汤；与计算机基础体系（[`csFoundation`](../../computer/csFoundation/README.md)）平级独立，互不混杂。
 
 ---
 
