@@ -47,8 +47,8 @@
 ### 第 3 章：查询执行与优化
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 3.1 | 连接算法（Nested Loop / Hash Join / Sort-Merge Join） | `P1` | 本课程主归属 | 未学习 |
-| 3.2 | 查询优化器（CBO 代价模型、统计信息与执行计划分析） | `P0` | 本课程主归属 | 未学习 |
+| 3.1 | [连接算法（Nested Loop / Hash Join / Sort-Merge Join）](./07-join-algorithms-nlj-hash-sort-merge.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
+| 3.2 | [查询优化器（CBO 代价模型、统计信息与执行计划分析）](./08-query-optimizer-cbo-stats-and-explain.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 
 ### 第 4 章：事务与并发控制
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
