@@ -53,9 +53,9 @@
 ### 第 4 章：事务与并发控制
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 4.1 | 事务 ACID 属性与并发异常（脏读、不可重复读、幻读、写偏斜） | `P0` | 本课程主归属 | 未学习 |
-| 4.2 | 隔离级别与 MVCC（Read View、Undo Log 版本链） | `P0` | 本课程主归属 | 未学习 |
-| 4.3 | 锁机制（表锁、行锁、间隙锁 Gap Lock、Next-Key Lock 与死锁检测） | `P0` | 数据库锁归属本课程；OS 锁原语见 [03-操作系统](../03-operating-systems/README.md) | 未学习 |
+| 4.1 | [事务 ACID 属性与并发异常（脏读、不可重复读、幻读、写偏斜）](./09-acid-wal-and-concurrency-anomalies.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 4.2 | [隔离级别与 MVCC（Read View、Undo Log 版本链）](./10-isolation-levels-and-mvcc.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
+| 4.3 | [锁机制（表锁、行锁、间隙锁 Gap Lock、Next-Key Lock 与死锁检测）](./11-locks-gap-lock-and-deadlock.md) | `P0` | 数据库锁归属本课程；OS 锁原语见 [03-操作系统](../03-operating-systems/README.md) | 已理解 / 待复习 |
 
 ### 第 5 章：日志与故障恢复
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
