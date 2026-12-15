@@ -60,8 +60,8 @@
 ### 第 5 章：日志与故障恢复
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 5.1 | WAL（预写日志）原理与 Redo/Undo 协同 | `P0` | 数据库日志归属本课程；`fsync` 见 [03-操作系统](../03-operating-systems/README.md) | 未学习 |
-| 5.2 | Checkpoint 机制、双写缓冲（Doublewrite）与崩溃恢复 | `P1` | 本课程主归属 | 未学习 |
+| 5.1 | [WAL（预写日志）原理与 Redo/Undo 协同](./12-wal-redo-undo-and-2pc.md) | `P0` | 数据库日志归属本课程；`fsync` 见 [03-操作系统](../03-operating-systems/README.md) | 已理解 / 待复习 |
+| 5.2 | [Checkpoint 机制、双写缓冲（Doublewrite）与崩溃恢复](./13-checkpoint-doublewrite-and-recovery.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
 
 ### 第 6 章：分布式数据库与一致性
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
