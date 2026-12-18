@@ -75,9 +75,9 @@
 ### 第 7 章：扩展存储与 AI 场景选型
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 7.1 | 内存数据库（Redis）持久化（RDB/AOF）与数据结构选型 | `P1` | 本课程主归属 | 未学习 |
-| 7.2 | 向量数据库与混合检索存储架构（RAG / Agent Memory 选型） | `P1` | 存储架构归属本课程；HNSW 算法见 [01-数据结构](../01-data-structures-and-algorithms/README.md) | 未学习 |
-| 7.3 | 时序/列式存储直觉（OLTP vs OLAP / ClickHouse 概念） | `P2` | 本课程主归属 | 未学习 |
+| 7.1 | [内存数据库（Redis）持久化（RDB/AOF）与数据结构选型](./19-redis-persistence-and-data-structures.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
+| 7.2 | [向量数据库与混合检索存储架构（RAG / Agent Memory 选型）](./20-vector-db-and-hybrid-search.md) | `P1` | 存储架构归属本课程；HNSW 算法见 [01-数据结构](../01-data-structures-and-algorithms/README.md) | 已理解 / 待复习 |
+| 7.3 | [时序/列式存储直觉（OLTP vs OLAP / ClickHouse 概念）](./21-oltp-olap-columnar-and-timeseries.md) | `P2` | 本课程主归属 | 已理解 / 待复习 |
 
 ## 5. 知识点前置依赖
 
