@@ -2,7 +2,7 @@
 name: agent-lifecycle-observability
 domain: ai-agent
 description: "AI Agent 全生命周期轻量化可观测与白盒调试套件。摒弃传统 APM 几百个无意义底层 RPC span 的排查泥潭，提炼 5 阶段业务时间轴建模（input -> workflow -> preload -> thinking -> output）、思维链与工具细粒度追踪及并行分组（Parallel Grouping）、大模型防幻觉参数反向对齐、零构建内嵌可视化调试工作台，以及单轮会话聚合大宽表异步高吞吐落库方案。"
-version: 1.0.0
+version: 1.1.0
 tags:
   - observability
   - agent-debugging
@@ -464,6 +464,7 @@ function renderSingleStep(s) {
 | **5** | **测试与追踪页面直接裸露在公网环境** | 攻击者可通过 `/test/trace-context` 查阅全量 Prompt、敏感商业数据与用户私人聊天记录，造成严重数据泄露。 | **网关层强制阻断**：生产网关拦截 `/test/**`；或增加全局强制 Token/Header 鉴权过滤器。 |
 | **6** | **后台异步推流线程未续接 OTel Context** | WSGI/Web 主线程派生后台线程运行 Agent 后，模型推理与工具 RPC 生成新的孤立 TraceId，无法与网关入口 HTTP 链路串联。 | **显式 Context 透传**：主线程捕获 `otel_context.get_current()`，子线程入口第一时间执行 `otel_context.attach()`（并在 `finally` 中 `detach`）。 |
 | **7** | **全量导出 OTel 自动插桩 Span 无白名单降噪** | `/api/health` 探针与琐碎内部方法产生海量低价值 Span，淹没核心 LLM 推理树并推高 Langfuse/APM 存储费用。 | **白名单 Span 过滤 + 探针排除**：配置 Flask 排除规则并通过 `should_export_span` 仅放行 AI 核心 Span 与基础设施 Span。 |
+| **8** | **流式入口打印原始请求体泄露会话 Cookie，或追踪过滤器包装 SSE 响应流** | 业务自定义登录态 Cookie 随日志外泄引发安全事故；`ContentCachingResponseWrapper` 包装异步 SSE 响应导致客户端零字节卡死。 | **脱敏扩展 + 流式入口免打 Body + Filter 豁免**：正则脱敏器纳入业务自定义会话 Cookie 键名，流式端点仅打脱敏元信息且在 `shouldNotFilter` 中跳过响应包装。 |
 
 ---
 
@@ -489,7 +490,8 @@ function renderSingleStep(s) {
 - [ ] **五阶段完整性**：单次对话记录中是否完整覆盖 `input`, `workflow`, `preload`, `thinking`, `output`？
 - [ ] **异步落库隔离**：Trace 落库是否完全运行在独立后台线程池/队列中？是否保证 0 阻塞用户 HTTP/SSE 连接？
 - [ ] **大文本截断安全**：Prompt 上下文或大 JSON 超过 16MB 时是否有截断保护机制，防止数据库报 `PacketTooBig` 异常？
-- [ ] **敏感信息脱敏**：手机号、身份证或接口密钥在落库前是否已经正则掩码（如 `138****1234`）？
+- [ ] **敏感信息脱敏**：手机号、身份证、接口密钥及**业务自定义会话/登录态 Cookie** 在落库或打日志前是否已经正则掩码（如 `138****1234`），且流式入口未直接打印原始完整请求 Body？
+- [ ] **追踪过滤器流式安全**：Servlet/Web 追踪拦截器是否已在 `shouldNotFilter` 中豁免异步 SSE 流端点，防止 `ContentCachingResponseWrapper` 吞噬响应帧？
 - [ ] **并发分组正确性**：并发发起的多个工具调用是否打上了相同的 `group` 字段并在前端聚合？
 - [ ] **真实参数对齐**：中间件改写参数后，是否已调用 `update_last_tool_arguments` 修正追踪事实？
 - [ ] **跨线程 OTel 串联**：在 `run_async` 子线程中触发的模型调用与 MCP RPC Span，其 `trace_id` 是否与入口 HTTP 请求严格一致，无断链孤儿 Span？
@@ -506,6 +508,7 @@ function renderSingleStep(s) {
   - 内嵌可视化看板：[app/test/pages/trace_log.html](file:///d:/myProject/Merchant-agent-service/app/test/pages/trace_log.html) 与 [trace_context.html](file:///d:/myProject/Merchant-agent-service/app/test/pages/trace_context.html)
   - 在线工具调试：[app/test/pages/mcp_tools_viewer.html](file:///d:/myProject/Merchant-agent-service/app/test/pages/mcp_tools_viewer.html)
   - 流式性能指标评测体系：[app/test/eval/perf_benchmark.py](file:///d:/myProject/Merchant-agent-service/app/test/eval/perf_benchmark.py) (TTFT/TTFA/TTLT)
+  - 脱敏与流式过滤器避坑：`16-链路追踪与可视化可观测性设计.md`（第 7 节）& `19-主动式Agent、流式直出卡片与离线预计算架构演进.md`（第三节）
 - **相较原工程的升维与重构**：
   1. **剔除特定垂直业务字段**：将原工程专有的 `merchantNo`、`spuId`、二手车质检项等剥离，升维为通用多租户 `tenant_id`、`step_type` 与通用上下文。
   2. **消除原生线程风险**：将原工程中直接调用 `threading.Thread(...).start()` 升级为规范的**全局有界线程池（`ThreadPoolExecutor`）与队列提交机制**，防止高并发下系统崩溃。

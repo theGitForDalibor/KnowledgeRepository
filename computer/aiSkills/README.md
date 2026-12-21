@@ -33,15 +33,17 @@ aiSkills/
 ├── SKILL_CANDIDATES.md                      # 分批次候选 Skill 价值评估与评级清单
 ├── QUALITY_REVIEW.md                        # 全局 8 维质量审查与证据等级审计报告
 │
-│   ── [Domain: ai-agent] AI Agent 工程域 (Batch 1 · 8 项) ──
-├── stream-rich-media-engine/SKILL.md        # [P0] 流式富媒体组件与 FSM 解析引擎
+│   ── [Domain: ai-agent] AI Agent 工程域 (Batch 1 + Batch 3 · 10 项) ──
+├── stream-rich-media-engine/SKILL.md        # [P0] 流式富媒体组件、FSM 解析与确定性双向帧序直出引擎 (v1.1.0)
 ├── agent-self-correction/SKILL.md           # [P0] 质量缺陷驱动的单轮无工具极速纠错机制
-├── pseudo-thinking-stream/SKILL.md          # [P0] 业务级思考进度状态机与乱序防御流式协议
+├── pseudo-thinking-stream/SKILL.md          # [P0] 业务级思考进度状态机、防倒挂与异步裸流防吞规范 (v1.1.0)
 ├── enterprise-mcp-integration/SKILL.md      # [P0] 企业微服务 MCP 桥接与零信任工具安全体系
 ├── conversation-state-guard/SKILL.md        # [P0] 多轮会话状态机、实体粘性锚定与规则路由守卫
-├── agent-lifecycle-observability/SKILL.md   # [P0] AI Agent 全生命周期轻量化可观测与白盒调试套件
+├── agent-lifecycle-observability/SKILL.md   # [P0] AI Agent 全生命周期轻量化可观测与白盒调试套件 (v1.1.0)
 ├── speculative-preloading-workflow/SKILL.md # [P0] 推测性预加载与快路径直答工作流
 ├── agent-eval-benchmark/SKILL.md            # [P0] 工业级 AI Agent 自动化评测与流式性能基准评估套件
+├── proactive-event-driven-agent/SKILL.md    # [P0] 事件驱动主动式 Agent、锁分片离线预计算与 O2O 逆向归因
+├── high-sla-embedded-llm-service/SKILL.md   # [P0] 高并发严苛 SLA 嵌入式 AI 微能力与特征级缓存
 │
 │   ── [Domain: distributed-backend] 分布式后端与交易工程域 (Batch 2 · 2 项) ──
 ├── persistent-fsm-pipeline-engine/SKILL.md  # [P0] 持久化状态机与管道编排引擎
@@ -57,17 +59,19 @@ aiSkills/
 
 ```markdown
 # 全局工程技能引用规范
-在开展架构设计或编写核心业务逻辑前，请先检索 `D:\myProject\myObsRepository\myKnowledge\aiSkills\INDEX.md`，按一级技术域匹配并加载对应 Skill：
+在开展架构设计或编写核心业务逻辑前，请先检索 `D:\myProject\myObsRepository\KnowledgeRepository\computer\aiSkills\INDEX.md`，按一级技术域匹配并加载对应 Skill：
 
 【若涉及 AI Agent / LLM 应用开发 (`domain: ai-agent`)】
-- 流式富媒体/卡片输出 -> `stream-rich-media-engine/SKILL.md`
+- 流式富媒体/卡片输出与网关直出双向帧序 -> `stream-rich-media-engine/SKILL.md`
 - 输出质检与低延迟自愈 -> `agent-self-correction/SKILL.md`
-- 思考进度与防消息倒挂 -> `pseudo-thinking-stream/SKILL.md`
+- 思考进度、防消息倒挂与异步 SSE 防吞流 -> `pseudo-thinking-stream/SKILL.md`
 - 微服务接入 MCP 与零信任鉴权 -> `enterprise-mcp-integration/SKILL.md`
 - 多轮会话记忆、填槽与转人工 -> `conversation-state-guard/SKILL.md`
 - 白盒调试与全链路观测 -> `agent-lifecycle-observability/SKILL.md`
 - 推测预取与快路径延迟优化 -> `speculative-preloading-workflow/SKILL.md`
 - 自动化回归评测与压测基准 -> `agent-eval-benchmark/SKILL.md`
+- MQ 事件驱动主动 Agent、锁分片离线预计算与混合规划 -> `proactive-event-driven-agent/SKILL.md`
+- 高并发推荐语特征缓存、1.5s 硬超时降级与只读抽槽 OCR -> `high-sla-embedded-llm-service/SKILL.md`
 
 【若涉及高并发分布式后端 / 核心交易系统 (`domain: distributed-backend`)】
 - 订单/支付/履约/审批长事务状态机与管道编排 -> `persistent-fsm-pipeline-engine/SKILL.md`

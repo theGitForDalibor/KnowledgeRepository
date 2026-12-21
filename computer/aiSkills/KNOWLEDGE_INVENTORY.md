@@ -164,3 +164,27 @@
 3. **不予蒸馏的垂直与债务项**：
    - **跨境业务私有逻辑**：两阶段拆单业务规则、国际电子钱包/BNPL 支付渠道接入、台账应付/实付核销口径，留存项目知识库不进通用 `aiSkills`。
    - **历史位标反模式**：原图使用数字下标数组（如 `[38]`、`[19]`、`[23]`）存储订单特性，列为反模式警示，严禁在通用技能中推广。
+
+
+---
+
+# Batch 3 增量盘点：`Agent-Production-Source-Study` 四态协同演进（2026-10-28 ~ 2026-12-10 代码更新）
+
+> **盘点来源**：`D:\myProject\myObsRepository\KnowledgeRepository\computer\projectKnowledge\Agent-Production-Source-Study`（新增第 `19` 章，同步增量更新 `04`、`07`、`16`、`17`、`00`、`README`）  
+> **盘点日期**：2026-12-21  
+> **证据等级**：**源码实证级（Source-Verified）**  
+> **技术域归属**：`ai-agent`
+
+## 一、Batch 3 新增知识文档与主题聚类
+
+| 文档路径 | 核心演进内容 | 提炼归宿 |
+|---|---|---|
+| `19-主动式Agent、流式直出卡片与离线预计算架构演进.md`（§二、§四、§五.3） | Kafka 盯价消费 → `Event-to-Query` 适配器 → 个人管家隔离与旁路上报；无中心多 Pod Redis 锁分片离线搜索+LLM 预计算；神经符号混合规划（法规周期确定性覆写）与 MQ 订单逆向归因 | **新建 P0 Skill**：`proactive-event-driven-agent` |
+| `19-主动式Agent、流式直出卡片与离线预计算架构演进.md`（§五.1~2） | 离散特征元组跨用户 MD5 缓存、冷热双轨 Prompt、`1.5s` 硬超时规则降级、关闭 `thinking` 与 `reasoning_content` 空正文兼容防御、只读置信度抽槽与多模态票据 OCR | **新建 P0 Skill**：`high-sla-embedded-llm-service` |
+| `19`（§三）+ `07`（§七）+ `17`（§五.4） | 网关直出 SSE 双向帧序（`isCardBeforeText` + 同源分析 Markdown）、六路并发扇出壳卡保底、双层 AOP 序列化埋点兜底、云端热更新小程序版本校验豁免 | **原位升级 v1.1.0**：`stream-rich-media-engine` |
+| `04`（§三.3）+ `19`（§三.4） | Spring `ContentCachingResponseWrapper` 吞噬 `StreamingResponseBody` 异步 SSE 避坑、异步写流线程 `ThreadLocal` 缓存边界、Python `loop.shutdown_asyncgens()` 流句柄回收 | **原位升级 v1.1.0**：`pseudo-thinking-stream` |
+| `16`（§7） | 业务自定义登录态 Cookie 正则擦除、流式入口免打原始请求体与追踪 Filter 豁免 SSE 响应包装 | **原位升级 v1.1.0**：`agent-lifecycle-observability` |
+
+## 二、Batch 3 明确剔除项
+- 跨 Redis 逻辑库连接池克隆细节（特定 standalone 基础设施适配，普适性不足）；
+- 垂直汽车领域业务公式（年检法定周期具体计算）、外部特定商户聊天同步与优惠券/估值私有字段映射。

@@ -78,3 +78,25 @@
 
 * 保持 `aiSkills/<skill-name>/SKILL.md` 物理一层扁平目录，**不物理拆分多套独立 Skills 仓库**；
 * 升级 `INDEX.md` 为 v2.0.0（两级技术域路由：`ai-agent` vs `distributed-backend`），为全部 10 项技能补充 `domain` 字段，防止 Coding Agent 跨领域误加载。
+
+
+---
+
+# Batch 3 候选评估：四态协同智能体演进 (`domain: ai-agent`)
+
+> **制定日期**：2026-12-21  
+> **数据来源**：`Agent-Production-Source-Study` 第 `19` 章及 `04/07/16/17` 增量章节（方案 A 执行归档）
+
+## 一、Batch 3 候选评级与原位升级矩阵
+
+| 处理方式 | 标识 | 所属技术域 | 核心定位与较原项目的升维改造点 |
+| :---: | :--- | :--- | :--- |
+| **新建 P0** | **`proactive-event-driven-agent`** | `ai-agent` | **事件驱动主动式 Agent、锁分片离线预计算与 O2O 逆向归因**。升维改造：将原工程每消息直接 `threading.Thread().start()` 旁路上报标红为反模式，升级为全局有界 `ThreadPoolExecutor`；彻底泛化事件模型与规划字段。 |
+| **新建 P0** | **`high-sla-embedded-llm-service`** | `ai-agent` | **高并发严苛 SLA 嵌入式 AI 微能力与特征级缓存**。抽象离散特征元组 MD5 跨用户缓存、冷热双轨与 1.5s 硬超时规则瞬时降级（不脏写缓存）、`reasoning_content` 双字段兼容防御及只读置信度抽槽。 |
+| **升级 v1.1.0** | **`stream-rich-media-engine`** | `ai-agent` | 增量补强网关直出 SSE 双向帧序、同源 `cardData` 分析 Markdown、多源并发扇出与“壳卡”保底、双层 AOP 埋点兜底及云端热更新容器版本豁免。 |
+| **升级 v1.1.0** | **`pseudo-thinking-stream`** | `ai-agent` | 增量补强 Spring `ContentCachingResponseWrapper` 吞流避坑、异步写流 `ThreadLocal` 缓存显式边界与 Python `loop.shutdown_asyncgens()` 流句柄回收。 |
+| **升级 v1.1.0** | **`agent-lifecycle-observability`** | `ai-agent` | 增量补强自定义登录态 Cookie 正则脱敏、流式入口免打原始 Body 与追踪 Filter 豁免 SSE 流端点规范。 |
+| **P2 (剔除)** | standalone Redis 跨库连接克隆、垂直业务公式/定制同步 | `N/A` | 属特定基础设施微调或行业私有业务逻辑，留存项目知识库，不进入通用 `aiSkills`。 |
+
+## 二、Batch 3 归档策略
+- 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.1.0**（总计 **12 项核心技能**：`ai-agent` 10 项 + `distributed-backend` 2 项）。

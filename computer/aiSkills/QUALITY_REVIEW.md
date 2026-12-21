@@ -173,3 +173,27 @@
 1. **零敏感泄漏验证**：新沉淀的 `Cross-Border-Order-Architecture` 项目库与 2 个新 Skill 彻底剥离了原大厂特定包前缀、私有中间件名、内部代号、库表专有前缀及原图文件编号。
 2. **反模式有效标红**：将原图中的历史债务（`flagMap[38]` 魔数下标、多源无序覆盖潜在风险）转化为正面现代替代指南。
 3. **两级域路由生效**：`aiSkills/INDEX.md`（v2.0.0）已按 `ai-agent`（源码实证级，8项）与 `distributed-backend`（架构范式级，2项）完成域隔离，10 项技能均保持物理一层扁平结构，**全项审计通过**！
+
+
+---
+
+# Batch 3 增量质检审计：四态协同演进技能（方案 A · v2.1.0）
+
+> **审计范围**：新建 2 项 P0 技能（`proactive-event-driven-agent`、`high-sla-embedded-llm-service`）、原位升级 3 项技能（`stream-rich-media-engine`、`pseudo-thinking-stream`、`agent-lifecycle-observability` 至 `v1.1.0`）及 `INDEX.md` v2.1.0 同步  
+> **审计日期**：2026-12-21  
+> **证据等级**：`Source-Verified`（源码实证级）
+
+## 一、Batch 3 逐项客观评分矩阵
+
+| Skill 标识 | 变更类型 | 非文档重述 | 通用迁移性 | 事实严谨性 | 适用权衡 | Agent指导 | 审查清单 | 技能正交性 | 开箱即用度 | 综合得分 | 评级 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `proactive-event-driven-agent` | 新建 P0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `high-sla-embedded-llm-service` | 新建 P0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `stream-rich-media-engine` (v1.1.0) | 增量升级 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `pseudo-thinking-stream` (v1.1.0) | 增量升级 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `agent-lifecycle-observability` (v1.1.0) | 增量升级 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+
+## 二、Batch 3 脱敏合规与债务隔离核验
+1. **零专有业务/敏感字段泄漏**：新建与升级正文中已完全剥离私有包名、内部域名、特定登录态 Cookie 名与垂直汽车年检公式，统一泛化为通用 `tenant_id`、`item_id`、`sourceTaskId`、自定义会话 Cookie 等模型。
+2. **原生线程技术债务升维**：在 `proactive-event-driven-agent` 中将原工程旁路上报 `threading.Thread().start()` 明确标红为反模式，代码模板升维为全局有界 `ThreadPoolExecutor`。
+3. **两级域路由与互斥清晰**：`INDEX.md` v2.1.0 完成 12 项核心技能（`ai-agent` 10 项 + `distributed-backend` 2 项）的完整索引闭环，**准予正式归档使用**。

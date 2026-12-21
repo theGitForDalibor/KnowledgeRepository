@@ -143,6 +143,18 @@ except GeneratorExit:
 ```
 *工程价值*：如果用户中途离开，**严禁向数据库保存未写完的半截 AI 回复**，防止后续轮次读取到破损的历史上下文；同时后台线程能正常感知结束，防止内存泄露。
 
+### 3. 异步流式底层生成器句柄回收 (`loop.shutdown_asyncgens()`)
+在客户端中途断开 SSE 连接时，异步任务虽然退出了，但底层尚未迭代耗尽的异步生成器（如 `httpx` 流式响应的 `aiter_bytes`）若不显式清理，会在事件循环关闭时抛出 `"coroutine method 'aclose' ... was never awaited"` 告警并引发底层连接句柄泄漏。
+为此，[agent.py](file:///D:/myProject/Merchant-agent-service/app/routes/agent.py#L716-L722) 在 `finally` 阶段关闭事件循环前显式执行回收：
+```python
+try:
+    # 关闭未耗尽的异步生成器（如 httpx 流式响应的 aiter_bytes），
+    # 避免 "coroutine method 'aclose' ... was never awaited"
+    loop.run_until_complete(loop.shutdown_asyncgens())
+except Exception:
+    pass
+```
+
 ---
 
 ## 四、请求上下文模型：`RequestContext`
@@ -181,8 +193,8 @@ except GeneratorExit:
 随着业务线从单一买车导购向卖车、用车服务与 H5 渠道拓展，Python 服务演化出了一套“**三级动态路由 + 分层 Skill 装配 + Agent 侧自主轻量会话缓存**”的架构底座：
 
 ### 1. 多业务线 Agent 动态路由策略
-在 [assistant.py](file:///d:/myProject/Merchant-agent-service/app/agents/assistant.py#L511-L574) 与 [agent.py](file:///d:/myProject/Merchant-agent-service/app/routes/agent.py#L1199-L1216) 中，请求会按严格优先级分发给 5 套独立 Agent 模块之一：
-1. **入口强制覆盖（`ctx.force_agent_module`）**：如专用 H5 对话路由直接指定 `app.agents.huimaiche_h5`。
+在 [assistant.py](file:///d:/myProject/Merchant-agent-service/app/agents/assistant.py#L511-L574) 与 [agent.py](file:///d:/myProject/Merchant-agent-service/app/routes/agent.py#L1199-L1216) 中，请求会按严格优先级分发给 6 套独立 Agent 模块之一：
+1. **入口强制覆盖（`ctx.force_agent_module`）**：如专用 H5 对话路由直接指定 `app.agents.huimaiche_h5`；新增的个人服务管家路由（`/api/im/chat/stream/personal_butler`）及盯价 Kafka 主动消费链路均强制指定 `app.agents.personal_butler`（详见第 19 章）。
 2. **业务类型路由（`BUSINESS_TYPE_BUILDERS`）**：优先按 `ctx.business_type` 分流（例如 `businessType=3` 路由至用车助手 `app.agents.car_usage`）。
 3. **特殊商户路由（`SPECIAL_MERCHANT_BUILDERS`）**：按 `ctx.merchant_no` 白名单映射，例如卖车业务路由至 `app.agents.car_seller`。
 4. **默认助手 vs 直播助手（`ctx.allow_markdown`）**：富文本常规导购走 `assistant.py`，限制字数且禁止卡片外显的直播场景走 `livestream_assistant.py`。

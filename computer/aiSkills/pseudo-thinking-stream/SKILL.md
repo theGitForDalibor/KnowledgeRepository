@@ -2,7 +2,7 @@
 name: pseudo-thinking-stream
 domain: ai-agent
 description: "AI Agent 业务级思考进度状态机与乱序防御流式协议规范。破除裸露大模型底层原生思维链的安全与体验风险，通过 4 步业务状态推进、10s 长耗时保活心跳、指纹去重以及原子复合时序协议，彻底根治用户等待焦虑与移动端气泡倒挂问题。"
-version: 1.0.0
+version: 1.1.0
 tags:
   - streaming
   - sse
@@ -67,6 +67,10 @@ target_stack:
    - 解决分布式乱序倒挂的根本途径是**升级端侧协议为原子复合包或父子树**。只有在必须对接不可控的陈旧第三方 IM 平台且无其他手段时，才允许使用非阻塞延迟调度，严禁使用阻塞性 `Thread.sleep` 挂起容器线程。
 5. **前置过渡话术缓冲与终端型工具差异化放行原则 (Pre-Tool Filler Buffering vs Terminal Tool Flush)**：
    - 在流式 ReAct 循环中，模型决定调用工具前吐出的自然语言碎片应先暂存于前置缓冲区：当随后触发**检索/查询型工具**时，必须整块丢弃前置缓冲区（避免“我先帮您查一下”与后续正式回答割裂拼接）；而当触发**终端展示/富媒体出卡型工具**时，前置文本往往是正式开场正文，必须立即执行 `flush` 保留输出，防止吞字断句。
+6. **异步流式端点裸流放行与跨线程缓存/异步生成器显式生命周期原则**：
+   - **禁止用缓存包装器拦截 SSE**：Servlet 过滤器严禁用 `ContentCachingResponseWrapper` 包装 `StreamingResponseBody / SseEmitter` 等异步流端点（必须在 `shouldNotFilter` 中显式豁免），并确保响应头携带 `X-Accel-Buffering: no`。
+   - **异步写流线程显式管理 `ThreadLocal` 缓存**：脱离原 HTTP 入口线程的异步流回调内，必须手动成对包裹 `beginRequestCache() ... finally { clearRequestCache(); }`，防止缓存失效与线程池复用脏数据串号。
+   - **Python 断连异步生成器回收**：同步生成器桥接后台 `asyncio` 事件循环时，关闭 loop 前必须显式执行 `loop.run_until_complete(loop.shutdown_asyncgens())`，回收客户端中途断连遗留的底层流式 HTTP 句柄。
 
 ---
 
@@ -244,6 +248,40 @@ scheduler.schedule(() -> {
 }, 300, TimeUnit.MILLISECONDS);
 ```
 
+### 4. 跨栈流式基础设施防吞流与句柄回收模板（Spring Boot & Python）
+
+```java
+// Spring Boot：Trace 过滤器必须豁免异步 SSE 流端点，严禁 ContentCachingResponseWrapper 吞帧
+@Override
+protected boolean shouldNotFilter(HttpServletRequest request) {
+    String path = request.getRequestURI();
+    if (path != null && (path.endsWith("/stream") || path.startsWith("/api/stream/"))) {
+        return true; // 裸流直通，防止异步写入帧被缓存内存且无人 copyBodyToResponse()
+    }
+    return !needsTraceLogging(path);
+}
+
+// Spring Boot：StreamingResponseBody 异步线程内显式托管 ThreadLocal 请求缓存边界
+StreamingResponseBody stream = outputStream -> {
+    requestCacheManager.beginRequestCache();
+    try {
+        writeSseFrames(request, outputStream);
+    } finally {
+        requestCacheManager.clearRequestCache();
+    }
+};
+```
+
+```python
+# Python：同步生成器桥接 asyncio loop 收尾时，回收客户端断连遗留的异步生成器（如 httpx aiter_bytes）
+finally:
+    try:
+        loop.run_until_complete(loop.shutdown_asyncgens())
+    except Exception:
+        pass
+    loop.close()
+```
+
 ---
 
 ## 五、常见反模式
@@ -255,6 +293,8 @@ scheduler.schedule(() -> {
   - *后果*：在弱网或分布式 MQ 乱序消费下，最终回答先入库，思考气泡后入库，端上展示严重颠倒。
 - **反模式 C：使用 `Thread.sleep(300ms)` 进行粗粒度时延控制**
   - *后果*：高并发场景下（如 1000 QPS），300ms 的线程阻塞会瞬间吃满容器的线程池（300 个线程常驻被挂起），引发系统雪崩与 OOM。
+- **反模式 D：全局 `ContentCachingResponseWrapper` 过滤器误包装异步 SSE 端点**
+  - *后果*：`StreamingResponseBody` 在异步线程逐帧写出的所有数据都会被滞留在内存包装器中且无人调用 `copyBodyToResponse()`，导致客户端长连接一直挂起、收到**零字节**。必须在 `shouldNotFilter` 中显式豁免流式路径。
 
 ### 2. 一般设计风险
 - **风险 A：思考文案过于死板**：每次工具调用都显示相同的“正在处理中”，用户无法感知具体业务进展。必须维护针对工具分类的语义映射表。
@@ -292,6 +332,8 @@ Coding Agent 完成实现后，必须执行以下测试验证：
 - [ ] **端到端倒挂乱序测试**：模拟网络延迟（最终回答延迟 10ms，思考完成态延迟 50ms），验证端侧或复合消息结构体是否能保证思考在回答正上方。
 - [ ] **前置话术差异化放行测试**：模拟模型在调用检索工具前输出“我先帮您查一下”，断言该文本被丢弃未进最终回答；模拟模型在输出正文后调用终端出卡工具，断言前置正文被 `flush` 完整保留。
 - [ ] **非阻塞高并发验证**：在压测下验证网关没有因为时延调度导致线程池工作线程耗尽。
+- [ ] **SSE 防吞流与句柄回收验证**：用 `curl -N` 压测流式接口确认逐帧即时到达（未受 `ContentCachingResponseWrapper` 或 Nginx 缓冲阻塞）；模拟客户端读完首帧后强行断开，确认 Python 侧无 `"aclose was never awaited"` 告警及连接泄漏。
+- [ ] **异步流 ThreadLocal 隔离验证**：连续并发请求不同租户的 `StreamingResponseBody` 接口，断言无跨请求缓存串号。
 
 ---
 
@@ -302,6 +344,7 @@ Coding Agent 完成实现后，必须执行以下测试验证：
   - `11-核心架构设计与工程实践.md` (第 1.2 节 & 第 2.3 节)：伪思维链模式与规避端上倒挂的工程实践。
   - `13-技术债务与架构改进建议.md` (第 1.4 节)：对显式 `Thread.sleep(300ms)` 技术债务的深刻反思与原子复合协议演进蓝图。
   - `appendices/02-event-protocol-reference.md`：`stage: think` 协议规范。
+  - `04-Python-Agent-Service源码分析.md` & `19-主动式Agent、流式直出卡片与离线预计算架构演进.md`：异步生成器回收 `shutdown_asyncgens()`、Spring `ContentCachingResponseWrapper` 吞噬异步 SSE 流避坑与异步线程 `ThreadLocal` 缓存生命周期。
 - **经验属性**：
   - **已验证经验**：将原生 CoT 转化为业务状态机消除了 100% 的 Prompt 泄密风险；10s 心跳轮换彻底解决了 Nginx 60s 空闲断流问题。
   - **升维改造**：明确将原项目的 `Thread.sleep(300ms)` 标记为**不宜迁移的反模式**，给出了**原子复合消息包协议（推荐）**与**非阻塞异步延迟调度（兼容）**两大现代更优解。
