@@ -12,11 +12,11 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | 01. 数据结构与算法 | 7 | 22 | 11 | 9 | 2 | 12 |
 | 02. 计算机组成原理 | 6 | 16 | 4 | 8 | 4 | 6 |
-| 03. 操作系统 | 7 | 21 | 12 | 7 | 2 | 16 |
+| 03. 操作系统 | 7 | 21 | 12 | 7 | 2 | 19 |
 | 04. 计算机网络 | 6 | 18 | 9 | 8 | 1 | 18 |
 | 05. 数据库系统原理 | 7 | 21 | 11 | 9 | 1 | 21 |
 | 06. 软件工程 | 7 | 19 | 10 | 7 | 2 | 15 |
-| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **88** |
+| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **91** |
 | 07. 跨领域综合知识 | — | 5 | 4 | 1 | 0 | 0 |
 
 ---
@@ -87,12 +87,12 @@
 | 第4章 并发、同步与死锁 | 4.1 | 竞态条件、临界区与原子操作（CAS） | `P0` | 已理解 / 待复习 | [4.1 笔记](./03-operating-systems/07-concurrency-race-condition-and-jmm.md) | 2026-12-02 |
 | 第4章 并发、同步与死锁 | 4.2 | 互斥锁、自旋锁、读写锁与信号量 | `P0` | 已理解 / 待复习 | [4.2 笔记](./03-operating-systems/08-synchronization-primitives-mutex-cas-semaphore.md) | 2026-12-02 |
 | 第4章 并发、同步与死锁 | 4.3 | 死锁四条件、预防/检测与活锁/饥饿 | `P0` | 已理解 / 待复习 | [4.3 笔记](./03-operating-systems/09-deadlock-prevention-detection-and-jstack.md) | 2026-12-02 |
-| 第4章 并发、同步与死锁 | 4.4 | 内存可见性与指令重排（结合 JVM JMM 与硬件屏障） | `P1` | 未学习 | 待创建 | - |
+| 第4章 并发、同步与死锁 | 4.4 | 内存可见性与指令重排（结合 JVM JMM 与硬件屏障） | `P1` | 已理解 / 待复习 | [4.4 笔记](./03-operating-systems/17-memory-visibility-reordering-and-barriers.md) | 2026-12-21 |
 | 第5章 内存与虚拟内存 | 5.1 | 虚拟内存、分页机制与多级页表 | `P0` | 已理解 / 待复习 | [5.1 笔记](./03-operating-systems/10-virtual-memory-paging-and-cow.md) | 2026-12-04 |
 | 第5章 内存与虚拟内存 | 5.2 | 页面置换算法（LRU/Clock）与缺页异常（Page Fault） | `P1` | 已理解 / 待复习 | [5.2 笔记](./03-operating-systems/11-page-fault-and-page-replacement.md) | 2026-12-04 |
 | 第5章 内存与虚拟内存 | 5.3 | Linux 内存管理（RSS/VSZ、Page Cache、Swap 与 OOM Killer） | `P0` | 已理解 / 待复习 | [5.3 笔记](./03-operating-systems/12-linux-memory-rss-page-cache-and-oom.md) | 2026-12-04 |
-| 第6章 文件系统与存储 | 6.1 | 虚拟文件系统（VFS）、inode 与目录结构 | `P1` | 未学习 | 待创建 | - |
-| 第6章 文件系统与存储 | 6.2 | 文件读写缓冲、`fsync` 落盘与崩溃一致性直觉 | `P1` | 未学习 | 待创建 | - |
+| 第6章 文件系统与存储 | 6.1 | 虚拟文件系统（VFS）、inode 与目录结构 | `P1` | 已理解 / 待复习 | [6.1 笔记](./03-operating-systems/18-vfs-inode-and-directory-structure.md) | 2026-12-21 |
+| 第6章 文件系统与存储 | 6.2 | 文件读写缓冲、`fsync` 落盘与崩溃一致性直觉 | `P1` | 已理解 / 待复习 | [6.2 笔记](./03-operating-systems/19-buffered-direct-io-fsync-and-journaling.md) | 2026-12-21 |
 | 第7章 I/O 与容器隔离 | 7.1 | 五种 I/O 模型（阻塞、非阻塞、多路复用、信号驱动、异步 IO） | `P0` | 已理解 / 待复习 | [13-io-models-blocking-nio-multiplexing-aio.md](./03-operating-systems/13-io-models-blocking-nio-multiplexing-aio.md) | 2026-12-04 |
 | 第7章 I/O 与容器隔离 | 7.2 | `select` / `poll` / `epoll` 底层机制与 Reactor 模式 | `P0` | 已理解 / 待复习 | [14-select-poll-epoll-and-reactor.md](./03-operating-systems/14-select-poll-epoll-and-reactor.md) | 2026-12-04 |
 | 第7章 I/O 与容器隔离 | 7.3 | 零拷贝技术（`sendfile` / `mmap`） | `P1` | 已理解 / 待复习 | [15-zero-copy-mmap-and-sendfile.md](./03-operating-systems/15-zero-copy-mmap-and-sendfile.md) | 2026-12-04 |

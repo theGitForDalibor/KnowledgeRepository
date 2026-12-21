@@ -55,7 +55,7 @@
 | 4.1 | [并发与竞态条件（临界区、JMM 与原子性）](./07-concurrency-race-condition-and-jmm.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 | 4.2 | [同步原语（Mutex、自旋锁、CAS、Semaphore 与条件变量）](./08-synchronization-primitives-mutex-cas-semaphore.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 | 4.3 | [死锁四条件、预防/检测、线程状态与 `jstack` 排查](./09-deadlock-prevention-detection-and-jstack.md) | `P0` | 本课程主归属（数据库锁死锁见 [05-数据库](../05-database-systems/README.md)） | 已理解 / 待复习 |
-| 4.4 | 内存可见性与指令重排（结合 JVM JMM 与硬件屏障） | `P1` | 机制串联归属本课程（硬件基础见 [02-组成原理](../02-computer-organization/README.md)） | 未学习 |
+| 4.4 | [内存可见性与指令重排（结合 JVM JMM 与硬件屏障）](./17-memory-visibility-reordering-and-barriers.md) | `P1` | 机制串联归属本课程（硬件基础见 [02-组成原理](../02-computer-organization/README.md)） | 已理解 / 待复习 |
 
 ### 第 5 章：内存管理与虚拟内存
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
@@ -67,8 +67,8 @@
 ### 第 6 章：文件系统与存储 I/O
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
 | :--- | :--- | :---: | :--- | :---: |
-| 6.1 | 虚拟文件系统（VFS）、inode 与目录结构 | `P1` | 本课程主归属 | 未学习 |
-| 6.2 | 文件读写缓冲、`fsync` 落盘与崩溃一致性直觉 | `P1` | OS 文件落盘归属本课程；数据库 WAL 见 [05-数据库](../05-database-systems/README.md) | 未学习 |
+| 6.1 | [虚拟文件系统（VFS）、inode 与目录结构](./18-vfs-inode-and-directory-structure.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
+| 6.2 | [文件读写缓冲、`fsync` 落盘与崩溃一致性直觉](./19-buffered-direct-io-fsync-and-journaling.md) | `P1` | OS 文件落盘归属本课程；数据库 WAL 见 [05-数据库](../05-database-systems/README.md) | 已理解 / 待复习 |
 
 ### 第 7 章：I/O 模型、网络 I/O 与容器隔离
 | 编号 | 知识点 | 优先级 | 跨课程关联 / 归属说明 | 状态 |
