@@ -47,7 +47,7 @@
 | :--- | :--- | :---: | :--- | :---: |
 | 2.1 | [动态数组与链表（连续内存 vs 指针跳转）](./03-dynamic-array-and-linked-list.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 | 2.2 | [栈、队列与双端队列（单调栈/队列直觉）](./04-stack-queue-and-deque.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
-| 2.3 | 跳表（Skip List）与概率平衡结构 | `P1` | 关联 [05-数据库：Redis 数据结构](../05-database-systems/README.md) | 未学习 |
+| 2.3 | [跳表（Skip List）与概率平衡结构](./13-skip-list-and-probabilistic-balance.md) | `P1` | 关联 [05-数据库：Redis 数据结构](../05-database-systems/README.md) | 已理解 / 待复习 |
 
 > **2.1 重点复习清单**：
 > - [ ] 容量翻倍与几何级数推导。
@@ -67,7 +67,7 @@
 | :--- | :--- | :---: | :--- | :---: |
 | 3.1 | [哈希函数与冲突解决（拉链法 vs 开放寻址）](./05-hash-function-and-collision.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
 | 3.2 | [扩容机制与工程实现（Java `HashMap` vs Python `dict`）](./06-hash-table-resizing-and-implementations.md) | `P0` | 本课程主归属 | 已理解 / 待复习 |
-| 3.3 | 布隆过滤器（Bloom Filter）与基数估计直觉 | `P1` | 本课程主归属（本轮暂未学习，留待后续） | 未学习 |
+| 3.3 | [布隆过滤器（Bloom Filter）与基数估计直觉](./14-bloom-filter-and-hyperloglog.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
 
 > **3.1 & 3.2 重点复习清单**：
 > - [ ] HashCode 到数组下标的具体计算（如 `capacity = 8` 时 `hash & 7`）。
@@ -86,7 +86,7 @@
 | 4.1 | [二叉树遍历与递归思维](./07-binary-tree-traversal-and-recursion.md) | `P0` | 本课程主归属（迭代中序/后序完整实现待复习） | 已理解 / 待复习 |
 | 4.2 | [平衡二叉搜索树（AVL / 红黑树直觉与取舍）](./08-avl-and-red-black-tree-intuition.md) | `P1` | 本课程主归属（不要求手写红黑树旋转） | 已理解 / 待复习 |
 | 4.3 | [多路查找树（B 树与 B+ 树抽象结构）](./09-btree-and-bplustree.md) | `P0` | 抽象结构归属本课程；磁盘页实现见 [05-数据库](../05-database-systems/README.md) | 已理解 / 待复习 |
-| 4.4 | 堆（Heap）与优先队列（Top-K 与时间轮/延迟调度） | `P1` | 本课程主归属 | 未学习 |
+| 4.4 | [堆（Heap）与优先队列（Top-K 与时间轮/延迟调度）](./15-heap-priority-queue-and-timing-wheel.md) | `P1` | 本课程主归属 | 已理解 / 待复习 |
 | 4.5 | 前缀树（Trie）与倒排索引直觉 | `P1` | 本课程主归属 | 未学习 |
 
 > **4.1～4.3 重点复习清单**：

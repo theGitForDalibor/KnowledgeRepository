@@ -10,13 +10,13 @@
 
 | 知识域 | 章节数 | 知识点数 | P0 | P1 | P2 | 已理解/已掌握 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| 01. 数据结构与算法 | 7 | 22 | 11 | 9 | 2 | 12 |
+| 01. 数据结构与算法 | 7 | 22 | 11 | 9 | 2 | 15 |
 | 02. 计算机组成原理 | 6 | 16 | 4 | 8 | 4 | 6 |
 | 03. 操作系统 | 7 | 21 | 12 | 7 | 2 | 19 |
 | 04. 计算机网络 | 6 | 18 | 9 | 8 | 1 | 18 |
 | 05. 数据库系统原理 | 7 | 21 | 11 | 9 | 1 | 21 |
 | 06. 软件工程 | 7 | 19 | 10 | 7 | 2 | 15 |
-| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **91** |
+| **六门核心课程合计** | **40** | **117** | **57** | **48** | **12** | **94** |
 | 07. 跨领域综合知识 | — | 5 | 4 | 1 | 0 | 0 |
 
 ---
@@ -29,14 +29,14 @@
 | 第1章 复杂度与性能 | 1.2 | 空间复杂度与常数因子（内存布局与缓存友好性） | `P0` | 已理解 / 待复习 | [1.2 笔记](./01-data-structures-and-algorithms/02-space-complexity-and-constant-factors.md) | 2026-12-01 |
 | 第2章 线性数据结构 | 2.1 | 动态数组与链表（连续内存 vs 指针跳转） | `P0` | 已理解 / 待复习 | [2.1 笔记](./01-data-structures-and-algorithms/03-dynamic-array-and-linked-list.md) | 2026-11-25 |
 | 第2章 线性数据结构 | 2.2 | 栈、队列与双端队列（单调栈/队列直觉） | `P0` | 已理解 / 待复习 | [2.2 笔记](./01-data-structures-and-algorithms/04-stack-queue-and-deque.md) | 2026-11-26 |
-| 第2章 线性数据结构 | 2.3 | 跳表（Skip List）与概率平衡结构 | `P1` | 未学习 | 待创建 | - |
+| 第2章 线性数据结构 | 2.3 | 跳表（Skip List）与概率平衡结构 | `P1` | 已理解 / 待复习 | [2.3 笔记](./01-data-structures-and-algorithms/13-skip-list-and-probabilistic-balance.md) | 2026-12-22 |
 | 第3章 哈希与概率结构 | 3.1 | 哈希函数与冲突解决（拉链法 vs 开放寻址） | `P0` | 已理解 / 待复习 | [3.1 笔记](./01-data-structures-and-algorithms/05-hash-function-and-collision.md) | 2026-11-30 |
 | 第3章 哈希与概率结构 | 3.2 | 扩容机制与工程实现（Java `HashMap` vs Python `dict`） | `P0` | 已理解 / 待复习 | [3.2 笔记](./01-data-structures-and-algorithms/06-hash-table-resizing-and-implementations.md) | 2026-11-30 |
-| 第3章 哈希与概率结构 | 3.3 | 布隆过滤器（Bloom Filter）与基数估计直觉 | `P1` | 未学习 | 待创建 | - |
+| 第3章 哈希与概率结构 | 3.3 | 布隆过滤器（Bloom Filter）与基数估计直觉 | `P1` | 已理解 / 待复习 | [3.3 笔记](./01-data-structures-and-algorithms/14-bloom-filter-and-hyperloglog.md) | 2026-12-22 |
 | 第4章 树与索引结构 | 4.1 | 二叉树遍历与递归思维 | `P0` | 已理解 / 待复习 | [4.1 笔记](./01-data-structures-and-algorithms/07-binary-tree-traversal-and-recursion.md) | 2026-12-01 |
 | 第4章 树与索引结构 | 4.2 | 平衡二叉搜索树（AVL / 红黑树直觉与取舍） | `P1` | 已理解 / 待复习 | [4.2 笔记](./01-data-structures-and-algorithms/08-avl-and-red-black-tree-intuition.md) | 2026-12-01 |
 | 第4章 树与索引结构 | 4.3 | 多路查找树（B 树与 B+ 树抽象结构） | `P0` | 已理解 / 待复习 | [4.3 笔记](./01-data-structures-and-algorithms/09-btree-and-bplustree.md) | 2026-12-01 |
-| 第4章 树与索引结构 | 4.4 | 堆（Heap）与优先队列（Top-K 与时间轮/延迟调度） | `P1` | 未学习 | 待创建 | - |
+| 第4章 树与索引结构 | 4.4 | 堆（Heap）与优先队列（Top-K 与时间轮/延迟调度） | `P1` | 已理解 / 待复习 | [4.4 笔记](./01-data-structures-and-algorithms/15-heap-priority-queue-and-timing-wheel.md) | 2026-12-22 |
 | 第4章 树与索引结构 | 4.5 | 前缀树（Trie）与倒排索引直觉 | `P1` | 未学习 | 待创建 | - |
 | 第5章 图与核心图算法 | 5.1 | 图的表示（邻接表/邻接矩阵）与 BFS/DFS | `P0` | 已理解 / 待复习 | [5.1 笔记](./01-data-structures-and-algorithms/10-graph-representation-and-bfs-dfs.md) | 2026-12-18 |
 | 第5章 图与核心图算法 | 5.2 | 有向无环图（DAG）、环检测与拓扑排序 | `P0` | 已理解 / 待复习 | [5.2 笔记](./01-data-structures-and-algorithms/11-dag-cycle-detection-and-topological-sort.md) | 2026-12-18 |
