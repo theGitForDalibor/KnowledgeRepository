@@ -40,13 +40,13 @@
 | 第4章 树与索引结构 | 4.5 | 前缀树（Trie）与倒排索引直觉 | `P1` | 已理解 / 待复习 | [4.5 笔记](./01-data-structures-and-algorithms/16-trie-and-inverted-index.md) | 2026-12-23 |
 | 第5章 图与核心图算法 | 5.1 | 图的表示（邻接表/邻接矩阵）与 BFS/DFS | `P0` | 已理解 / 待复习 | [5.1 笔记](./01-data-structures-and-algorithms/10-graph-representation-and-bfs-dfs.md) | 2026-12-18 |
 | 第5章 图与核心图算法 | 5.2 | 有向无环图（DAG）、环检测与拓扑排序 | `P0` | 已理解 / 待复习 | [5.2 笔记](./01-data-structures-and-algorithms/11-dag-cycle-detection-and-topological-sort.md) | 2026-12-18 |
-| 第5章 图与核心图算法 | 5.3 | 最短路径（Dijkstra 直觉）与最小生成树概念 | `P2` | 未学习 | 待创建 | - |
+| 第5章 图与核心图算法 | 5.3 | 最短路径（Dijkstra 直觉）与最小生成树概念 | `P2` | 暂时跳过 | 待创建 | - |
 | 第6章 排序查找与思想 | 6.1 | 高效排序算法与工程实现（快排、归并、TimSort） | `P1` | 已理解 / 待复习 | [6.1 笔记](./01-data-structures-and-algorithms/17-sorting-algorithms-and-timsort.md) | 2026-12-23 |
 | 第6章 排序查找与思想 | 6.2 | 二分查找及其变体（边界条件与单调性抽象） | `P0` | 已理解 / 待复习 | [6.2 笔记](./01-data-structures-and-algorithms/12-binary-search-variants-and-monotonicity.md) | 2026-12-18 |
 | 第6章 排序查找与思想 | 6.3 | 分治、贪心与回溯剪枝 | `P1` | 已理解 / 待复习 | [6.3 笔记](./01-data-structures-and-algorithms/19-divide-conquer-greedy-and-backtracking.md) | 2026-12-23 |
 | 第6章 排序查找与思想 | 6.4 | 动态规划（状态定义、转移方程与记忆化搜索） | `P1` | 已理解 / 待复习 | [6.4 笔记](./01-data-structures-and-algorithms/20-dynamic-programming-and-memoization.md) | 2026-12-23 |
 | 第7章 AI 检索扩展 | 7.1 | 高维向量检索与近似最近邻（HNSW / IVF 直觉） | `P1` | 已理解 / 待复习 | [7.1 笔记](./01-data-structures-and-algorithms/18-high-dimensional-vector-search-hnsw-ivf.md) | 2026-12-23 |
-| 第7章 AI 检索扩展 | 7.2 | 字符串匹配（KMP/AC 自动机）与编辑距离 | `P2` | 未学习 | 待创建 | - |
+| 第7章 AI 检索扩展 | 7.2 | 字符串匹配（KMP/AC 自动机）与编辑距离 | `P2` | 暂时跳过 | 待创建 | - |
 
 ---
 
@@ -55,21 +55,21 @@
 | 章节 | 编号 | 知识点 | 优先级 | 状态 | 文档链接 | 最近更新 |
 | :--- | :---: | :--- | :---: | :---: | :--- | :---: |
 | 第1章 概论与性能 | 1.1 | 冯·诺依曼体系结构与程序执行全景 | `P0` | 已理解 / 待复习 | [1.1 笔记](./02-computer-organization/01-von-neumann-and-program-execution.md) | 2026-11-23 |
-| 第1章 概论与性能 | 1.2 | 性能公式（CPU 时间、CPI、主频与吞吐/延迟权衡） | `P1` | 未学习 | 待创建 | - |
+| 第1章 概论与性能 | 1.2 | 性能公式（CPU 时间、CPI、主频与吞吐/延迟权衡） | `P1` | 暂时跳过 | 待创建 | - |
 | 第2章 数据表示与运算 | 2.1 | 整数编码（补码、溢出与位运算） | `P1` | 未学习 | 待创建 | - |
 | 第2章 数据表示与运算 | 2.2 | 浮点数表示（IEEE 754）与精度丢失 | `P1` | 未学习 | 待创建 | - |
-| 第2章 数据表示与运算 | 2.3 | 低精度数值与量化直觉（FP16/BF16/INT8） | `P2` | 未学习 | 待创建 | - |
+| 第2章 数据表示与运算 | 2.3 | 低精度数值与量化直觉（FP16/BF16/INT8） | `P2` | 暂时跳过 | 待创建 | - |
 | 第3章 指令与 CPU 执行 | 3.1 | 指令周期、寄存器与函数调用栈帧（ABI 直觉） | `P0` | 已理解 / 待复习 | [3.1 笔记](./02-computer-organization/02-instruction-cycle-registers-and-stack-frame.md) | 2026-11-24 |
-| 第3章 指令与 CPU 执行 | 3.2 | CISC vs RISC（x86 vs ARM 架构取舍） | `P2` | 未学习 | 待创建 | - |
-| 第4章 流水线与并行 | 4.1 | 指令流水线与冒险（数据/控制/结构冒险） | `P1` | 未学习 | 待创建 | - |
-| 第4章 流水线与并行 | 4.2 | 分支预测与乱序执行（Out-of-Order） | `P1` | 未学习 | 待创建 | - |
-| 第4章 流水线与并行 | 4.3 | SIMD 向量指令与数据级并行 | `P2` | 未学习 | 待创建 | - |
+| 第3章 指令与 CPU 执行 | 3.2 | CISC vs RISC（x86 vs ARM 架构取舍） | `P2` | 暂时跳过 | 待创建 | - |
+| 第4章 流水线与并行 | 4.1 | 指令流水线与冒险（数据/控制/结构冒险） | `P1` | 暂时跳过 | 待创建 | - |
+| 第4章 流水线与并行 | 4.2 | 分支预测与乱序执行（Out-of-Order） | `P1` | 暂时跳过 | 待创建 | - |
+| 第4章 流水线与并行 | 4.3 | SIMD 向量指令与数据级并行 | `P2` | 暂时跳过 | 待创建 | - |
 | 第5章 存储器层次(核心) | 5.1 | 存储器金字塔与局部性原理（时间/空间局部性） | `P0` | 已理解 / 待复习 | [5.1 笔记](./02-computer-organization/03-memory-hierarchy-and-locality.md) | 2026-11-24 |
 | 第5章 存储器层次(核心) | 5.2 | CPU Cache 映射、缓存行（Cache Line）与伪共享 | `P0` | 已理解 / 待复习 | [5.2 笔记](./02-computer-organization/04-cpu-cache-and-false-sharing.md) | 2026-11-24 |
 | 第5章 存储器层次(核心) | 5.3 | 多核 Cache 一致性（MESI 直觉）与内存屏障硬件基础 | `P1` | 已理解 / 待复习 | [5.3 笔记](./02-computer-organization/05-mesi-and-memory-barriers.md) | 2026-11-25 |
 | 第5章 存储器层次(核心) | 5.4 | 主存（DRAM）机制与 MMU/TLB 硬件寻址支持 | `P1` | 已理解 / 待复习 | [5.4 笔记](./02-computer-organization/06-dram-mmu-and-tlb.md) | 2026-11-25 |
 | 第6章 I/O 与异构计算 | 6.1 | 总线、中断机制与 DMA（直接内存访问） | `P1` | 未学习 | 待创建 | - |
-| 第6章 I/O 与异构计算 | 6.2 | GPU 架构基础（SIMT、显存带宽）与 AI 推理瓶颈直觉 | `P2` | 未学习 | 待创建 | - |
+| 第6章 I/O 与异构计算 | 6.2 | GPU 架构基础（SIMT、显存带宽）与 AI 推理瓶颈直觉 | `P2` | 暂时跳过 | 待创建 | - |
 
 ---
 
@@ -78,7 +78,7 @@
 | 章节 | 编号 | 知识点 | 优先级 | 状态 | 文档链接 | 最近更新 |
 | :--- | :---: | :--- | :---: | :---: | :--- | :---: |
 | 第1章 基本机制 | 1.1 | 内核态与用户态、系统调用（Syscall）与中断异常 | `P0` | 已理解 / 待复习 | [1.1 笔记](./03-operating-systems/01-kernel-user-mode-syscall-and-interrupts.md) | 2026-12-01 |
-| 第1章 基本机制 | 1.2 | 操作系统架构演进（宏内核 vs 微内核直觉） | `P2` | 未学习 | 待创建 | - |
+| 第1章 基本机制 | 1.2 | 操作系统架构演进（宏内核 vs 微内核直觉） | `P2` | 暂时跳过 | 待创建 | - |
 | 第2章 进程、线程与协程 | 2.1 | 进程模型、PCB 与进程间通信（IPC） | `P0` | 已理解 / 待复习 | [2.1 笔记](./03-operating-systems/02-process-pcb-states-and-ipc.md) | 2026-12-01 |
 | 第2章 进程、线程与协程 | 2.2 | 线程模型（内核线程 1:1 vs 用户态线程/虚拟线程 M:N） | `P0` | 已理解 / 待复习 | [2.2 笔记](./03-operating-systems/03-thread-models-1to1-and-mn-virtual-threads.md) | 2026-12-01 |
 | 第2章 进程、线程与协程 | 2.3 | Python GIL、`asyncio` 事件循环与 Java 线程池/Loom 对比 | `P0` | 已理解 / 待复习 | [2.3 笔记](./03-operating-systems/04-python-gil-asyncio-and-java-concurrency.md) | 2026-12-01 |
@@ -97,7 +97,7 @@
 | 第7章 I/O 与容器隔离 | 7.2 | `select` / `poll` / `epoll` 底层机制与 Reactor 模式 | `P0` | 已理解 / 待复习 | [14-select-poll-epoll-and-reactor.md](./03-operating-systems/14-select-poll-epoll-and-reactor.md) | 2026-12-04 |
 | 第7章 I/O 与容器隔离 | 7.3 | 零拷贝技术（`sendfile` / `mmap`） | `P1` | 已理解 / 待复习 | [15-zero-copy-mmap-and-sendfile.md](./03-operating-systems/15-zero-copy-mmap-and-sendfile.md) | 2026-12-04 |
 | 第7章 I/O 与容器隔离 | 7.4 | 容器与沙箱隔离基石（Namespace、Cgroups、Seccomp） | `P1` | 已理解 / 待复习 | [16-containers-namespace-cgroups-seccomp.md](./03-operating-systems/16-containers-namespace-cgroups-seccomp.md) | 2026-12-04 |
-| 第7章 I/O 与容器隔离 | 7.5 | Linux 常用排查与观测原语（`/proc`、Load、CPU/IO 指标直觉） | `P2` | 未学习 | 待创建 | - |
+| 第7章 I/O 与容器隔离 | 7.5 | Linux 常用排查与观测原语（`/proc`、Load、CPU/IO 指标直觉） | `P2` | 暂时跳过 | 待创建 | - |
 
 ---
 
@@ -175,8 +175,8 @@
 | 第7章 可观测与演进 | 7.1 | 可观测性三大支柱（Tracing、Metrics、Logging 与上下文传播） | `P0` | 已理解 / 待复习 | [7.1 笔记](./06-software-engineering/10-observability-and-context-propagation.md) | 2026-12-21 |
 | 第7章 可观测与演进 | 7.2 | CI/CD 流水线、灰度发布与回滚机制 | `P1` | 已掌握 | [7.2 笔记](./06-software-engineering/14-cicd-canary-and-rollback.md) | 2026-12-21 |
 | 第7章 可观测与演进 | 7.3 | 遗留系统演进（绞杀者模式与防腐层 ACL） | `P1` | 已掌握 | [7.3 笔记](./06-software-engineering/15-legacy-evolution-strangler-and-acl.md) | 2026-12-21 |
-| 第7章 可观测与演进 | 7.4 | 团队协作工程规范（Code Review、分支策略与文档即代码） | `P2` | 未学习 | 待创建 | - |
-| 第7章 可观测与演进 | 7.5 | 传统软件工程方法论演进（瀑布/敏捷/精益直觉） | `P2` | 未学习 | 待创建 | - |
+| 第7章 可观测与演进 | 7.4 | 团队协作工程规范（Code Review、分支策略与文档即代码） | `P2` | 暂时跳过 | 待创建 | - |
+| 第7章 可观测与演进 | 7.5 | 传统软件工程方法论演进（瀑布/敏捷/精益直觉） | `P2` | 暂时跳过 | 待创建 | - |
 
 ---
 
