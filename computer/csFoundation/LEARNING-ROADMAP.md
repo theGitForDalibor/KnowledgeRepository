@@ -62,7 +62,7 @@
 - **05-数据库系统原理（第 1–7 章 P0/P1）**：数据库架构与 Buffer Pool → B+ 树索引与 LSM-Tree 权衡 → CBO 执行计划 → 事务 ACID、MVCC（Read View/Undo Log）与锁（行锁/间隙锁/死锁）→ WAL 与崩溃恢复 → 主从复制、CAP/PACELC、Raft 共识与分布式事务（Outbox/Saga）→ Redis 与向量数据库混合检索选型。
 - **01-数据结构与算法（第 3.3、7.1 节 P1）**：布隆过滤器（防穿透/LSM 加速）与 HNSW 向量近似检索直觉。
 - **03-操作系统（第 6 章 P1）**：VFS 与 `fsync` 落盘机制（与 WAL 联动理解）。
-- **跨领域联动**：完成 [`07-cross-domain`](./07-cross-domain/README.md) 中的「一致性谱系：单机事务、分布式缓存与 Agent Memory」。
+- **跨领域联动**：[`X.3 一致性谱系：单机事务、分布式缓存与 Agent Memory`](./07-cross-domain/03-consistency-spectrum-and-agent-memory.md) 已完成（`已理解 / 待复习`）；待继续 [`X.4` Agent 执行沙箱隔离](./07-cross-domain/README.md)。
 
 ---
 

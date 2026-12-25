@@ -23,7 +23,7 @@
 | 04 | 计算机网络 | [04-computer-networks](./04-computer-networks/README.md) | 6 章 / 18 点（1.1～6.3 全部完成，18/18 已理解，待复习） | TCP 状态机、HTTP/2/SSE/WebSocket、TLS、背压容错 |
 | 05 | 数据库系统原理 | [05-database-systems](./05-database-systems/README.md) | 7 章 / 21 点（1.1～7.3 全部完成，21/21 已理解，待复习） | B+Tree/LSM、MVCC/锁、WAL、分布式一致性与 RAG 存储 |
 | 06 | 软件工程 | [06-software-engineering](./06-software-engineering/README.md) | 7 章 / 19 点（P0 10/10 与 P1 7/7 全完成；累计 17/19） | 模块边界、状态机/Workflow、容错、可观测性与 Eval |
-| 07 | 跨领域综合知识 | [07-cross-domain](./07-cross-domain/README.md) | 5 个综合主题（X.1、X.2 已理解，待复习；2/5） | 全链路资源拆解、跨层背压、一致性谱系、沙箱边界 |
+| 07 | 跨领域综合知识 | [07-cross-domain](./07-cross-domain/README.md) | 5 个综合主题（X.1～X.3 已理解，待复习；3/5） | 全链路资源拆解、跨层背压、一致性谱系、沙箱边界 |
 
 ---
 
