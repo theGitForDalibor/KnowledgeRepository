@@ -74,7 +74,7 @@
 - **06-软件工程（第 1–7 章 P0/P1）**：本质复杂性与深模块 → 领域建模（DDD）→ SOLID 与核心设计模式 → 六边形架构、状态机与工作流编排 → 分布式容错（超时/重试/熔断/幂等/限流）→ 可观测性（Tracing/Metrics/Logging）→ 传统测试与非确定性 **Agent Eval** → 重构、技术债与 ADR。
 - **01-数据结构与算法（第 6 章 P1）**：分治、贪心、回溯剪枝与动态规划思维（迁移到 Agent Planning）。
 - **02-计算机组成原理（第 2.3、6.2 节 P2 按需）**：低精度量化与 GPU 显存带宽直觉（理解大模型推理侧成本与延迟）。
-- **跨领域联动**：完成 [`07-cross-domain`](./07-cross-domain/README.md) 中的「Agent 执行沙箱隔离」与「确定性微服务 vs 非确定性 Agent Systems 架构范式」。
+- **跨领域联动**：[`X.4 Agent 执行沙箱的底层隔离与资源控制`](./07-cross-domain/04-agent-sandbox-isolation-and-resource-limits.md) 已完成（`已理解 / 待复习`）；仅剩最后一节 [`X.5` 确定性微服务 vs 非确定性 Agent Systems 架构范式](./07-cross-domain/README.md)。
 
 ---
 
