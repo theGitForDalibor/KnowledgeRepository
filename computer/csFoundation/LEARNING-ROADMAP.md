@@ -50,7 +50,7 @@
 - **03-操作系统（第 1–5、7 章 P0）**：内核态/用户态切换 → 进程/线程/虚拟线程/协程（Loom vs GIL/`asyncio`）→ 调度与上下文切换 → 锁/CAS/死锁/JMM 可见性 → 虚拟内存/Page Cache/OOM → I/O 多路复用（`epoll`/Reactor）与零拷贝、容器隔离。
 - **04-计算机网络（第 1、3–6 章 P0/P1）**：TCP 可靠传输、状态机（`TIME_WAIT`/`CLOSE_WAIT`/`RST`）与拥塞控制 → Socket 与连接池 → HTTP/1.1/2、**SSE vs WebSocket** → TLS 握手与复用 → 网关缓冲与网络背压/超时恢复。
 - **01-数据结构与算法（第 5 章 P0）**：图遍历与 **DAG 环检测/拓扑排序**（支撑后续 Workflow 编排）。
-- **跨领域联动**：[`X.1 一次网络请求到 Agent Tool Call 全链路资源拆解`](./07-cross-domain/01-request-to-agent-tool-call-lifecycle.md) 已完成（`已理解 / 待复习`）；待继续 [`X.2` 背压与流控的跨层视角](./07-cross-domain/README.md)。
+- **跨领域联动**：[`X.1` 全链路资源拆解](./07-cross-domain/01-request-to-agent-tool-call-lifecycle.md) 与 [`X.2` 跨层背压与流控](./07-cross-domain/02-cross-layer-backpressure-and-flow-control.md) 已完成（`已理解 / 待复习`）；待继续 [`X.3` 一致性谱系](./07-cross-domain/README.md)。
 
 ---
 
