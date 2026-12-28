@@ -184,11 +184,11 @@
 
 | 编号 | 主题 | 优先级 | 状态 | 文档链接 | 最近更新 |
 | :---: | :--- | :---: | :---: | :--- | :---: |
-| X.1 | 一次网络请求到 Agent Tool Call 的全链路资源拆解 | `P0` | 已理解 / 待复习 | [X.1 笔记](./07-cross-domain/01-request-to-agent-tool-call-lifecycle.md) | 2026-12-25 |
-| X.2 | 背压（Backpressure）与流控的跨层视角 | `P0` | 已理解 / 待复习 | [X.2 笔记](./07-cross-domain/02-cross-layer-backpressure-and-flow-control.md) | 2026-12-25 |
-| X.3 | 一致性谱系：单机事务、分布式缓存与 Agent Memory | `P0` | 已理解 / 待复习 | [X.3 笔记](./07-cross-domain/03-consistency-spectrum-and-agent-memory.md) | 2026-12-25 |
-| X.4 | Agent 执行沙箱的底层隔离与资源控制 | `P1` | 已理解 / 待复习 | [X.4 笔记](./07-cross-domain/04-agent-sandbox-isolation-and-resource-limits.md) | 2026-12-25 |
-| X.5 | 确定性微服务 vs 非确定性 Agent Systems 架构范式 | `P0` | 已理解 / 待复习 | [X.5 笔记](./07-cross-domain/05-deterministic-microservices-vs-agent-systems.md) | 2026-12-28 |
+| X.1 | 一次网络请求到 Agent Tool Call 的全链路资源拆解 | `P0` | 已掌握 | [X.1 笔记](./07-cross-domain/01-request-to-agent-tool-call-lifecycle.md) | 2026-12-28 |
+| X.2 | 背压（Backpressure）与流控的跨层视角 | `P0` | 已掌握 | [X.2 笔记](./07-cross-domain/02-cross-layer-backpressure-and-flow-control.md) | 2026-12-28 |
+| X.3 | 一致性谱系：单机事务、分布式缓存与 Agent Memory | `P0` | 已掌握 | [X.3 笔记](./07-cross-domain/03-consistency-spectrum-and-agent-memory.md) | 2026-12-28 |
+| X.4 | Agent 执行沙箱的底层隔离与资源控制 | `P1` | 已掌握 | [X.4 笔记](./07-cross-domain/04-agent-sandbox-isolation-and-resource-limits.md) | 2026-12-28 |
+| X.5 | 确定性微服务 vs 非确定性 Agent Systems 架构范式 | `P0` | 已掌握 | [X.5 笔记](./07-cross-domain/05-deterministic-microservices-vs-agent-systems.md) | 2026-12-28 |
 
 ---
 
@@ -275,3 +275,19 @@
     - [ ] `4.1`：JVM DNS 缓存、连接池旧连接、权威 DNS 与递归 DNS 的组合排查。
     - [ ] `5.1/5.2`：综合复习区分 CA 信任链验证 vs SAN 域名验证；服务器长期私钥 vs ECDHE 临时私钥 vs 会话密钥；HTTP Keep-Alive vs TCP Keepalive vs TLS Session Resumption；0-RTT 重放风险与业务幂等性边界；TLS 1.3 的 1-RTT 不省略 TCP 三次握手。
   - **尚未正式学习**：`3.5`、`4.3`、`4.4`、`6.1`、`6.2`、`6.3`（其中 `3.5`、`6.1` 仅保留先前的审计补充材料，不计入正式已学）。
+
+---
+
+## 2026-12-28 综合验收与薄弱点复核记录
+
+- **验收范围**：完成全库 4 轮跨层综合验收（覆盖 `01`～`06` 核心机制与 `07-cross-domain` `X.1`～`X.5`），并对暴露的 6 个薄弱点及 2 个加餐抽查点逐一复盘确认。
+- **状态晋升**：`07-cross-domain` 全部 5 个跨领域综合主题（`X.1`～`X.5`）由 `已理解 / 待复习` 更新为 `已掌握`；六门核心课程其余未逐点单测的条目保持原状态不变，不虚报 `已掌握`。
+- **本次重点巩固的 8 项核心边界**：
+  1. DCL `volatile` 除禁止编译器重排外，还通过内存屏障约束 CPU 乱序与 Store Buffer 可见性。
+  2. 容器 `OOMKilled`（Exit Code 137）由内核触发，除进程 RSS（含 Heap/线程栈/堆外内存等）外，容器内文件 I/O 产生的 Page Cache 也计入 `cgroup memory.max`。
+  3. 跨层背压传导：下游 SSE 慢 → `WriteBufferWaterMark` 不可写 → 上游 `autoRead(false)` → TCP/HTTP/2 流控 → Python `asyncio.Queue(maxsize)` + `writer.drain()`。
+  4. `HttpOnly` 仅防 JS 读取 `document.cookie`，防不住同源 XSS 直接借用浏览器自动携带的 Cookie 调接口。
+  5. InnoDB `UPDATE` / `SELECT ... FOR UPDATE` 走**当前读**（绕过 `Read View` 读最新已提交版本并加 Record/Next-Key Lock），不是重建 `Read View`。
+  6. 强隔离沙箱：普通容器共享宿主机内核存在逃逸风险，高安全场景需 gVisor / Firecracker；Agent Eval 需 `Deterministic Graders + LLM-as-a-Judge + Golden Dataset` 协同。
+  7. CPU 缓存行（Cache Line）伪共享与填充隔离；Redis `ZSet` 中跳表（有序范围/排名）与哈希表（$O(1)$ 查分）的分工。
+  8. `TaskId`（跨请求/重连的业务长任务）vs `TraceId`（单次技术调用链路）；蓝绿/灰度删列需遵循 Expand-Contract，确认度过回滚期后再 `DROP COLUMN`。
