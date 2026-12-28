@@ -13,7 +13,7 @@
 | [`02-cross-layer-backpressure-and-flow-control.md`](./02-cross-layer-backpressure-and-flow-control.md) | 背压（Backpressure）与流控的跨层视角 | 网络 + OS + 软件工程 | TCP 滑动窗口、内核 Socket 缓冲区、Reactor、SSE 流式输出与令牌桶限流如何协同防雪崩？ | 已理解 / 待复习 |
 | [`03-consistency-spectrum-and-agent-memory.md`](./03-consistency-spectrum-and-agent-memory.md) | 一致性谱系：单机事务、分布式缓存与 Agent Memory | 数据库 + 数据结构 + 软件工程 | 从强一致事务到最终一致缓存，再到 Agent 长短期记忆与 RAG 索引更新的工程权衡 | 已理解 / 待复习 |
 | [`04-agent-sandbox-isolation-and-resource-limits.md`](./04-agent-sandbox-isolation-and-resource-limits.md) | Agent 执行沙箱的底层隔离与资源控制 | OS + 网络 + 软件工程 | Coding Agent 执行不可信代码时，如何通过 Namespace/Cgroups/网络策略构建安全边界？ | 已理解 / 待复习 |
-| `05-deterministic-microservices-vs-agent-systems.md` | 确定性微服务 vs 非确定性 Agent Systems 架构范式 | 软件工程 + 全部基础域 | Java 后端工程师在转向 Agent Runtime 设计时，哪些底层直觉可直接复用，哪些必须重构？ | 未学习 |
+| [`05-deterministic-microservices-vs-agent-systems.md`](./05-deterministic-microservices-vs-agent-systems.md) | 确定性微服务 vs 非确定性 Agent Systems 架构范式 | 软件工程 + 全部基础域 | Java 后端工程师在转向 Agent Runtime 设计时，哪些底层直觉可直接复用，哪些必须重构？ | 已理解 / 待复习 |
 
 ---
 
