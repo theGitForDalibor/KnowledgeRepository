@@ -7,9 +7,10 @@
 
 ## 一、 知识库定位与核心理念
 
-本技能库采用**“统一根入口 + 物理一层扁平 + 按技术域逻辑分层”**的组织架构，当前汇集来自两大生产级工程项目的跨领域沉淀：
-1. **Batch 1（源码实证级 · `domain: ai-agent`）**：源自 Java 21 网关 + Python Agent 运行时跨工程源码深度解构，覆盖流式交互、MCP 安全、会话状态、可观测与评测基准。
+本技能库采用**“统一根入口 + 物理一层扁平 + 按技术域逻辑分层”**的组织架构，当前汇集来自三大生产级工程项目的跨领域沉淀：
+1. **Batch 1 & Batch 3（源码实证级 · `domain: ai-agent`）**：源自 Java 21 网关 + Python Agent 运行时跨工程源码深度解构，覆盖流式交互、MCP 安全、会话状态、可观测与评测基准。
 2. **Batch 2（架构范式级 · `domain: distributed-backend`）**：源自大型分布式微服务跨境电商核心交易中台架构深度解析，覆盖持久化状态机管道编排与高并发 CQRS 异步投影。
+3. **Batch 4（源码实证级 · `domain: browser-extension`）**：源自企业级 Chrome MV3 自动化部署插件源码深度解构，覆盖 MV3 安全边界、账号熔断、浏览器端防重发状态机及跨平台 Native Messaging 强置顶提醒。
 
 ### 核心提炼原则：
 1. **经验可执行化 (Actionable Knowledge)**：不堆砌概念百科，每一项 Skill 均配备清晰的架构边界、推荐实现代码模板、常见反模式警示及可落地的测试验证清单（Checklist）。
@@ -47,7 +48,11 @@ aiSkills/
 │
 │   ── [Domain: distributed-backend] 分布式后端与交易工程域 (Batch 2 · 2 项) ──
 ├── persistent-fsm-pipeline-engine/SKILL.md  # [P0] 持久化状态机与管道编排引擎
-└── cqrs-async-sync-architecture/SKILL.md    # [P1] 高并发 CQRS 读写分离与多源异步投影架构
+├── cqrs-async-sync-architecture/SKILL.md    # [P1] 高并发 CQRS 读写分离与多源异步投影架构
+│
+│   ── [Domain: browser-extension] 浏览器扩展与自动化工程域 (Batch 4 · 2 项) ──
+├── mv3-extension-security-and-lifecycle/SKILL.md  # [P0] MV3 扩展安全边界、账号熔断与跨平台强置顶通知
+└── idempotent-browser-automation-guard/SKILL.md   # [P0] 高风险浏览器自动化防重发、审批门控与实例校验
 ```
 
 ---
@@ -76,6 +81,10 @@ aiSkills/
 【若涉及高并发分布式后端 / 核心交易系统 (`domain: distributed-backend`)】
 - 订单/支付/履约/审批长事务状态机与管道编排 -> `persistent-fsm-pipeline-engine/SKILL.md`
 - B端复杂查询 ES 读写分离、多源防乱序同步与重试队列 -> `cqrs-async-sync-architecture/SKILL.md`
+
+【若涉及 Chrome MV3 扩展 / 浏览器自动化工具 (`domain: browser-extension`)】
+- MV3 权限 CSP、跨上下文消息鉴权、账号熔断与 Native Messaging 强置顶 -> `mv3-extension-security-and-lifecycle/SKILL.md`
+- 浏览器端不可逆写操作防重发、双 Epoch 门控与多级审批/实例就绪校验 -> `idempotent-browser-automation-guard/SKILL.md`
 
 在交付代码前，必须对照相应 Skill 的【验证清单】完成逐项自检。
 ```

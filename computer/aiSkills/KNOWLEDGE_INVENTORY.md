@@ -188,3 +188,27 @@
 ## 二、Batch 3 明确剔除项
 - 跨 Redis 逻辑库连接池克隆细节（特定 standalone 基础设施适配，普适性不足）；
 - 垂直汽车领域业务公式（年检法定周期具体计算）、外部特定商户聊天同步与优惠券/估值私有字段映射。
+
+
+---
+
+# Batch 4 增量盘点：`Automated-Deployment-Extension-Study`（Chrome MV3 自动化发布插件）
+
+> **盘点来源**：`D:\myProject\myObsRepository\KnowledgeRepository\computer\projectKnowledge\Automated-Deployment-Extension-Study`  
+> **盘点日期**：2026-12-29  
+> **证据等级**：**源码实证级（Source-Verified）**  
+> **技术域归属**：`browser-extension`
+
+## 一、Batch 4 知识文档清单扫描
+
+| 文档路径 | 核心研究范围 | 提炼归宿 |
+|---|---|---|
+| `Automated-Deployment-Extension-Study/01-MV3扩展架构与会话安全边界.md` | 零依赖 ESM、CSP、`TRUSTED_CONTEXTS`、`trustedUi`/`trustedForm` 鉴权、`cleanError` 脱敏、`fenceAccountChange` 账号熔断 | **新建 P0 Skill**：`mv3-extension-security-and-lifecycle` |
+| `Automated-Deployment-Extension-Study/05-跨平台NativeMessaging强置顶通知架构.md` | 非活动标签页预加载防白屏、`getContexts` 核对 `tabId`、Windows EXE 与 macOS JXA (`Cocoa NSPanel`) 置顶 | **并入 P0 Skill**：`mv3-extension-security-and-lifecycle` |
+| `Automated-Deployment-Extension-Study/02-多应用并发引擎与防重发状态机.md` | 10 并发池 + `lockKey` 串行锁、双 Epoch 授权、`beforeFetch`/`canSendNow` 门控、重启 `attention` 人工核对 | **新建 P0 Skill**：`idempotent-browser-automation-guard` |
+| `Automated-Deployment-Extension-Study/03-A-One与K8s双活Pod就绪校验机制.md` | 部署记录绑定、K8s 容器 `ready` 校验、虚拟集群双活基线、10 分钟 Pending 超时预警 | **抽象通用部分并入**：`idempotent-browser-automation-guard`（业务细节留存项目库） |
+| `Automated-Deployment-Extension-Study/04-BPM生产预填与OA多级审批流集成.md` | `MAIN` world 表单注入、`claimed` 提交锁、分页选择器、审批流后置边界校验与无效占位过滤 | **抽象通用部分并入**：`idempotent-browser-automation-guard`（业务细节留存项目库） |
+
+## 二、Batch 4 明确剔除项
+- A-One / AppCenter / Ayena / BPM / OA 私有接口路径与内网域名（`corpautohome.com`）；
+- 特定审批流节点中文名称（`上线成功确认`）与内部组织架构字段。

@@ -100,3 +100,22 @@
 
 ## 二、Batch 3 归档策略
 - 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.1.0**（总计 **12 项核心技能**：`ai-agent` 10 项 + `distributed-backend` 2 项）。
+
+
+---
+
+# Batch 4 候选评估：Chrome MV3 扩展与浏览器自动化 (`domain: browser-extension`)
+
+> **制定日期**：2026-12-29  
+> **数据来源**：`Automated-Deployment-Extension-Study`（`01` ~ `06`）
+
+## 一、Batch 4 候选评级矩阵
+
+| 处理方式 | 标识 | 所属技术域 | 核心定位与较原项目的升维改造点 |
+| :---: | :--- | :--- | :--- |
+| **新建 P0** | **`mv3-extension-security-and-lifecycle`** | `browser-extension` | **MV3 扩展安全边界与生命周期治理**。将零依赖 ESM 架构、`TRUSTED_CONTEXTS` 隔离、`trustedUi`/`trustedInjectedPage` 鉴权、`cleanError` 脱敏、`fenceAccountChange` 同步熔断、预加载弹窗与跨平台 Native Messaging（含 macOS JXA `NSPanel`）提炼为通用扩展安全与体验标准。 |
+| **新建 P0** | **`idempotent-browser-automation-guard`** | `browser-extension` | **高风险浏览器自动化防重发与门控规范**。提炼写请求 `intent` 隔离、双 Epoch + `beforeFetch`/`canSendNow` 门控、重启 `attention` 降级、并发池+单资源串行锁、表单注入一致性守卫、实例级终态校验与超时兜底预警；明确与 `persistent-fsm-pipeline-engine` 的前后端互斥边界。 |
+| **P2 (剔除)** | A-One/BPM/OA 私有域名与接口字段、特定审批节点名 | `N/A` | 属企业内部特定平台耦合逻辑，完整留存 `projectKnowledge/Automated-Deployment-Extension-Study/`，不进入通用 `aiSkills`。 |
+
+## 二、Batch 4 归档策略
+- 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.2.0**（总计 **14 项核心技能**：`ai-agent` 10 项 + `distributed-backend` 2 项 + `browser-extension` 2 项）。

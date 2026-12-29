@@ -197,3 +197,24 @@
 1. **零专有业务/敏感字段泄漏**：新建与升级正文中已完全剥离私有包名、内部域名、特定登录态 Cookie 名与垂直汽车年检公式，统一泛化为通用 `tenant_id`、`item_id`、`sourceTaskId`、自定义会话 Cookie 等模型。
 2. **原生线程技术债务升维**：在 `proactive-event-driven-agent` 中将原工程旁路上报 `threading.Thread().start()` 明确标红为反模式，代码模板升维为全局有界 `ThreadPoolExecutor`。
 3. **两级域路由与互斥清晰**：`INDEX.md` v2.1.0 完成 12 项核心技能（`ai-agent` 10 项 + `distributed-backend` 2 项）的完整索引闭环，**准予正式归档使用**。
+
+
+---
+
+# Batch 4 增量质检审计：Chrome MV3 扩展与自动化技能（v2.2.0）
+
+> **审计范围**：新建 2 项 P0 技能（`mv3-extension-security-and-lifecycle`、`idempotent-browser-automation-guard`）及 `INDEX.md` v2.2.0 同步  
+> **审计日期**：2026-12-29  
+> **证据等级**：`Source-Verified`（源码实证级）
+
+## 一、Batch 4 逐项客观评分矩阵
+
+| Skill 标识 | 变更类型 | 非文档重述 | 通用迁移性 | 事实严谨性 | 适用权衡 | Agent指导 | 审查清单 | 技能正交性 | 开箱即用度 | 综合得分 | 评级 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `mv3-extension-security-and-lifecycle` | 新建 P0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `idempotent-browser-automation-guard` | 新建 P0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+
+## 二、Batch 4 脱敏合规与互斥核验
+1. **零敏感信息泄漏**：彻底剥离 `corpautohome.com`、A-One、Ayena、OA 预览路径等内部私有标识，保留通用工程语义与可复用安全代码模板。
+2. **前后端边界清晰**：`idempotent-browser-automation-guard` 在 `INDEX.md` 与 YAML `description` 中明确标注与 `persistent-fsm-pipeline-engine` 的互斥关系（无独立服务端 DB 的浏览器端自动化 vs 服务端分布式长事务）。
+3. **全局索引闭环**：`INDEX.md` v2.2.0 完成 14 项核心技能的三域路由闭环，**准予正式归档使用**。

@@ -1,7 +1,7 @@
 # AI Engineering Skills 知识库总索引 (Skills Index)
 
-> **版本**：2.1.0  
-> **更新时间**：2026-12-21  
+> **版本**：2.2.0  
+> **更新时间**：2026-12-29  
 > **定位**：面向 Claude Code、Cursor、Codex、Antigravity 等 Coding Agent 的多技术域生产级工程经验技能库（采用「**物理一层扁平 + 按技术域逻辑两级路由**」组织，既兼容全工具自动扫描，又防止跨领域技能误加载串台）。
 
 ---
@@ -32,8 +32,14 @@ flowchart TD
     BackendRouter -->|"下单/支付/审批长事务步进 / 管道编排 / 快照恢复"| S9["persistent-fsm-pipeline-engine<br/>(持久化状态机与管道编排引擎)"]
     BackendRouter -->|"B端多维检索 / ES投影防乱序 / 重试死信队列"| S10["cqrs-async-sync-architecture<br/>(高并发CQRS读写分离与异步投影)"]
 
+    %% Domain 3: 浏览器扩展与客户端自动化域
+    DomainRouter -->|"Chrome MV3 扩展 / Web 自动化 (domain: browser-extension)"| ExtRouter{"扩展工程匹配"}
+    ExtRouter -->|"MV3权限CSP / 账号熔断 / Native置顶"| S13["mv3-extension-security-and-lifecycle<br/>(MV3扩展安全边界与生命周期治理)"]
+    ExtRouter -->|"不可逆写操作防重发 / 双Epoch门控 / 审批与实例核对"| S14["idempotent-browser-automation-guard<br/>(高风险浏览器自动化防重发与门控)"]
+
     %% 互斥防串台提示
     S5 -.->|"互斥边界: 后台持久化长事务请选右侧"| S9
+    S14 -.->|"互斥边界: 服务端DB长事务请选上方"| S9
 ```
 
 ---
@@ -63,6 +69,15 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- |
 | **[`persistent-fsm-pipeline-engine`](./persistent-fsm-pipeline-engine/SKILL.md)** | 单体大事务串联外部 RPC 引发雪崩、内存编排宕机丢任务、步进并发重入脏写、魔数位标难以维护。 | `distributed-backend`, `state-machine`, `pipeline-pattern`, `outbox-pattern`, `idempotency`, `snapshot-checkpoint`, `dag-orchestration` | 当任务涉及**“订单提单/支付清算/履约拆单/审批工作流引擎”**、**“DB 任务表+状态机+管道解耦”**或**“断点可恢复长事务”**时加载。（**互斥**：会话填槽状态机请选 `conversation-state-guard`） | `cqrs-async-sync-architecture`, `enterprise-mcp-integration` |
 | **[`cqrs-async-sync-architecture`](./cqrs-async-sync-architecture/SKILL.md)** | B 端多维复杂查询拖垮 OLTP 交易库、同步双写耦合、多路 MQ/Binlog 并发更新 ES 乱序覆盖、消费失败毒丸阻塞队列。 | `distributed-backend`, `cqrs`, `elasticsearch-sync`, `cdc-binlog`, `message-ordering`, `retry-queue`, `eventual-consistency` | 当任务涉及**“B端/运营工作台复杂筛选查询隔离”**、**“DB ➔ ES 异步宽表投影与防乱序”**、**“独立延迟重试队列与 DLQ”**或**“外部履约出库回调闭环”**时加载。 | `persistent-fsm-pipeline-engine` |
+
+---
+
+### Domain 3：`browser-extension`（Chrome MV3 扩展安全与浏览器自动化 · 源码实证级）
+
+| 目录与 Skill 标识 | 核心解决问题 | 关键词 | 推荐加载时机 (Trigger Condition) | 协同关联 Skill |
+| :--- | :--- | :--- | :--- | :--- |
+| **[`mv3-extension-security-and-lifecycle`](./mv3-extension-security-and-lifecycle/SKILL.md)** | 扩展权限过大、跨上下文消息伪造、账号切换旧任务误发、日志泄露凭证、SW 休眠与全屏弹窗遮挡。 | `chrome-extension`, `manifest-v3`, `security`, `service-worker`, `native-messaging`, `zero-dependency` | 当任务涉及**“Chrome MV3 插件架构”**、**“网页注入/RPC 鉴权隔离”**、**“SW 休眠恢复”**或**“Native Messaging 跨平台置顶弹窗”**时加载。 | `idempotent-browser-automation-guard` |
+| **[`idempotent-browser-automation-guard`](./idempotent-browser-automation-guard/SKILL.md)** | 浏览器端不可逆写操作超时/重启重复触发、同资源并发覆盖、只看 HTTP 200 误判部署就绪。 | `browser-automation`, `idempotency`, `state-machine`, `anti-duplicate-submit`, `approval-gate`, `rollout-verification` | 当任务涉及**“浏览器批量构建/发布/提单自动化”**、**“表单注入提交防重发”**或**“多级审批与容器实例就绪核对”**时加载。（**互斥**：服务端 DB 事务状态机请选 `persistent-fsm-pipeline-engine`） | `mv3-extension-security-and-lifecycle` |
 
 ---
 
@@ -125,6 +140,21 @@ flowchart TD
   └──────────────────────────────────────────────────────────────────────┘
                  ▲
                  │ (混合项目场景下，通过 enterprise-mcp-integration 将查询/动作暴露给上层 Agent)
+```
+
+### 3. `browser-extension` 域自动化扩展协同网络
+
+```text
+  [扩展后台调度 / 安全沙箱: mv3-extension-security-and-lifecycle]
+    ├─ TRUSTED_CONTEXTS 存储隔离 + trustedUi/trustedInjectedPage 来源校验 + cleanError 脱敏
+    ├─ 账号切换同步熔断 (fenceAccountChange) + 0.5min alarms 休眠唤醒
+    └─ 非活动标签页预加载 + Native Messaging (Windows EXE / macOS JXA NSPanel) 强置顶提醒
+                 │
+                 ▼
+  [不可逆操作编排引擎: idempotent-browser-automation-guard]
+    ├─ 并发池 + 同资源串行锁 + 双 Epoch 同步取消 + beforeFetch/canSendNow 二次门控
+    ├─ 写操作超时/重启锁定 attention 人工核对（绝不自动重发）
+    └─ MAIN world 表单防误判刷新 + 多级审批边界校验 + Pod 实例就绪与超时预警
 ```
 
 ---
