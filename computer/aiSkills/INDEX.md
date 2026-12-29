@@ -74,10 +74,10 @@ flowchart TD
 
 ### Domain 3：`browser-extension`（Chrome MV3 扩展安全与浏览器自动化 · 源码实证级）
 
-| 目录与 Skill 标识 | 核心解决问题 | 关键词 | 推荐加载时机 (Trigger Condition) | 协同关联 Skill |
-| :--- | :--- | :--- | :--- | :--- |
-| **[`mv3-extension-security-and-lifecycle`](./mv3-extension-security-and-lifecycle/SKILL.md)** | 扩展权限过大、跨上下文消息伪造、账号切换旧任务误发、日志泄露凭证、SW 休眠与全屏弹窗遮挡。 | `chrome-extension`, `manifest-v3`, `security`, `service-worker`, `native-messaging`, `zero-dependency` | 当任务涉及**“Chrome MV3 插件架构”**、**“网页注入/RPC 鉴权隔离”**、**“SW 休眠恢复”**或**“Native Messaging 跨平台置顶弹窗”**时加载。 | `idempotent-browser-automation-guard` |
-| **[`idempotent-browser-automation-guard`](./idempotent-browser-automation-guard/SKILL.md)** | 浏览器端不可逆写操作超时/重启重复触发、同资源并发覆盖、只看 HTTP 200 误判部署就绪。 | `browser-automation`, `idempotency`, `state-machine`, `anti-duplicate-submit`, `approval-gate`, `rollout-verification` | 当任务涉及**“浏览器批量构建/发布/提单自动化”**、**“表单注入提交防重发”**或**“多级审批与容器实例就绪核对”**时加载。（**互斥**：服务端 DB 事务状态机请选 `persistent-fsm-pipeline-engine`） | `mv3-extension-security-and-lifecycle` |
+| 目录与 Skill 标识                                                                                  | 核心解决问题                                          | 关键词                                                                                                                    | 推荐加载时机 (Trigger Condition)                                                                                                  | 协同关联 Skill                             |
+| :-------------------------------------------------------------------------------------------- | :---------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------- | :------------------------------------- |
+| **[`mv3-extension-security-and-lifecycle`](./mv3-extension-security-and-lifecycle/SKILL.md)** | 扩展权限过大、跨上下文消息伪造、账号切换旧任务误发、日志泄露凭证、SW 休眠与全屏弹窗遮挡。  | `chrome-extension`, `manifest-v3`, `security`, `service-worker`, `native-messaging`, `zero-dependency`                 | 当任务涉及**“Chrome MV3 插件架构”**、**“网页注入/RPC 鉴权隔离”**、**“SW 休眠恢复”**或**“Native Messaging 跨平台置顶弹窗”**时加载。                             | `idempotent-browser-automation-guard`  |
+| **[`idempotent-browser-automation-guard`](./idempotent-browser-automation-guard/SKILL.md)**   | 浏览器端不可逆写操作超时/重启重复触发、同资源并发覆盖、只看 HTTP 200 误判部署就绪。 | `browser-automation`, `idempotency`, `state-machine`, `anti-duplicate-submit`, `approval-gate`, `rollout-verification` | 当任务涉及**“浏览器批量构建/发布/提单自动化”**、**“表单注入提交防重发”**或**“多级审批与容器实例就绪核对”**时加载。（**互斥**：服务端 DB 事务状态机请选 `persistent-fsm-pipeline-engine`） | `mv3-extension-security-and-lifecycle` |
 
 ---
 

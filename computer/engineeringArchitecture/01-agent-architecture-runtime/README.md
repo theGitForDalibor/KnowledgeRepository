@@ -17,6 +17,7 @@
 
 - **章节数**：6 章
 - **知识点总数**：20 个
+- **已完成（已理解/已掌握）**：2 / 20（`1.1`、`1.2`）
 - **优先级分布**：`P0`: 15 | `P1`: 5 | `P2`: 0
 - **掌握深度分布**：`S`: 15 | `A`: 5 | `B`: 0
 
@@ -28,8 +29,8 @@
 
 | 编号 | 知识点 | 覆盖核心内容 | 优先级 | 深度 | 状态 | 建议文件名 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
-| 1.1 | Agent 系统整体架构与平台化设计 | Agent 系统整体架构、Agent vs 传统微服务、Agent 平台化设计、Agent Gateway / Runtime / Tool Server 职责划分 | `P0` | `S` | 未学习 | `01-agent-platform-architecture.md` |
-| 1.2 | Agent Runtime 职责边界与核心抽象 | Agent Runtime 职责边界；Agent、Workflow、Tool、Model、Memory 的关系与协同 | `P0` | `S` | 未学习 | `02-agent-runtime-responsibilities.md` |
+| 1.1 | Agent 系统整体架构与平台化设计 | Agent 系统整体架构、Agent vs 传统微服务、Agent 平台化设计、Agent Gateway / Runtime / Tool Server 职责划分 | `P0` | `S` | 已理解 | [01-agent-platform-architecture.md](./01-agent-platform-architecture.md) |
+| 1.2 | Agent Runtime 职责边界与核心抽象 | Agent Runtime 职责边界；Agent、Workflow、Tool、Model、Memory 的关系与协同 | `P0` | `S` | 已理解 | [02-agent-runtime-responsibilities.md](./02-agent-runtime-responsibilities.md) |
 | 1.3 | 单 Agent 与 Multi-Agent 架构演进 | 单 Agent 与 Multi-Agent 架构对比、演进触发条件与平台化接入 | `P1` | `A` | 未学习 | `03-single-vs-multi-agent-architecture.md` |
 
 ### 第 2 章 Agent Runtime 内部机制
