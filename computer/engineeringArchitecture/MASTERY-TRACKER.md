@@ -10,12 +10,12 @@
 
 | 知识域 | 章节数 | 知识点数 | `P0 / P1 / P2` | `S / A / B` | 已完成（已理解/已掌握） |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| 01. AI Agent 系统架构与 Runtime | 6 | 20 | `15 / 5 / 0` | `15 / 5 / 0` | 4 |
+| 01. AI Agent 系统架构与 Runtime | 6 | 20 | `15 / 5 / 0` | `15 / 5 / 0` | 6 |
 | 02. LLMOps 与 Agent 质量工程 | 6 | 15 | `10 / 5 / 0` | `10 / 5 / 0` | 0 |
 | 03. 高级后端架构与系统设计 | 6 | 17 | `12 / 5 / 0` | `12 / 5 / 0` | 0 |
 | 04. 云原生与生产环境工程 | 6 | 15 | `5 / 8 / 2` | `3 / 10 / 2` | 0 |
 | 05. 工程设计与技术决策能力 | 4 | 11 | `8 / 3 / 0` | `8 / 3 / 0` | 0 |
-| **合计** | **28** | **78** | **`50 / 26 / 2`** | **`48 / 28 / 2`** | **4** |
+| **合计** | **28** | **78** | **`50 / 26 / 2`** | **`48 / 28 / 2`** | **6** |
 
 ---
 
@@ -28,8 +28,8 @@
 | 1. Agent Architecture | 1.3 | 单 Agent 与 Multi-Agent 架构演进与边界 | `P1` | `A` | 未学习 | `03-single-vs-multi-agent-architecture.md` | - |
 | 2. Agent Runtime 内部机制 | 2.1 | Agent Lifecycle、Stateful Execution 与 State Machine 设计 | `P0` | `S` | 已理解 | [04-agent-lifecycle-and-state-machine.md](./01-agent-architecture-runtime/04-agent-lifecycle-and-state-machine.md) | 2026-12-30 |
 | 2. Agent Runtime 内部机制 | 2.2 | 执行预算与失控防护（Max Steps/Token/Time Budget、Loop Detection、Replanning） | `P0` | `S` | 已理解 | [05-execution-budgets-and-loop-detection.md](./01-agent-architecture-runtime/05-execution-budgets-and-loop-detection.md) | 2026-12-30 |
-| 2. Agent Runtime 内部机制 | 2.3 | Checkpoint、状态持久化与恢复控制（Pause/Resume/Cancel、Crash Recovery） | `P0` | `S` | 未学习 | `06-checkpoint-resume-and-crash-recovery.md` | - |
-| 2. Agent Runtime 内部机制 | 2.4 | 并发 Agent Task 调度与执行器设计（任务队列、异步执行器） | `P0` | `S` | 未学习 | `07-concurrent-agent-task-scheduling.md` | - |
+| 2. Agent Runtime 内部机制 | 2.3 | Checkpoint、状态持久化与恢复控制（Pause/Resume/Cancel、Crash Recovery） | `P0` | `S` | 已理解 | [06-checkpoint-resume-and-crash-recovery.md](./01-agent-architecture-runtime/06-checkpoint-resume-and-crash-recovery.md) | 2026-12-30 |
+| 2. Agent Runtime 内部机制 | 2.4 | 并发 Agent Task 调度与执行器设计（任务队列、异步执行器） | `P0` | `S` | 已理解 | [07-concurrent-agent-task-scheduling.md](./01-agent-architecture-runtime/07-concurrent-agent-task-scheduling.md) | 2026-12-30 |
 | 2. Agent Runtime 内部机制 | 2.5 | Runtime 隔离与资源治理（配额、隔离、背压传导） | `P1` | `A` | 未学习 | `08-runtime-isolation-and-resource-governance.md` | - |
 | 3. Planning 与多 Agent | 3.1 | 核心推理与规划模式（ReAct、Plan-and-Execute、Reflection） | `P0` | `S` | 未学习 | `09-planning-patterns-react-plan-execute-reflection.md` | - |
 | 3. Planning 与多 Agent | 3.2 | 高级规划模式与工程取舍（Tree of Thoughts、Hierarchical Planning） | `P1` | `A` | 未学习 | `10-advanced-planning-tot-and-hierarchical.md` | - |
