@@ -17,7 +17,7 @@
 
 - **章节数**：6 章
 - **知识点总数**：20 个
-- **已完成（已理解/已掌握）**：2 / 20（`1.1`、`1.2`）
+- **已完成（已理解/已掌握）**：4 / 20（`1.1`、`1.2`、`2.1`、`2.2`）
 - **优先级分布**：`P0`: 15 | `P1`: 5 | `P2`: 0
 - **掌握深度分布**：`S`: 15 | `A`: 5 | `B`: 0
 
@@ -37,8 +37,8 @@
 
 | 编号 | 知识点 | 覆盖核心内容 | 优先级 | 深度 | 状态 | 建议文件名 |
 | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
-| 2.1 | Agent Lifecycle 与 State Machine | Agent Lifecycle、Stateful Execution、Agent State Machine、Reasoning Loop、Tool Calling 生命周期、Tool Result 与 Observation | `P0` | `S` | 未学习 | `04-agent-lifecycle-and-state-machine.md` |
-| 2.2 | 执行预算与失控防护 | Max Steps、Token Budget、Time Budget、Loop Detection、Planning / Replanning 边界 | `P0` | `S` | 未学习 | `05-execution-budgets-and-loop-detection.md` |
+| 2.1 | Agent Lifecycle 与 State Machine | Agent Lifecycle、Stateful Execution、Agent State Machine、Reasoning Loop、Tool Calling 生命周期、Tool Result 与 Observation | `P0` | `S` | 已理解 | [04-agent-lifecycle-and-state-machine.md](./04-agent-lifecycle-and-state-machine.md) |
+| 2.2 | 执行预算与失控防护 | Max Steps、Token Budget、Time Budget、Loop Detection、Planning / Replanning 边界 | `P0` | `S` | 已理解 | [05-execution-budgets-and-loop-detection.md](./05-execution-budgets-and-loop-detection.md) |
 | 2.3 | Checkpoint 与恢复控制 | Checkpoint 与 Resume、Pause / Resume / Cancel、Runtime Crash Recovery | `P0` | `S` | 未学习 | `06-checkpoint-resume-and-crash-recovery.md` |
 | 2.4 | 并发 Agent Task 调度与执行器 | 并发 Agent Task 调度、任务队列与执行器设计、Java Gateway + Python Runtime 异步协同 | `P0` | `S` | 未学习 | `07-concurrent-agent-task-scheduling.md` |
 | 2.5 | Runtime 隔离与资源治理 | 租户/任务级 Runtime 隔离、内存/CPU/并发治理与背压传导 | `P1` | `A` | 未学习 | `08-runtime-isolation-and-resource-governance.md` |
