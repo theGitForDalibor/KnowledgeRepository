@@ -9,7 +9,7 @@
 
 本技能库采用**“统一根入口 + 物理一层扁平 + 按技术域逻辑分层”**的组织架构，当前汇集来自三大生产级工程项目的跨领域沉淀：
 1. **Batch 1 / 3 / 5（源码实证级 · `domain: ai-agent`）**：源自 Java 21 网关 + Python Agent 运行时跨工程源码深度解构，覆盖流式交互、MCP 安全、会话状态、可观测、评测基准、可信检索取证 Fail-Closed 诊断与批量结构化抽取。
-2. **Batch 2（架构范式级 · `domain: distributed-backend`）**：源自大型分布式微服务跨境电商核心交易中台架构深度解析，覆盖持久化状态机管道编排与高并发 CQRS 异步投影。
+2. **Batch 2 & Batch 6（架构范式 + 源码实证 · `domain: distributed-backend`）**：源自大型分布式微服务跨境电商核心交易中台架构图谱及 4 个周边生产支撑微服务源码审计，覆盖持久化状态机管道编排、CQRS/ES+向量库双写异步投影、零侵入 MyBatis 数据治理拦截器与双寿命 Redis 令牌/SSE 鉴权限流。
 3. **Batch 4（源码实证级 · `domain: browser-extension`）**：源自企业级 Chrome MV3 自动化部署插件源码深度解构，覆盖 MV3 安全边界、账号熔断、浏览器端防重发状态机及跨平台 Native Messaging 强置顶提醒。
 
 ### 核心提炼原则：
@@ -47,9 +47,11 @@ aiSkills/
 ├── high-sla-embedded-llm-service/SKILL.md   # [P0] 高并发严苛 SLA 嵌入式 AI 微能力、特征缓存与批量表格抽取 (v1.1.0)
 ├── grounded-fact-verification/SKILL.md      # [P0] 可信检索取证、Fail-Closed 诊断与数字/标记守恒护栏
 │
-│   ── [Domain: distributed-backend] 分布式后端与交易工程域 (Batch 2 · 2 项) ──
+│   ── [Domain: distributed-backend] 分布式后端与交易工程域 (Batch 2 + Batch 6 · 4 项) ──
 ├── persistent-fsm-pipeline-engine/SKILL.md  # [P0] 持久化状态机与管道编排引擎
-├── cqrs-async-sync-architecture/SKILL.md    # [P1] 高并发 CQRS 读写分离与多源异步投影架构
+├── cqrs-async-sync-architecture/SKILL.md    # [P1] 高并发 CQRS 读写分离、ES/向量库双写与异步投影架构 (v1.1.0)
+├── mybatis-data-interceptors/SKILL.md       # [P0] 零侵入 MyBatis 行级 Diff 与注解透明加解密拦截器
+└── dual-lifetime-token-auth/SKILL.md        # [P1] 双寿命 Redis 令牌、SSE 鉴权 AOP 与 Lua 固定窗口限流
 │
 │   ── [Domain: browser-extension] 浏览器扩展与自动化工程域 (Batch 4 · 2 项) ──
 ├── mv3-extension-security-and-lifecycle/SKILL.md  # [P0] MV3 扩展安全边界、账号熔断与跨平台强置顶通知
@@ -82,7 +84,9 @@ aiSkills/
 
 【若涉及高并发分布式后端 / 核心交易系统 (`domain: distributed-backend`)】
 - 订单/支付/履约/审批长事务状态机与管道编排 -> `persistent-fsm-pipeline-engine/SKILL.md`
-- B端复杂查询 ES 读写分离、多源防乱序同步与重试队列 -> `cqrs-async-sync-architecture/SKILL.md`
+- B端复杂查询 ES/向量库读写分离、多源防乱序同步与重试队列 -> `cqrs-async-sync-architecture/SKILL.md`
+- 零侵入 MyBatis 行级 Before/After Diff 与 `@EncryptField` 透明加解密 -> `mybatis-data-interceptors/SKILL.md`
+- 双寿命 Redis 令牌、HTTP 200 SSE 鉴权 AOP 与 Lua 固定窗口限流 -> `dual-lifetime-token-auth/SKILL.md`
 
 【若涉及 Chrome MV3 扩展 / 浏览器自动化工具 (`domain: browser-extension`)】
 - MV3 权限 CSP、跨上下文消息鉴权、账号熔断与 Native Messaging 强置顶 -> `mv3-extension-security-and-lifecycle/SKILL.md`

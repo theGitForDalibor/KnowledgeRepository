@@ -232,3 +232,23 @@
 
 ## 二、Batch 5 明确剔除项
 - 22 条垂直汽车账单诊断规则的具体业务阈值、示例话术与内部推送 HTML 样式颜色值。
+
+
+---
+
+# Batch 6 增量盘点：4 个外围支撑微服务横向审计 (`distributed-backend`)
+
+> **盘点来源**：`mall-car-business`、`mall-agent-business`、`mall-agent`、`platform-agent`（摘要归档于 `Agent-Production-Source-Study/21-外围支撑服务核心工程实践汇总.md`）  
+> **盘点日期**：2026-12-31  
+> **证据等级**：**源码实证级（Source-Verified）**
+
+## 一、Batch 6 新增知识主题与提炼归宿
+
+| 源码来源 | 核心通用机制 | 提炼归宿 |
+|---|---|---|
+| `mall-car-business` (`BizRowChangeInterceptor` / `CarArchiveChangeInterceptor`) + `platform-agent` (`FieldEncryptInterceptor`) | 零侵入 MyBatis 行级 Before/After Diff（含 `clearLocalCache()` 防脏读、`ObjectProvider` 破循环依赖、`maxRows+1` 降级 summary、自循环抑制）；纯 `@EncryptField` 透明加解密与确定性 Hash 索引列 | **新建 P0 Skill**：`mybatis-data-interceptors` |
+| `mall-agent` (`AuthTokenServiceImpl` / `RequireTokenAspect` / `RedisRateLimiter`) | Redis 双向 Hash 双寿命令牌（滑动 TTL + 绝对寿命 `maxLifetime` + 双检查锁刷新清旧 key）、适配 SSE 的 HTTP 200（`4010~4014`）鉴权切面与原子 Lua 限流 | **新建 P1 Skill**：`dual-lifetime-token-auth` |
+| `mall-agent-business` (`UsedCarGoodsSyncHandler`) + `platform-agent` (`TouchDispatchExecuteListener`) | ES + Milvus 双路并行同步、跨页 Embedding 去重缓存、万级以下孤儿文档清理；MQ `ACK_BUSINESS_SKIP` vs `NACK` 精准确认与安全日志 | **原位升级 v1.1.0**：`cqrs-async-sync-architecture` |
+
+## 二、Batch 6 明确剔除项
+- 洗车/加油/充电/电子券上游 Feign 字段映射、渠道路由 Handler、Vue 管理后台 CRUD 与事务提交后发 MQ（已被 `persistent-fsm-pipeline-engine` 覆盖）。

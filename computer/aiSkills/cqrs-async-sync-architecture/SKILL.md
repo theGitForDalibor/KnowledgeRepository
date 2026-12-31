@@ -3,7 +3,7 @@ name: cqrs-async-sync-architecture
 domain: distributed-backend
 source_type: architecture-pattern
 description: "分布式后端高并发 CQRS 读写分离与多源异步投影架构规范。用于解决 B 端后台多维复杂检索拖垮交易主库、多路 MQ/CDC Binlog 并发更新检索宽表时的乱序覆盖，以及第三方异步回调接单失败时的独立重试队列与死信治理。"
-version: 1.0.0
+version: 1.1.0
 tags:
   - distributed-backend
   - cqrs
@@ -84,6 +84,11 @@ target_stack:
    - 外部仓储/物流回调出库发货接口时，必须以`履约单号 + 回调动作类型`做幂等防护，并严格划分四类下游动作边界：**① 保存出库明细至主库 ➔ ② 驱动交易中间件推进主状态 ➔ ③ 同步物流轨迹至订单中台 SDK ➔ ④ 广播出库/发货领域事件**，各动作失败独立可补偿。
 7. **宽表数据漂移定期对账兜底原则 (Periodic Drift Reconciliation)**：
    - 异步投影系统在极端网络分区下仍存在极小概率的漏同步风险，必须配套 T+1 或近实时滑动窗口（如过去 15 分钟更新单据）的 DB vs ES 差异巡检脚本自动修复漂移。
+8. **ES + 向量库双写并行投影与孤儿清理原则 (Hybrid Index Sync & Orphan Cleanup)**：
+   - 对于 AI 检索混合底座（倒排 ES + 向量库如 Milvus），应在同一分页内使用**独立固定线程池**并行写入双索引，并在单次同步会话内对共享实体的 Embedding 文本做全局去重缓存，避免重复调用向量化模型；
+   - 对于**万级以下小规模全量集合**，可在全量翻页完成后对比源端主键全集与 ES 全量主键，批量清除两侧孤儿文档（大规模数据仍须走增量 tombstones / CDC 删除事件）。
+9. **MQ 消费精准确认与敏感载荷脱敏原则 (`ACK_BUSINESS_SKIP` vs `NACK`)**：
+   - 消费端必须严格区分“参数非法 / 目标记录已不存在”（`basicAck` 安全跳过并标记 `ACK_BUSINESS_SKIP`，避免无效重试阻塞）与“状态异常 / 依赖超时”（`basicNack(requeue=false)` 进入重试队列或 DLQ）；消费日志仅打印 `deliveryTag / recordId / outcome / elapsedMs` 等元数据，禁止打印完整消息正文。
 
 ---
 
@@ -273,10 +278,12 @@ Coding Agent 交付实现前必须完成以下测试断言：
 - [ ] **B 端复杂检索隔离测试**：对查询接口发起多字段组合与模糊分页查询，断言全部查询请求命中 ES 代理服务，OLTP 主库无对应慢查询 SQL 产生。
 - [ ] **外部回调幂等与多下游联动测试**：使用相同的外部出库回调报文连续调用 3 次，断言主库仅写入 1 条出库记录，MQ 下游广播不产生重复业务副作用（或下游消费可幂等吞并）。
 - [ ] **数据漂移兜底巡检测试**：人为破坏 ES 某条测试文档后运行定时巡检对齐任务，断言系统能自动侦测 DB 与 ES 版本差并修复一致。
+- [ ] **混合索引双写与孤儿清理测试**：模拟源端删除某记录后执行小规模全量对齐，断言 ES 与向量库两侧孤儿文档均被批量清除，且同一批次内共享实体的 Embedding 仅计算一次。
+- [ ] **MQ 精准确认边界测试**：投递缺少 ID 或指向不存在记录的消息断言返回 `ACK_BUSINESS_SKIP` 不进死循环重试，且日志不含敏感消息体内容；模拟下游异常断言走 `NACK` / 重试队列。
 
 ---
 
 ## 八、来源与依据
 
-- **来源资产**：[Cross-Border-Order-Architecture/02-B端商家订单CQRS与履约出库架构.md](../../projectKnowledge/Cross-Border-Order-Architecture/02-B端商家订单CQRS与履约出库架构.md) 与 [04-核心架构模式与工程权衡复盘.md](../../projectKnowledge/Cross-Border-Order-Architecture/04-核心架构模式与工程权衡复盘.md)。
+- **来源资产**：[Cross-Border-Order-Architecture/02-B端商家订单CQRS与履约出库架构.md](../../projectKnowledge/Cross-Border-Order-Architecture/02-B端商家订单CQRS与履约出库架构.md) 与 [04-核心架构模式与工程权衡复盘.md](../../projectKnowledge/Cross-Border-Order-Architecture/04-核心架构模式与工程权衡复盘.md)；以及 `v1.1.0` 源码实证补充 [Agent-Production-Source-Study/21-外围支撑服务核心工程实践汇总.md](../../projectKnowledge/Agent-Production-Source-Study/21-外围支撑服务核心工程实践汇总.md)（ES+Milvus 双路并行同步与孤儿清理、MQ `ACK_BUSINESS_SKIP` vs `NACK` 确认边界）。
 - **证据等级声明**：**架构范式实证 + 工业级防乱序/重试边界补强**。其中 B 端读写隔离架构、5 路 MQ + Binlog 双轨汇入、聚合转换服务补全宽表、独立重试队列回流及 4.1~4.8 履约出库闭环均直接证实自原跨境商家端架构图；ES `external_version` 防乱序写覆盖、指数退避重试次数上限与 DLQ 死信转移、以及外部回调幂等键均为针对原图缺失边界（见[附录 01](../../projectKnowledge/Cross-Border-Order-Architecture/appendices/01-fact-boundaries-and-gaps.md)）所作的工业级工程补全。

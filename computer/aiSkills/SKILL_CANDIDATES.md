@@ -138,3 +138,23 @@
 
 ## 二、Batch 5 归档策略
 - 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.3.0**（总计 **15 项核心技能**：`ai-agent` 11 项 + `distributed-backend` 2 项 + `browser-extension` 2 项）。
+
+
+---
+
+# Batch 6 候选评估：外围支撑服务通用基础设施 (`domain: distributed-backend`)
+
+> **制定日期**：2026-12-31  
+> **数据来源**：`Agent-Production-Source-Study` 第 `21` 章（4 项目横向审计 · 方案 A）
+
+## 一、Batch 6 候选评级与原位升级矩阵
+
+| 处理方式 | 标识 | 所属技术域 | 核心定位与提炼价值 |
+| :---: | :--- | :--- | :--- |
+| **新建 P0** | **`mybatis-data-interceptors`** | `distributed-backend` | 合并零侵入行级 Before/After Diff 审计快照与纯注解 `@EncryptField` 透明加解密/Hash 列，补齐一级缓存脏读清理、`ObjectProvider` 延迟注入与 `ThreadLocal` 隔离防坑。 |
+| **新建 P1** | **`dual-lifetime-token-auth`** | `distributed-backend` | 沉淀双向 Redis Hash 双寿命令牌、SSE 自适应 HTTP 200（`4010~4014`）鉴权 AOP 与单脚本 Lua 固定窗口限流（Fail-Open）。 |
+| **升级 v1.1.0** | **`cqrs-async-sync-architecture`** | `distributed-backend` | 补充 ES+向量库双写并行投影、跨页 Embedding 去重缓存、小规模孤儿清理及 MQ `ACK_BUSINESS_SKIP` vs `NACK` 精准确认边界。 |
+| **P2 (剔除)** | 业务 BFF Feign 适配、10 渠道路由、Vue 管理页面 CRUD | `N/A` | 属常规垂直业务胶水，不进入项目全景研究与通用 `aiSkills`。 |
+
+## 二、Batch 6 归档策略
+- 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.4.0**（总计 **17 项核心技能**：`ai-agent` 11 项 + `distributed-backend` 4 项 + `browser-extension` 2 项）。

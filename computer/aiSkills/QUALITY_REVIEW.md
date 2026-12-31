@@ -239,3 +239,25 @@
 1. **零专有业务/敏感标识泄漏**：完全剥离垂类汽车账单规则、公司内部域名与私有接口路径，泛化为通用可信检索诊断与脏表格抽取模板。
 2. **技术债务显式升维**：在 `grounded-fact-verification` 警示避免 4,000+ 行单文件耦合；在 `high-sla-embedded-llm-service` 的 `extract_table_in_batches` 中补强 `failed_batches` 局部降级回报（克服原工程单批失败整表报错的局限）。
 3. **全局索引闭环**：`INDEX.md` v2.3.0 完成 **15 项核心技能**（`ai-agent` 11 项 + `distributed-backend` 2 项 + `browser-extension` 2 项）的三域路由闭环，**准予正式归档使用**。
+
+
+---
+
+# Batch 6 增量质检审计：外围支撑服务通用基础设施（方案 A · v2.4.0）
+
+> **审计范围**：新建 2 项技能（`mybatis-data-interceptors`、`dual-lifetime-token-auth`）、原位升级 1 项技能（`cqrs-async-sync-architecture` 至 `v1.1.0`）及 `INDEX.md` v2.4.0 同步  
+> **审计日期**：2026-12-31  
+> **证据等级**：`Source-Verified`（源码实证级）
+
+## 一、Batch 6 逐项客观评分矩阵
+
+| Skill 标识 | 变更类型 | 非文档重述 | 通用迁移性 | 事实严谨性 | 适用权衡 | Agent指导 | 审查清单 | 技能正交性 | 开箱即用度 | 综合得分 | 评级 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `mybatis-data-interceptors` | 新建 P0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `dual-lifetime-token-auth` | 新建 P1 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `cqrs-async-sync-architecture` (v1.1.0) | 增量升级 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+
+## 二、Batch 6 脱敏合规与互斥核验
+1. **零专有业务/敏感标识泄漏**：新建与升级内容已完全剥离私有包名、内部表名（如 `car_archive`/`car_biz_change_log`）与公司域名。
+2. **高度正交无重复**：与 `persistent-fsm-pipeline-engine` 边界清晰，未重复创建事务提交发 MQ 技能。
+3. **全局索引闭环**：`INDEX.md` v2.4.0 完成 **17 项核心技能**（`ai-agent` 11 + `distributed-backend` 4 + `browser-extension` 2）的三域路由闭环，**准予正式归档使用**。

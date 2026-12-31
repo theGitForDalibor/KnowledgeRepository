@@ -1,6 +1,6 @@
 # AI Engineering Skills 知识库总索引 (Skills Index)
 
-> **版本**：2.3.0  
+> **版本**：2.4.0  
 > **更新时间**：2026-12-31  
 > **定位**：面向 Claude Code、Cursor、Codex、Antigravity 等 Coding Agent 的多技术域生产级工程经验技能库（采用「**物理一层扁平 + 按技术域逻辑两级路由**」组织，既兼容全工具自动扫描，又防止跨领域技能误加载串台）。
 
@@ -32,6 +32,8 @@ flowchart TD
     DomainRouter -->|"分布式后端 / 高并发核心交易 (domain: distributed-backend)"| BackendRouter{"后端架构匹配"}
     BackendRouter -->|"下单/支付/审批长事务步进 / 管道编排 / 快照恢复"| S9["persistent-fsm-pipeline-engine<br/>(持久化状态机与管道编排引擎)"]
     BackendRouter -->|"B端多维检索 / ES投影防乱序 / 重试死信队列"| S10["cqrs-async-sync-architecture<br/>(高并发CQRS读写分离与异步投影)"]
+    BackendRouter -->|"MyBatis行级Diff / 透明字段加解密"| S16["mybatis-data-interceptors<br/>(零侵入MyBatis数据治理拦截器)"]
+    BackendRouter -->|"双寿命令牌 / SSE鉴权AOP / Lua限流"| S17["dual-lifetime-token-auth<br/>(双寿命Redis令牌与SSE鉴权限流)"]
 
     %% Domain 3: 浏览器扩展与客户端自动化域
     DomainRouter -->|"Chrome MV3 扩展 / Web 自动化 (domain: browser-extension)"| ExtRouter{"扩展工程匹配"}
@@ -70,7 +72,9 @@ flowchart TD
 | 目录与 Skill 标识 | 核心解决问题 | 关键词 | 推荐加载时机 (Trigger Condition) | 协同关联 Skill |
 | :--- | :--- | :--- | :--- | :--- |
 | **[`persistent-fsm-pipeline-engine`](./persistent-fsm-pipeline-engine/SKILL.md)** | 单体大事务串联外部 RPC 引发雪崩、内存编排宕机丢任务、步进并发重入脏写、魔数位标难以维护。 | `distributed-backend`, `state-machine`, `pipeline-pattern`, `outbox-pattern`, `idempotency`, `snapshot-checkpoint`, `dag-orchestration` | 当任务涉及**“订单提单/支付清算/履约拆单/审批工作流引擎”**、**“DB 任务表+状态机+管道解耦”**或**“断点可恢复长事务”**时加载。（**互斥**：会话填槽状态机请选 `conversation-state-guard`） | `cqrs-async-sync-architecture`, `enterprise-mcp-integration` |
-| **[`cqrs-async-sync-architecture`](./cqrs-async-sync-architecture/SKILL.md)** | B 端多维复杂查询拖垮 OLTP 交易库、同步双写耦合、多路 MQ/Binlog 并发更新 ES 乱序覆盖、消费失败毒丸阻塞队列。 | `distributed-backend`, `cqrs`, `elasticsearch-sync`, `cdc-binlog`, `message-ordering`, `retry-queue`, `eventual-consistency` | 当任务涉及**“B端/运营工作台复杂筛选查询隔离”**、**“DB ➔ ES 异步宽表投影与防乱序”**、**“独立延迟重试队列与 DLQ”**或**“外部履约出库回调闭环”**时加载。 | `persistent-fsm-pipeline-engine` |
+| **[`cqrs-async-sync-architecture`](./cqrs-async-sync-architecture/SKILL.md)** | B 端多维复杂查询拖垮 OLTP 交易库、同步双写耦合、多路 MQ/Binlog 并发更新 ES 乱序覆盖、消费失败毒丸阻塞队列、ES+向量库双写孤儿残留。 | `distributed-backend`, `cqrs`, `elasticsearch-sync`, `vector-sync`, `cdc-binlog`, `message-ordering`, `retry-queue`, `eventual-consistency` | 当任务涉及**“B端/运营工作台复杂筛选查询隔离”**、**“DB ➔ ES/向量库异步投影与孤儿清理”**、**“独立延迟重试队列与精准确认边界”**或**“外部履约出库回调闭环”**时加载。 | `persistent-fsm-pipeline-engine`, `mybatis-data-interceptors` |
+| **[`mybatis-data-interceptors`](./mybatis-data-interceptors/SKILL.md)** | 手工写审计日志/变更事件易漏写、原地改实体命中一级缓存导致 diff 丢失、拦截器循环依赖/自重入、硬编码字段加解密串表或二次加密。 | `distributed-backend`, `mybatis-interceptor`, `audit-changelog`, `row-level-diff`, `field-encryption`, `transaction-synchronization` | 当任务涉及**“MyBatis 零侵入行级 Before/After Diff 审计”**、**“事务提交后异步变更广播”**或**“纯注解 `@EncryptField` 透明加解密+Hash索引列”**时加载。 | `persistent-fsm-pipeline-engine`, `cqrs-async-sync-architecture` |
+| **[`dual-lifetime-token-auth`](./dual-lifetime-token-auth/SKILL.md)** | 纯滑动令牌永不过期、并发签发/刷新旧 token 残留、HTTP 401 被网关/CDN/axios 劫持、SSE 流式接口鉴权 AOP 强转崩溃、限流键无 TTL 竞态。 | `distributed-backend`, `token-auth`, `redis-lua`, `sliding-ttl`, `absolute-lifetime`, `rate-limit`, `sse-auth` | 当任务涉及**“Redis 双向 Hash 双寿命令牌”**、**“HTTP 200 细分业务码适配 SSE 鉴权 AOP”**或**“单脚本 Lua 固定窗口限流”**时加载。 | `pseudo-thinking-stream`, `enterprise-mcp-integration` |
 
 ---
 
