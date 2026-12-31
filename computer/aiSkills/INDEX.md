@@ -1,7 +1,7 @@
 # AI Engineering Skills 知识库总索引 (Skills Index)
 
-> **版本**：2.2.0  
-> **更新时间**：2026-12-29  
+> **版本**：2.3.0  
+> **更新时间**：2026-12-31  
 > **定位**：面向 Claude Code、Cursor、Codex、Antigravity 等 Coding Agent 的多技术域生产级工程经验技能库（采用「**物理一层扁平 + 按技术域逻辑两级路由**」组织，既兼容全工具自动扫描，又防止跨领域技能误加载串台）。
 
 ---
@@ -25,7 +25,8 @@ flowchart TD
     AgentRouter -->|"ReAct延迟优化 / 推测预取 / 快路径直答"| S7["speculative-preloading-workflow<br/>(推测预加载与双轨工作流)"]
     AgentRouter -->|"批量回归评测 / TTFT基准 / 防污染隔离"| S8["agent-eval-benchmark<br/>(自动化评测与压测套件)"]
     AgentRouter -->|"MQ事件驱动 / 离线锁分片预计算 / 混合规划"| S11["proactive-event-driven-agent<br/>(事件驱动主动Agent与离线协同)"]
-    AgentRouter -->|"推荐语特征缓存 / 1.5s降级 / 抽槽OCR"| S12["high-sla-embedded-llm-service<br/>(严苛SLA嵌入式微能力与特征缓存)"]
+    AgentRouter -->|"推荐语特征缓存 / 1.5s降级 / 抽槽OCR"| S12["high-sla-embedded-llm-service<br/>(严苛SLA嵌入式微能力与批量抽取)"]
+    AgentRouter -->|"检索取证校验 / Fail-Closed诊断 / 数字守恒"| S15["grounded-fact-verification<br/>(可信检索取证与Fail-Closed诊断)"]
 
     %% Domain 2: 分布式后端与交易工程域
     DomainRouter -->|"分布式后端 / 高并发核心交易 (domain: distributed-backend)"| BackendRouter{"后端架构匹配"}
@@ -59,7 +60,8 @@ flowchart TD
 | **[`speculative-preloading-workflow`](./speculative-preloading-workflow/SKILL.md)** | 多轮 ReAct 3~4 轮工具往返导致 15~18s 极高延迟、硬编码直出丧失泛化能力、盲目换小模型导致快模型悖论。 | `speculative-preloading`, `fast-path`, `react-latency-optimization`, `dual-path-workflow`, `fast-model-paradox` | 当任务涉及**“优化 Agent 响应耗时”**、**“设计推测预加载与双轨直答”**或**“排查多轮 ReAct 轮次膨胀”**时加载。 | `conversation-state-guard`, `stream-rich-media-engine`, `enterprise-mcp-integration` |
 | **[`agent-eval-benchmark`](./agent-eval-benchmark/SKILL.md)** | 传统手工肉眼点测导致发布退化、流式粗粒度耗时失真、压测污染生产会话数据。 | `agent-evaluation`, `perf-benchmark`, `golden-dataset`, `streaming-metrics`, `ttft-ttfa-ttlt`, `regression-testing` | 当任务涉及**“构建 Agent 自动化评测套件”**、**“压测与基准性能评估”**或**“测试数据防污染隔离”**时加载。 | `agent-lifecycle-observability`, `speculative-preloading-workflow` |
 | **[`proactive-event-driven-agent`](./proactive-event-driven-agent/SKILL.md)** | 后台 MQ 事件另起炉灶重写推理循环、开放规划算错法规硬周期、重耗时检索在线超时、任务与交易订单归因断链。 | `proactive-agent`, `event-driven`, `kafka-consumer`, `neuro-symbolic`, `lock-sharded-batch`, `task-attribution` | 当任务涉及**“MQ 事件驱动主动触达 Agent”**、**“多 Pod 锁分片离线搜索+LLM 预计算”**、**“神经符号混合规划”**或**“任务→订单逆向归因”**时加载。（**互斥**：订单/支付持久化长事务状态机请选 `persistent-fsm-pipeline-engine`） | `enterprise-mcp-integration`, `agent-lifecycle-observability`, `persistent-fsm-pipeline-engine` |
-| **[`high-sla-embedded-llm-service`](./high-sla-embedded-llm-service/SKILL.md)** | 高并发页面按 `user_id` 缓存命中率极低、模型抖动拖垮主页面渲染、推理模型关闭思考仍吐入 `reasoning_content`、抽槽脏写主库。 | `embedded-ai`, `feature-tuple-cache`, `strict-sla`, `circuit-breaker`, `schema-extraction`, `multimodal-ocr` | 当任务涉及**“列表/详情页 AI 推荐导语”**、**“1.5s 硬超时规则降级”**、**“无副作用表单抽槽”**或**“多模态票据结构化 OCR”**时加载。 | `speculative-preloading-workflow`, `agent-eval-benchmark` |
+| **[`high-sla-embedded-llm-service`](./high-sla-embedded-llm-service/SKILL.md)** | 高并发页面按 `user_id` 缓存命中率极低、模型抖动拖垮主页面渲染、推理模型关闭思考仍吐入 `reasoning_content`、脏表格/自由文本抽取脆弱。 | `embedded-ai`, `feature-tuple-cache`, `strict-sla`, `circuit-breaker`, `schema-extraction`, `multimodal-ocr`, `batch-table-extraction` | 当任务涉及**“列表/详情页 AI 推荐导语”**、**“1.5s 硬超时规则降级”**、**“无副作用表单/表格分批并发抽槽”**或**“多模态票据结构化 OCR”**时加载。 | `speculative-preloading-workflow`, `agent-eval-benchmark`, `grounded-fact-verification` |
+| **[`grounded-fact-verification`](./grounded-fact-verification/SKILL.md)** | 联网检索抽取基准易幻觉/过期、主搜索词反复失败、缺数据时用默认值凑结论、LLM 润色擅改数字或丢失富文本标记、空态原因黑盒。 | `grounding`, `fact-verification`, `fail-closed`, `anti-hallucination`, `search-self-healing`, `copy-guard`, `explainable-empty-state` | 当任务涉及**“财务/账单/定价/风控/医疗诊断卡”**、**“外部检索逐字 quote 与中文数字回查”**、**“Fail-Closed 规则优先 + 有界 LLM 预估/润色守恒”**或**“可解释空态自查”**时加载。 | `high-sla-embedded-llm-service`, `agent-self-correction`, `agent-lifecycle-observability` |
 
 ---
 
@@ -118,7 +120,8 @@ flowchart TD
 
   [非聊天框与主动触达扩展面]
   ├─ proactive-event-driven-agent   (Kafka事件适配复用 _do_chat_unified / 多Pod锁分片离线预计算 / 神经符号规划与MQ归因)
-  └─ high-sla-embedded-llm-service  (离散特征元组跨用户缓存 / 1.5s硬超时降级 / 只读置信度抽槽与OCR)
+  ├─ high-sla-embedded-llm-service  (离散特征元组跨用户缓存 / 1.5s硬超时降级 / 表格分批并发抽槽与OCR加固)
+  └─ grounded-fact-verification     (检索逐字quote与中文数字回查 / 换词自愈固化 / Fail-Closed规则与数字守恒护栏)
 ```
 
 ### 2. `distributed-backend` 域核心交易与读写分离协同网络

@@ -212,3 +212,23 @@
 ## 二、Batch 4 明确剔除项
 - A-One / AppCenter / Ayena / BPM / OA 私有接口路径与内网域名（`corpautohome.com`）；
 - 特定审批流节点中文名称（`上线成功确认`）与内部组织架构字段。
+
+
+---
+
+# Batch 5 增量盘点：`Agent-Production-Source-Study` 第 20 章（2026-12-10 ~ 2026-12-24 代码更新）
+
+> **盘点来源**：`D:\myProject\myObsRepository\KnowledgeRepository\computer\projectKnowledge\Agent-Production-Source-Study`（新增第 `20` 章，同步更新 `00`、`13`、`README`）  
+> **盘点日期**：2026-12-31  
+> **证据等级**：**源码实证级（Source-Verified）**  
+> **技术域归属**：`ai-agent`
+
+## 一、Batch 5 新增知识文档与主题聚类
+
+| 文档路径 | 核心演进内容 | 提炼归宿 |
+|---|---|---|
+| `20-Fail-Closed诊断分析卡与批量结构化抽取实践.md`（§二~§四） | 检索时效门控（18 个月）、逐字 `quote` / 中文数字模糊区间 / URL 三重防幻觉校验、失败反馈重抽与 3 轮换词自愈、成功搜索词固化（30d）、Fail-Closed 规则优先、有界 LLM 数值预估、文案润色数字/标记守恒（否定式禁词豁免）、可解释空态诊断 | **新建 P0 Skill**：`grounded-fact-verification` |
+| `20-Fail-Closed诊断分析卡与批量结构化抽取实践.md`（§五） | 脏表格智能表头定位、CSV `UTF-8-SIG/GB18030` 双编码回退、有界分批并发抽取（`≤200行 / 8行一批 / ≤4线程`）、重复字符折叠 DoS 防御、`Decimal` 清洗与全额退款防误杀 | **原位升级 v1.1.0**：`high-sla-embedded-llm-service` |
+
+## 二、Batch 5 明确剔除项
+- 22 条垂直汽车账单诊断规则的具体业务阈值、示例话术与内部推送 HTML 样式颜色值。

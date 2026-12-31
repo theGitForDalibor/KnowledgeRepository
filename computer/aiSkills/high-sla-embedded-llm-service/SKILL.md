@@ -2,7 +2,7 @@
 name: high-sla-embedded-llm-service
 domain: ai-agent
 description: "高并发严苛 SLA 嵌入式 AI 微能力（推荐语、表单抽槽、票据多模态 OCR）工程规范。通过离散特征元组跨用户语义缓存、冷热双轨 Prompt + 1.5s 硬超时规则瞬时降级、关闭 thinking 及国产推理模型 reasoning_content 空正文兼容防御，以及只读置信度抽槽契约，兼顾效果与极致响应稳定性。"
-version: 1.0.0
+version: 1.1.0
 tags:
   - embedded-ai
   - feature-tuple-cache
@@ -66,6 +66,10 @@ target_stack:
 4. **只读零副作用抽槽与置信度确认原则**：
    - 抽槽 Prompt 必须注入基准日期 `today`（用于归一化“上周/上个月/明天”等相对时间），强制要求 Schema 内**每个 key 必须出现，未识别置 `null`**，并为每项输出置信状态（`RECOGNIZED` / `PENDING_CONFIRM`）；
    - 多模态票据提取应同时输出归一化结构字段（金额强制正数、日期统一 `YYYY-MM-DD`）与 `raw_text` 全文兜底，绝不直接修改业务数据库。
+5. **批量表格与自由文本结构化抽取加固原则（Dirty Input Hardening & Batched Concurrency）**：
+   - **脏表格智能表头与双编码兼容**：导出的 Excel/CSV 顶部常混杂说明行，须选取**非空单元格数量最多**的行作为真实表头；CSV 依次尝试 `utf-8-sig` 与 `gb18030` 解码，日期/时间对象统一转为 JSON 安全字符串。
+   - **有界分批并发抽取**：设定总行数上限（如 `max_rows=200`）与小批切片（如 `batch_rows=8`），以有界 `ThreadPoolExecutor`（如 `max_workers=4`）并发调用模型，避免单批输出超长截断或串行超时；进阶应支持**部分批次成功返回 + `failed_batches` 明细回报**。
+   - **防重复 DoS 折叠与确定性 `Decimal` 清洗**：自由文本入模前折叠超长连续重复字符（如 ≥20 次重复汉字）；业务后处理必须区分“真实全额退款/未消费取消”与“底部含退款须知说明的正常消费”，并使用 `Decimal`（`ROUND_HALF_UP`）清洗币种、千分位、万单位换算与时长分钟化，剔除混入明细的用量/汇总行。
 
 ---
 
@@ -298,6 +302,85 @@ class ReadOnlySchemaExtractor:
 
         values = {i["key"]: i["value"] for i in normalized if i["value"] not in (None, "")}
         return {"today": ref_date, "fields": normalized, "values": values}
+
+
+# ------------------------------------------------------------------------------
+# 3. 批量表格与自由文本抽取加固工具（脏表头/分批并发/防重复DoS/Decimal清洗）
+# ------------------------------------------------------------------------------
+
+from concurrent.futures import ThreadPoolExecutor
+from decimal import Decimal, ROUND_HALF_UP
+
+_REPEAT_CHAR_RE = re.compile(r"([\u4e00-\u9fff])\1{19,}")
+_FULL_REFUND_RE = re.compile(
+    r"(?:全额退款|退款全额)(?:成功|完成|已到账)|已全额退(?:款|回)|"
+    r"(?:订单(?:已)?取消|已取消).{0,20}(?:未消费|退款|退回)|"
+    r"未消费.{0,20}(?:退款|(?:订单)?已?取消)|交易关闭.{0,20}(?:未消费|退款)"
+)
+
+
+def collapse_repeated_text(text: str) -> str:
+    """折叠超长连续重复汉字，防御误粘贴/恶意文本耗尽 Token"""
+    return _REPEAT_CHAR_RE.sub(lambda m: m.group(1) * 10 + f"（连续重复{len(m.group(0))}次）", text or "")
+
+
+def locate_header_row(all_rows: List[List[Any]], min_cols: int = 2) -> int:
+    """智能定位真实表头：选取非空列数最多的行（跳过导出账单顶部说明行）"""
+    best_idx, best_cnt = -1, -1
+    for idx, row in enumerate(all_rows):
+        cnt = sum(1 for cell in row if cell is not None and str(cell).strip())
+        if cnt > best_cnt:
+            best_idx, best_cnt = idx, cnt
+    return best_idx if best_cnt >= min_cols else -1
+
+
+def decode_csv_text(file_bytes: bytes) -> str:
+    """CSV 双编码回退：兼容 UTF-8 BOM 与国内表格常见的 GB18030"""
+    try:
+        return file_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return file_bytes.decode("gb18030")
+
+
+def normalize_currency_decimal(raw: Any, places: int = 2) -> Any:
+    """使用 Decimal 安全清洗人民币金额（去符号/千分位/取绝对值/拒绝外币误剥离）"""
+    if isinstance(raw, bool) or not isinstance(raw, (str, int, float)):
+        return raw
+    text = str(raw).strip()
+    if re.search(r"[$€£]|USD|EUR|GBP|美元|欧元|英镑", text, re.IGNORECASE):
+        return raw
+    m = re.fullmatch(r"(?:[¥￥]\s*)?([+\-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:\s*(?:元|人民币))?", text)
+    if not m:
+        return raw
+    num = Decimal(m.group(1).replace(",", "")).copy_abs()
+    return format(num.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP), "f")
+
+
+def extract_table_in_batches(
+    rows: List[Dict[str, Any]],
+    batch_extract_fn: Callable[[List[Dict[str, Any]]], List[Dict[str, Any]]],
+    *,
+    max_rows: int = 200,
+    batch_size: int = 8,
+    max_workers: int = 4,
+) -> Dict[str, Any]:
+    """有界分批并发抽取：支持部分批次成功降级并回报 failed_batches 明细"""
+    truncated = rows[:max_rows]
+    batches = [truncated[i:i + batch_size] for i in range(0, len(truncated), batch_size)]
+    if not batches:
+        return {"items": [], "failed_batches": []}
+
+    items: List[Dict[str, Any]] = []
+    failed_batches: List[Dict[str, Any]] = []
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(batches))) as pool:
+        futs = [(idx, pool.submit(batch_extract_fn, b)) for idx, b in enumerate(batches, 1)]
+        for idx, fut in futs:
+            try:
+                batch_items = fut.result() or []
+                items.extend(x for x in batch_items if isinstance(x, dict) and not _FULL_REFUND_RE.search(str(x.get("raw_text") or "")))
+            except Exception as exc:
+                failed_batches.append({"batch": idx, "error": str(exc)})
+    return {"items": items, "failed_batches": failed_batches, "truncated_from": len(rows) if len(rows) > max_rows else None}
 ```
 
 ---
@@ -317,6 +400,7 @@ class ReadOnlySchemaExtractor:
 ### 2. 一般设计风险
 - **风险 A：列表页微能力不设硬超时或超时设成 30s**：主页面体验被旁路文案彻底拖垮，应按场景设定 `1.0s ~ 2.0s` 硬上限。
 - **风险 B：缓存键混入原始高精度数值（如精确浏览得分 `590.612`）**：导致几乎无人命中同一键，必须先离散化为有限枚举档位（如 `"20-30万"`）。
+- **风险 C：表格抽取假定首行即表头且单批全量送入 LLM**：遇到顶部含说明行的导出账单直接解析错乱，行数过多会导致 JSON 输出截断或整表超时失败；且需防止将底部“可申请退款”提示误判为全额退款记录。
 
 ---
 
@@ -344,6 +428,9 @@ class ReadOnlySchemaExtractor:
 - [ ] **`reasoning_content` 兼容测试**：Mock 响应 `{"choices":[{"message":{"content":"","reasoning_content":"{\"fields\":[]}"}}]}`，断言仍能正确提取 JSON 而不报空响应错。
 - [ ] **相对日期归一化与补全测试**：传入 `today=2026-12-21` 与口语 `"上周"`，断言输出标准 `YYYY-MM-DD`；验证模型漏返回某 key 时，输出仍包含该 key 且 `value=None`。
 - [ ] **高亮标记拆解测试**：输入 `"主打**超长续航**和**大空间**，快来看看"`，断言解析出 `desc="主打超长续航和大空间，快来看看"` 与 `highlights=["超长续航", "大空间"]`。
+- [ ] **脏表格表头与双编码测试**：构造前 5 行为说明文字、第 6 行为真实表头的 Excel 及 GB18030 编码 CSV，断言准确识别表头并完成解析。
+- [ ] **分批并发局部降级与退款防误杀测试**：模拟 3 批中第 2 批抛错，断言仍返回第 1/3 批结果并在 `failed_batches` 标记第 2 批；构造含 `"如需退款请联系客服"` 的正常消费断言不被过滤，构造 `"订单取消，全额退款成功"` 断言被剔除。
+- [ ] **重复字符折叠与 Decimal 清洗测试**：输入连续 100 个重复汉字断言被折叠；输入 `"¥1,234.567元"` 与 `"USD 50"` 断言前者清洗为 `"1234.57"`、后者保留原币种不被错误剥离。
 
 ---
 
@@ -351,5 +438,6 @@ class ReadOnlySchemaExtractor:
 
 - **原始文档依据**：
   - `19-主动式Agent、流式直出卡片与离线预计算架构演进.md`（第五节）：特征级推荐语语义缓存、1.5s 硬超时规则降级、无副作用 Schema 抽槽、`thinking=disabled` 与 `reasoning_content` 兼容防御、多模态票据 OCR。
+  - `20-Fail-Closed诊断分析卡与批量结构化抽取实践.md`（第五节）：脏表格智能表头与 CSV 双编码、有界分批并发抽取、防重复字符折叠、`Decimal` 数值清洗与全额退款防误杀（模板已升维补充 `failed_batches` 局部降级回报）。
 - **经验属性**：
   - **已验证经验（Source-Verified）**：按离散标签组合而非按 `user_id` 缓存大幅提升命中率；`reasoning_content` 回退机制有效消除了推理模型偶发空正文故障；只读置信度抽槽守住了数据写入安全底线。

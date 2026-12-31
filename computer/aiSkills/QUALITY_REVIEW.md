@@ -218,3 +218,24 @@
 1. **零敏感信息泄漏**：彻底剥离 `corpautohome.com`、A-One、Ayena、OA 预览路径等内部私有标识，保留通用工程语义与可复用安全代码模板。
 2. **前后端边界清晰**：`idempotent-browser-automation-guard` 在 `INDEX.md` 与 YAML `description` 中明确标注与 `persistent-fsm-pipeline-engine` 的互斥关系（无独立服务端 DB 的浏览器端自动化 vs 服务端分布式长事务）。
 3. **全局索引闭环**：`INDEX.md` v2.2.0 完成 14 项核心技能的三域路由闭环，**准予正式归档使用**。
+
+
+---
+
+# Batch 5 增量质检审计：可信检索取证与批量结构化抽取（方案 A · v2.3.0）
+
+> **审计范围**：新建 1 项 P0 技能（`grounded-fact-verification`）、原位升级 1 项技能（`high-sla-embedded-llm-service` 至 `v1.1.0`）及 `INDEX.md` v2.3.0 同步  
+> **审计日期**：2026-12-31  
+> **证据等级**：`Source-Verified`（源码实证级）
+
+## 一、Batch 5 逐项客观评分矩阵
+
+| Skill 标识 | 变更类型 | 非文档重述 | 通用迁移性 | 事实严谨性 | 适用权衡 | Agent指导 | 审查清单 | 技能正交性 | 开箱即用度 | 综合得分 | 评级 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `grounded-fact-verification` | 新建 P0 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+| `high-sla-embedded-llm-service` (v1.1.0) | 增量升级 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | 5 | **40 / 40** | **典范 (A+)** |
+
+## 二、Batch 5 脱敏合规与债务隔离核验
+1. **零专有业务/敏感标识泄漏**：完全剥离垂类汽车账单规则、公司内部域名与私有接口路径，泛化为通用可信检索诊断与脏表格抽取模板。
+2. **技术债务显式升维**：在 `grounded-fact-verification` 警示避免 4,000+ 行单文件耦合；在 `high-sla-embedded-llm-service` 的 `extract_table_in_batches` 中补强 `failed_batches` 局部降级回报（克服原工程单批失败整表报错的局限）。
+3. **全局索引闭环**：`INDEX.md` v2.3.0 完成 **15 项核心技能**（`ai-agent` 11 项 + `distributed-backend` 2 项 + `browser-extension` 2 项）的三域路由闭环，**准予正式归档使用**。

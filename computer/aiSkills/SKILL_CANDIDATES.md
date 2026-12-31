@@ -119,3 +119,22 @@
 
 ## 二、Batch 4 归档策略
 - 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.2.0**（总计 **14 项核心技能**：`ai-agent` 10 项 + `distributed-backend` 2 项 + `browser-extension` 2 项）。
+
+
+---
+
+# Batch 5 候选评估：可信检索取证诊断与批量结构化抽取 (`domain: ai-agent`)
+
+> **制定日期**：2026-12-31  
+> **数据来源**：`Agent-Production-Source-Study` 第 `20` 章（方案 A 执行归档）
+
+## 一、Batch 5 候选评级与原位升级矩阵
+
+| 处理方式 | 标识 | 所属技术域 | 核心定位与较原项目的升维改造点 |
+| :---: | :--- | :--- | :--- |
+| **新建 P0** | **`grounded-fact-verification`** | `ai-agent` | **可信检索取证与 Fail-Closed 诊断分析管线**。抽象三重防幻觉校验（逐字 `quote` + 中文数字模糊区间 + URL 归属）、失败反馈重抽、换词自愈与成功词固化 30d、有界数值预估、数字/标记集合守恒（否定式豁免）及可解释空态结构。警示避免 4,000+ 行单文件耦合。 |
+| **升级 v1.1.0** | **`high-sla-embedded-llm-service`** | `ai-agent` | 增量融入脏表格智能表头定位、CSV 双编码回退、有界分批并发抽取（升维补充 `failed_batches` 局部降级回报）、重复字符折叠 DoS 防御、`Decimal` 金额清洗与退款语义防误杀。 |
+| **P2 (剔除)** | 22 条垂直账单规则阈值与 HTML 推送样式 | `N/A` | 属垂直汽车养护业务口径，不进入通用 `aiSkills`。 |
+
+## 二、Batch 5 归档策略
+- 保持 `<root>/<skill-name>/SKILL.md` 物理一层扁平目录，`INDEX.md` 升级至 **v2.3.0**（总计 **15 项核心技能**：`ai-agent` 11 项 + `distributed-backend` 2 项 + `browser-extension` 2 项）。

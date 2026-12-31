@@ -8,7 +8,7 @@
 ## 一、 知识库定位与核心理念
 
 本技能库采用**“统一根入口 + 物理一层扁平 + 按技术域逻辑分层”**的组织架构，当前汇集来自三大生产级工程项目的跨领域沉淀：
-1. **Batch 1 & Batch 3（源码实证级 · `domain: ai-agent`）**：源自 Java 21 网关 + Python Agent 运行时跨工程源码深度解构，覆盖流式交互、MCP 安全、会话状态、可观测与评测基准。
+1. **Batch 1 / 3 / 5（源码实证级 · `domain: ai-agent`）**：源自 Java 21 网关 + Python Agent 运行时跨工程源码深度解构，覆盖流式交互、MCP 安全、会话状态、可观测、评测基准、可信检索取证 Fail-Closed 诊断与批量结构化抽取。
 2. **Batch 2（架构范式级 · `domain: distributed-backend`）**：源自大型分布式微服务跨境电商核心交易中台架构深度解析，覆盖持久化状态机管道编排与高并发 CQRS 异步投影。
 3. **Batch 4（源码实证级 · `domain: browser-extension`）**：源自企业级 Chrome MV3 自动化部署插件源码深度解构，覆盖 MV3 安全边界、账号熔断、浏览器端防重发状态机及跨平台 Native Messaging 强置顶提醒。
 
@@ -34,7 +34,7 @@ aiSkills/
 ├── SKILL_CANDIDATES.md                      # 分批次候选 Skill 价值评估与评级清单
 ├── QUALITY_REVIEW.md                        # 全局 8 维质量审查与证据等级审计报告
 │
-│   ── [Domain: ai-agent] AI Agent 工程域 (Batch 1 + Batch 3 · 10 项) ──
+│   ── [Domain: ai-agent] AI Agent 工程域 (Batch 1 + Batch 3 + Batch 5 · 11 项) ──
 ├── stream-rich-media-engine/SKILL.md        # [P0] 流式富媒体组件、FSM 解析与确定性双向帧序直出引擎 (v1.1.0)
 ├── agent-self-correction/SKILL.md           # [P0] 质量缺陷驱动的单轮无工具极速纠错机制
 ├── pseudo-thinking-stream/SKILL.md          # [P0] 业务级思考进度状态机、防倒挂与异步裸流防吞规范 (v1.1.0)
@@ -44,7 +44,8 @@ aiSkills/
 ├── speculative-preloading-workflow/SKILL.md # [P0] 推测性预加载与快路径直答工作流
 ├── agent-eval-benchmark/SKILL.md            # [P0] 工业级 AI Agent 自动化评测与流式性能基准评估套件
 ├── proactive-event-driven-agent/SKILL.md    # [P0] 事件驱动主动式 Agent、锁分片离线预计算与 O2O 逆向归因
-├── high-sla-embedded-llm-service/SKILL.md   # [P0] 高并发严苛 SLA 嵌入式 AI 微能力与特征级缓存
+├── high-sla-embedded-llm-service/SKILL.md   # [P0] 高并发严苛 SLA 嵌入式 AI 微能力、特征缓存与批量表格抽取 (v1.1.0)
+├── grounded-fact-verification/SKILL.md      # [P0] 可信检索取证、Fail-Closed 诊断与数字/标记守恒护栏
 │
 │   ── [Domain: distributed-backend] 分布式后端与交易工程域 (Batch 2 · 2 项) ──
 ├── persistent-fsm-pipeline-engine/SKILL.md  # [P0] 持久化状态机与管道编排引擎
@@ -76,7 +77,8 @@ aiSkills/
 - 推测预取与快路径延迟优化 -> `speculative-preloading-workflow/SKILL.md`
 - 自动化回归评测与压测基准 -> `agent-eval-benchmark/SKILL.md`
 - MQ 事件驱动主动 Agent、锁分片离线预计算与混合规划 -> `proactive-event-driven-agent/SKILL.md`
-- 高并发推荐语特征缓存、1.5s 硬超时降级与只读抽槽 OCR -> `high-sla-embedded-llm-service/SKILL.md`
+- 高并发推荐语特征缓存、1.5s 硬超时降级与只读表单/表格抽槽 OCR -> `high-sla-embedded-llm-service/SKILL.md`
+- 外部检索取证校验、Fail-Closed 严肃诊断与文案数字/标记守恒 -> `grounded-fact-verification/SKILL.md`
 
 【若涉及高并发分布式后端 / 核心交易系统 (`domain: distributed-backend`)】
 - 订单/支付/履约/审批长事务状态机与管道编排 -> `persistent-fsm-pipeline-engine/SKILL.md`
